@@ -1,0 +1,181 @@
+.cast-native-caption #stageToolbar.cast-toolbar-compact {
+  --cast-control-size: var(--cast-caption-height, 28px);
+  position: absolute;
+  inset: 0 auto auto 0 !important;
+  display: flex !important;
+  width: max-content;
+  height: var(--cast-caption-height);
+  max-width: calc(100% - var(--cast-caption-inset));
+  transform: none;
+  box-shadow: none;
+  border: 0;
+  padding: 0 2px;
+  opacity: 1;
+  pointer-events: auto;
+  border-radius: 0;
+  background: #151d2b;
+  backdrop-filter: none;
+}
+.cast-native-caption .stage-toolbar .tb-left,
+.cast-native-caption #stageRevealHandle { display: none !important; }
+.cast-native-caption .stage-toolbar .tb-btn { border-radius: 6px; }
+.cast-native-caption .stage-toolbar .tb-btn:focus-visible { outline-offset: -2px; }
+.cast-native-caption .canvas-wrap {
+  top: var(--cast-caption-height);
+  height: calc(100% - var(--cast-caption-height));
+}
+/* Independent Windows windows: 128 DIP actions, a native drag region for
+   the title and the original system-owned minimize/zoom/close controls. */
+.cast-popout-window #stageRevealHandle,
+.cast-popout-window #tbDragGrip,
+.cast-popout-window #tbWorkspaceQuickBtn,
+.cast-popout-window:not(.cast-native-caption) #stageToolbar { display: none !important; }
+.cast-popout-window.cast-native-caption {
+  background: linear-gradient(#151d2b var(--cast-caption-height), #05070d var(--cast-caption-height));
+}
+.cast-popout-window.cast-native-caption .cast-more {
+  max-height: calc(100dvh - var(--cast-caption-height) - 16px);
+}
+.cast-popout-window.cast-native-caption .stage-popover {
+  top: calc(var(--cast-caption-height) + 8px);
+  max-height: calc(100dvh - var(--cast-caption-height) - 16px);
+  overflow-y: auto;
+}
+.cast-popout-window .cast-more .tb-standalone-prefs :is(.tb-btn, .tb-select) {
+  min-height: 32px;
+  border-radius: 8px;
+  justify-content: center;
+  flex: auto;
+}
+.cast-popout-window.cast-native-caption #stageToolbar.cast-toolbar-compact {
+  --cast-control-size: min(28px, var(--cast-caption-height));
+  width: calc(100% - var(--cast-caption-inset));
+  box-sizing: border-box;
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+  transition: none;
+  user-select: none;
+}
+.cast-popout-window #stageToolbar .tb-actions {
+  /* Keep in sync with POPOUT_CONTROLS_DIP in cast_titlebar/win32.rs. */
+  box-sizing: border-box;
+  width: 128px;
+  gap: 3px;
+  justify-content: center;
+}
+.cast-popout-window #stageToolbar .tb-actions > .tb-btn {
+  width: 28px;
+  min-width: 28px;
+  border-radius: 5px;
+}
+.cast-popout-window #stageToolbar .tb-left {
+  order: 1;
+  display: flex !important;
+  flex: 1;
+  height: 100%;
+  padding-inline: 6px;
+  gap: 6px;
+  cursor: default;
+  touch-action: none;
+  overflow: hidden;
+}
+.cast-popout-window #stageToolbar .cast-popout-name {
+  display: block;
+  max-width: none;
+  font: 500 12px/1.2 "Segoe UI", system-ui, sans-serif;
+  color: #e1e9f9;
+}
+.cast-popout-window #stageToolbar .tb-left .live-dot {
+  display: block;
+  width: 6px;
+  height: 6px;
+  box-shadow: none;
+}
+.cast-popout-window #stageToolbar #tbPinBtn { font-size: 0; gap: 0; }
+.cast-popout-window #tbPinBtn::before {
+  content: "";
+  width: 15px;
+  height: 15px;
+  background: currentColor;
+  clip-path: polygon(25% 8%, 75% 8%, 75% 19%, 68% 19%, 68% 44%, 84% 60%, 84% 66%,
+                     55% 66%, 55% 85%, 50% 96%, 45% 85%, 45% 66%, 16% 66%, 16% 60%,
+                     32% 44%, 32% 19%, 25% 19%);
+  transform: rotate(35deg);
+}
+.cast-popout-window #tbPinBtn.pinned-active::before { transform: none; }
+.cast-popout-window #stageToolbar #tbPinBtn.pinned-active { background: #76aeff38; color: #aad6ff; }
+.cast-popout-window:has(#tbRecordBtn.recording) .live-dot { background: #ff6767; }
+.cast-popout-window:not(.cast-native-caption):not(.cast-preview) .hidden-toolbar-capture-status { display: flex; }
+@media (forced-colors: active) {
+  .cast-popout-window #stageToolbar .cast-popout-name { color: CanvasText; }
+  .cast-popout-window #tbPinBtn::before { background: ButtonText; forced-color-adjust: none; }
+  .cast-popout-window #tbPinBtn.pinned-active { outline: 1px solid Highlight; }
+}
+
+.cast-native-caption .hidden-toolbar-capture-status { top: calc(var(--cast-caption-height) + 8px); }
+.native-cast-stage .receiver-fullscreen-exits button:not([hidden]) {
+  backdrop-filter: blur(18px) saturate(145%);
+  box-shadow: 0 6px 22px #080b1544;
+}
+.cast-native-caption .receiver-fullscreen-exits { top: calc(var(--cast-caption-height) + 8px); }
+@media (forced-colors: active) {
+  .cast-native-caption #stageToolbar.cast-toolbar-compact { background: Canvas; }
+}
+
+.native-cast-stage .receiver-fullscreen-exits.native-fullscreen-escape:not([hidden]) {
+  display: flex;
+  inset-inline: 0;
+  max-width: none;
+  top: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.cast-native-caption .receiver-fullscreen-exits.native-fullscreen-escape:not([hidden]) {
+  top: var(--cast-caption-height);
+}
+.native-cast-stage .receiver-fullscreen-exits.native-fullscreen-escape[hidden],
+#nativeFullscreenEscapeActions[hidden] { display: none !important; }
+.native-fullscreen-escape #nativeFullscreenEscapeActions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  max-width: calc(100% - 12px);
+  gap: 5px;
+}
+.native-cast-stage .native-fullscreen-escape .native-fullscreen-escape-handle {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  min-height: 25px;
+  padding: 0;
+  border-radius: 0 0 11px 11px;
+  border: 1px solid #bbcfff50;
+  background: #172234ee;
+  cursor: pointer;
+}
+.native-fullscreen-escape-handle::before {
+  content: "";
+  inline-size: 6px;
+  block-size: 6px;
+  margin-top: -3px;
+  border-bottom: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+.native-fullscreen-escape button:focus-visible {
+  outline: 2px solid #b5dfff;
+  outline-offset: 2px;
+}
+.native-cast-stage .native-fullscreen-escape:has(#nativeFullscreenEscapeActions[hidden]) + .hidden-toolbar-capture-status {
+  top: max(12px, env(safe-area-inset-top));
+}
+@media (pointer: coarse) {
+  .native-cast-stage .native-fullscreen-escape .native-fullscreen-escape-handle { min-height: 44px; }
+}
+@media (forced-colors: active) {
+  .native-cast-stage .native-fullscreen-escape button:not([hidden]) {
+    background: ButtonFace; color: ButtonText; border-color: ButtonText; box-shadow: none;
+  }
+}

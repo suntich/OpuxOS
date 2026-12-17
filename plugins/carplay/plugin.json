@@ -1,0 +1,10 @@
+{
+  "id": "carplay",
+  "hostApi": 3,
+  "localOnly": true,
+  "version": "0.2.0",
+  "stageTask": ":carplay-lab:dexCarPlayLab",
+  "abi": "any",
+  "native": null,
+  "maxDownloadBytes": 2099212
+}

@@ -1,0 +1,28 @@
+"cast.edge.toolbar_show" = "显示或拖动投屏工具栏";
+"cast.edge.toolbar_collapse" = "收起投屏工具栏";
+"cast.edge.preview_enter" = "贴边缩成预览";
+"cast.edge.preview_drag" = "拖动窗口到屏幕边缘，缩成实时预览";
+"cast.edge.preview_restore" = "点击恢复窗口，也可以向屏幕内拖动";
+"cast.edge.preview_recording" = "录制仍在进行";
+
+"cast.edge.toolbar_visibility" = "显示悬浮投屏工具栏";
+"cast.edge.toolbar_visibility_help" = "投屏操作已移到系统菜单栏的「投屏」。可在这里开启悬浮工具栏，或按 ⌘⌥⇧U。";
+"cast.edge.desktop_ended" = "远程桌面已结束";
+"cast.edge.exit_local_fullscreen" = "退出本机全屏";
+
+/* Compact cast toolbar */
+"cast.edge.toolbar_more" = "更多投屏操作";
+"cast.edge.toolbar_device" = "设备";
+"cast.edge.toolbar_display" = "画面";
+"cast.edge.toolbar_capture" = "声音与录制";
+"cast.edge.toolbar_screenshot" = "截取画面";
+"cast.edge.toolbar_connected" = "已连接";
+"cast.edge.toolbar_connecting" = "连接中";
+"cast.edge.show_fullscreen_exits" = "显示全屏退出控件";
+"cast.edge.menu_title" = "投屏";
+"cast.edge.menu_navigation" = "导航";
+"cast.edge.menu_device" = "设备与应用";
+"cast.edge.menu_window" = "窗口";
+"cast.edge.menu_focus_cast" = "请先选中要控制的投屏窗口。";
+"cast.edge.menu_open_quick" = "打开快捷工作台…";
+"cast.edge.menu_close_standalone" = "关闭独立小窗";

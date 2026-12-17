@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="window_minimal_settings">Window settings</string>
+    <string name="window_minimal_grip_a11y">%1$s. Window handle. %2$s</string>
+    <string name="window_minimal_gestures_v2">Drag to move. Double-tap to maximize or restore. Hold still for 1.2 seconds for window settings.</string>
+    <string name="window_minimal_standard">Use standard window bar for this workspace</string>
+</resources>

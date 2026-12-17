@@ -1,0 +1,16 @@
+<resources>
+    <string name="host_mode_launch_default">默认启动：%1$s</string>
+    <string name="host_mode_short_desktop">DeX</string>
+    <string name="host_mode_short_stage">台前</string>
+    <string name="host_mode_short_multitask">多任务</string>
+    <string name="host_mode_choose">选择启动模式</string>
+    <string name="host_mode_one_shot">仅本次进入所选模式，不更改槽位默认设置。</string>
+    <string name="host_mode_desktop">DeX 桌面</string>
+    <string name="host_mode_desktop_detail">自由排列窗口，使用桌面和 Dock</string>
+    <string name="host_mode_stage">台前调度</string>
+    <string name="host_mode_stage_detail">按任务分组，快速切换工作台</string>
+    <string name="host_mode_multitask_detail">单主区或双主区，搭配实时应用预览</string>
+    <string name="host_mode_default_title">默认启动模式</string>
+    <string name="host_mode_default_hint">立即保存到此槽位，下次进入时生效。</string>
+    <string name="host_mode_slot_summary">槽位 %1$d · %2$s · 默认：%3$s</string>
+</resources>

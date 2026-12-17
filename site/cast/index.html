@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="pure-frost">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="nav.pageTitle">OpalCast Web — Browser Cast Receiver &amp; LAN Activation Hub</title>
+  <meta name="description" data-i18n-content="nav.pageDesc" content="OpalCast Web Cast receiver and LAN activation hub: zero-install wireless cast with a target of up to 185 FPS via WebCodecs and cable-free activation." />
+  <link rel="icon" type="image/svg+xml" href="../assets/icon.svg" />
+  <script>
+    (function () {
+      try {
+        var saved = window.localStorage.getItem('opaldesk-showcase-theme-v1');
+        var theme = saved === 'pure-frost' || saved === 'prism-pulse'
+          ? saved
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'prism-pulse' : 'pure-frost');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="./cast.css" />
+  <link rel="stylesheet" href="./cast-stage.css" />
+  <link rel="stylesheet" href="./cast-companion.css" />
+  <link rel="stylesheet" href="./cast-files.css" />
+  <link rel="stylesheet" href="./workspace.css" />
+  <link rel="stylesheet" href="./device-lobby.css" />
+  <link rel="stylesheet" href="./desktop-edge.css" />
+</head>
+<body>
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+  </div>
+
+  <!-- Floating Toast Island -->
+  <div id="toastIsland" class="toast-island" role="status" aria-live="polite" hidden>
+    <span id="toastText"></span>
+    <button id="toastActionBtn" type="button" class="toast-action-btn" hidden></button>
+  </div>
+
+  <!-- Hidden Offscreen IME / Paste Bridge (inputmode=none prevents unwanted virtual keyboard popups on tablets) -->
+  <textarea
+    id="imeBridge"
+    class="ime-bridge"
+    inputmode="none"
+    autocomplete="off"
+    autocorrect="off"
+    autocapitalize="off"
+    spellcheck="false"
+    data-i18n-aria="nav.imeAria"
+    aria-label="OpalCast remote IME bridge"
+  ></textarea>
+
+  <!-- ==================== LOBBY VIEW ==================== -->
+  <div id="lobbyView" class="lobby-shell">
+    <header class="top-nav glass-surface">
+      <div class="nav-brand">
+        <a href="../index.html" class="brand-link">
+          <img src="../assets/icon.svg" alt="OpalCast" width="26" height="26" />
+          <span class="brand-title">OpalCast</span>
+          <span id="brandModeBadge" class="brand-badge mono">Web Cast</span>
+        </a>
+        <span id="codecBadge" class="status-pill mono" data-i18n="nav.codecChecking">Checking WebCodecs…</span>
+      </div>
+      <div class="nav-actions">
+        <button id="feedbackUnreadBtn" class="pill-btn" aria-live="polite" type="button" hidden></button>
+        <a href="../overview.html" class="pill-btn web-only-nav" data-i18n="nav.overview2d">2D Overview</a>
+        <a href="../index.html" class="pill-btn web-only-nav" data-i18n="nav.stage3d">3D Stage</a>
+        <select id="langSelect" class="pill-btn lang-select" data-i18n-aria="lang.aria" data-i18n-title="lang.label" aria-label="Display Language" title="Language">
+          <option value="system" data-i18n="lang.followSystem">Follow System</option>
+          <option value="zh-CN" data-i18n="lang.zhCN">简体中文</option>
+          <option value="en" data-i18n="lang.en">English</option>
+        </select>
+        <button id="themeToggleBtn" type="button" class="pill-btn" data-i18n="nav.switchTheme">Switch Theme</button>
+      </div>
+    </header>
+
+    <main class="lobby-main">
+      <section class="hero-copy">
+        <h1 id="heroTitle" data-i18n="hero.webTitle">Your devices</h1>
+        <p id="heroSubtitle" data-i18n="hero.webSubtitle">Connect to a device, open its desktop, or launch a remote app.</p>
+      </section>
+
+      <!-- Browser compatibility warnings -->
+      <div id="browserWarnBanner" class="alert-banner warn" hidden></div>
+
+      <!-- Primary Glass Card -->
+      <section class="lobby-card glass-surface">
+        <div class="segmented-bar three-tabs workspace-tabs" role="tablist">
+          <button id="tabCastBtn" type="button" class="seg-btn active" role="tab" aria-selected="true" data-i18n="tabs.cast">
+            Wireless / USB Cast
+          </button>
+          <button id="tabActivateBtn" type="button" class="seg-btn" role="tab" aria-selected="false" data-i18n="tabs.activate">
+            LAN Activation
+          </button>
+          <button id="tabSettingsBtn" type="button" class="seg-btn" role="tab" aria-selected="false" data-i18n="workspace.settingsTab">Settings</button>
+          <button id="tabLogsBtn" type="button" class="seg-btn" role="tab" aria-selected="false" data-i18n="tabs.logs">
+            Diagnostics &amp; Feedback
+          </button>
+        </div>
+
+        <!-- ===== TAB 1: WEB CAST RECEIVER ===== -->
+        <div id="paneCast" class="tab-pane">
+          <div id="workspaceConnectionFeedback" class="workspace-connection-feedback" aria-live="polite"></div>
+          <section id="workspaceHome">
+          <div class="workspace-search-row"><label class="field"><span data-i18n="workspace.deviceSearch">Search devices</span><input id="workspaceDeviceSearch" type="search" autocomplete="off" data-i18n-placeholder="workspace.deviceSearch" placeholder="Search devices" /></label><button id="workspaceSettingsBtn" type="button" class="mini-btn" data-i18n="workspace.settings">Connection settings</button></div>
+          <div class="workspace-layout-row"><label class="field"><span data-i18n="workspace.layout">Layout</span><select id="workspaceLayoutSelect"><option value="list" data-i18n="workspace.list">List</option><option value="grid" data-i18n="workspace.grid">Grid</option><option value="large" data-i18n="workspace.large">Large cards</option></select></label><p id="workspaceSearchEmpty" class="hint-text" role="status" data-i18n="workspace.noDevices" hidden>No matching devices</p></div>
+          <div class="cast-workspace-grid">
+            <div class="cast-primary-col">
+              <header class="device-library-intro">
+                <h2 data-i18n="workspace.deviceLibrary">Devices</h2>
+                <p data-i18n="workspace.chooseDevice">Choose a device to view its desktop and tools.</p>
+              </header>
+          <!-- Saved recent devices -->
+          <div id="recentDevicesWrap" class="recent-wrap workspace-device-card" hidden>
+            <div class="recent-head">
+              <span data-i18n="cast.recentDevicesTitle">Recently Trusted Devices</span>
+              <button id="clearRecentBtn" type="button" class="text-btn" data-i18n="cast.clearRecentBtn">Clear History</button>
+            </div>
+            <div id="recentDevicesList" class="recent-list"></div>
+          </div>
+              <div class="sub-toggle-row">
+                <button id="modeWifiBtn" type="button" class="chip-btn active" data-i18n="cast.modeWifi">LAN Wireless (WSS)</button>
+                <button id="modeUsbBtn" type="button" class="chip-btn" data-i18n="cast.modeUsb">USB Local Forward (No Cert)</button>
+              </div>
+
+          <!-- Desktop Companion Native mDNS Discovery Panel (Tauri only) -->
+          <div id="desktopMdnsSection" class="info-box desktop-panel" hidden>
+            <div class="info-box-head">
+              <strong data-i18n="cast.mdnsTitle">Online LAN Devices (mDNS Discovery)</strong>
+              <button id="refreshMdnsBtn" type="button" class="mini-btn" data-i18n="cast.mdnsRefresh">Rescan</button>
+            </div>
+            <div id="desktopMdnsList" class="mdns-chip-list">
+              <span class="hint-text" data-i18n="cast.mdnsScanning">Scanning for _opaldesk._tcp devices on LAN… Enable "Interconnect → Wireless Share" on your phone.</span>
+            </div>
+          </div>
+
+          <!-- Desktop Companion Native USB ADB Panel (Tauri only) -->
+          <div id="desktopUsbSection" class="info-box desktop-panel" hidden>
+            <div class="info-box-head">
+              <strong data-i18n="cast.usbSectionTitle">USB Direct Cast (Built-in ADB Bootstrap)</strong>
+              <button id="scanAdbDevicesBtn" type="button" class="mini-btn" data-i18n="cast.usbScanBtn">Scan USB Devices</button>
+            </div>
+            <p id="adbStatusHint" class="hint-text" data-i18n="cast.adbChecking">Checking local ADB environment…</p>
+            <div id="desktopAdbList" class="adb-device-list"></div>
+            <details id="adbPathDetails" class="adb-path-details">
+              <summary id="adbPathSummary" data-i18n="cast.adbSummaryDefault">Custom adb.exe path (optional · remembered once saved)</summary>
+              <div class="adb-path-row">
+                <input id="customAdbPathInput" type="text" data-i18n-placeholder="cast.adbPathPlaceholder" placeholder="e.g. C:\Android\platform-tools\adb.exe (quoted path or folder supported)" autocomplete="off" />
+                <button id="saveAdbPathBtn" type="button" class="mini-btn" data-i18n="cast.adbSaveBtn">Save Path</button>
+                <button id="clearAdbPathBtn" type="button" class="mini-btn" data-i18n="cast.adbClearBtn" hidden>Clear</button>
+              </div>
+            </details>
+            <div id="desktopUsbTetherWrap" class="usb-tether-beta-box">
+              <div class="info-box-head">
+                <label class="switch-row compact-switch">
+                  <input id="usbTetherBetaCheck" type="checkbox" />
+                  <span data-i18n="cast.usbTetherEnable">Enable USB Tethering Auto-Discovery (No ADB)</span>
+                  <span class="status-pill warn mono">Beta</span>
+                </label>
+                <button id="scanUsbTetherBtn" type="button" class="mini-btn" data-i18n="cast.usbTetherRefresh" hidden>Rescan</button>
+              </div>
+              <p id="usbTetherBetaHint" class="hint-text" data-i18n="cast.usbTetherHint">
+                Optional experimental feature (off by default, does not affect ADB Cast, not guaranteed on all devices): detects OpalDesk phones on Windows USB Tethering (RNDIS / NCM) adapters.
+              </p>
+              <div id="desktopUsbTetherList" class="mdns-chip-list" hidden></div>
+            </div>
+          </div>
+
+          <details id="workspaceManualConnection" class="device-manual" open>
+          <summary data-i18n="workspace.manualDevice">Connect by address</summary>
+          <div class="device-manual-body">
+          <div id="usbHelperBox" class="info-box" hidden>
+            <div class="info-box-head">
+              <strong data-i18n="cast.usbHelperTitle">USB Cert-Free Fast Channel</strong>
+              <button id="copyAdbForwardBtn" type="button" class="mini-btn" data-i18n="cast.copyForwardCmd">Copy Forward Command</button>
+            </div>
+            <code id="usbForwardCode" class="mono-code">adb forward tcp:19878 localabstract:opaldesk_stream</code>
+            <p id="usbForwardHint" class="hint-text">Run the command above in your terminal, then click "Start Web Cast" to connect directly via ws://127.0.0.1:19878/ws.</p>
+          </div>
+
+          <div class="form-grid">
+            <label class="field">
+              <span id="castHostLabel" data-i18n="cast.hostLabelWifi">Phone LAN IP</span>
+              <input id="castHostInput" type="text" data-i18n-placeholder="cast.hostPlaceholder" placeholder="e.g. 192.168.31.88" autocomplete="off" />
+            </label>
+            <label class="field field-sm">
+              <span data-i18n="cast.portLabel">Cast Port</span>
+              <input id="castPortInput" type="text" inputmode="numeric" value="19878" />
+            </label>
+          </div>
+
+          <section id="workspaceSettingsPanel" class="workspace-settings-panel" hidden>
+          <label class="field"><span data-i18n="workspace.settingsSearch">Search settings</span><input id="workspaceSettingsSearch" type="search" data-i18n-placeholder="workspace.settingsSearch" placeholder="Search settings" autocomplete="off" /></label>
+          <h3 class="workspace-setting-heading" data-i18n="workspace.videoSettings">Video quality</h3>
+          <div class="form-grid three-col">
+            <label class="field">
+              <span data-i18n="cast.codecLabel">Video Codec</span>
+              <select id="castCodecSelect">
+                <option value="h264" data-i18n="cast.codecH264">H.264 (Recommended · Universal)</option>
+                <option value="hevc" data-i18n="cast.codecHevc">HEVC / H.265 (High Quality)</option>
+                <option value="av1" data-i18n="cast.codecAv1" disabled>AV1 (Beta)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span data-i18n="cast.fpsLabel">Target FPS</span>
+              <select id="castFpsSelect" aria-describedby="castFpsHint"></select>
+              <small class="fps-hint" id="castFpsHint" data-i18n="cast.fpsHint"></small>
+            </label>
+            <label class="field">
+              <span data-i18n="cast.bitrateLabel">Quality / Bitrate</span>
+              <select id="castBitrateSelect">
+                <option value="auto" selected data-i18n="cast.bitrateAuto">Auto (Real-time Adaptive)</option>
+                <option value="8000" data-i18n="cast.bitrate8">8 Mbps (Balanced)</option>
+                <option value="16000" data-i18n="cast.bitrate16">16 Mbps (HD)</option>
+                <option value="24000" data-i18n="cast.bitrate24">24 Mbps (2K Crisp)</option>
+                <option value="36000" data-i18n="cast.bitrate36">36 Mbps (High FPS)</option>
+                <option value="50000" data-i18n="cast.bitrate50">50 Mbps (Ultra)</option>
+                <option value="80000" data-i18n="cast.bitrate80">80 Mbps (Lossless)</option>
+                <option value="100000" data-i18n="cast.bitrate100">100 Mbps (Max Wired)</option>
+                <option value="custom" data-i18n="cast.bitrateCustom">Custom (4–100 Mbps)</option>
+              </select>
+              <div id="castCustomBitrateWrap" class="custom-bitrate-row" hidden>
+                <input id="castCustomBitrateInput" type="number" min="4" max="100" step="1" value="50" placeholder="50" />
+                <span class="custom-bitrate-unit mono">Mbps (4–100)</span>
+              </div>
+            </label>
+          </div>
+
+          <h3 class="workspace-setting-heading" data-i18n="workspace.audioSettings">Audio</h3>
+          <label class="switch-row">
+            <input id="castAudioCheck" type="checkbox" checked />
+            <span data-i18n="cast.audioSyncLabel">Stream phone system audio (48kHz stereo AAC-LC)</span>
+          </label>
+
+          <label class="switch-row">
+            <input id="castToolbarVisibleCheck" type="checkbox" checked />
+            <span data-i18n="cast.toolbarVisibleLabel">Show cast toolbar</span>
+            <span data-i18n="cast.toolbarVisibleHint">To show it temporarily, return to this window or press Ctrl/⌘+Shift+Y.</span>
+          </label>
+          <h3 id="workspaceDesktopSettingsHeading" class="workspace-setting-heading" data-i18n="workspace.desktopSettings" hidden>Desktop behavior</h3>
+          <label id="hideToTrayRow" class="switch-row" hidden>
+            <input id="hideToTrayCheck" type="checkbox" checked />
+            <span data-i18n="cast.hideToTrayLabel">Minimize to system tray on close (keeps notifications, Call HUD &amp; Companion Mode online)</span>
+          </label>
+
+          <p id="workspaceSettingsEmpty" class="hint-text" role="status" data-i18n="workspace.noSettings" hidden>No matching settings</p>
+          </section>
+          <!-- Certificate Trust Guided Helper -->
+          <div id="castTrustBox" class="alert-banner info" hidden>
+            <div class="banner-body">
+              <strong data-i18n="cast.trustTitle">Trust Phone Certificate for First LAN Connection</strong>
+              <p id="castTrustMsg" data-i18n="cast.trustDefaultMsg">Browsers block self-signed LAN certificates by default. Click the button on the right, choose "Advanced → Proceed", and you will return here automatically.</p>
+            </div>
+            <button id="openCastTrustBtn" type="button" class="primary-btn compact" data-i18n="cast.trustBtn">Step 1: Trust Device Cert</button>
+          </div>
+
+          <div id="castErrorBox" class="alert-banner danger" hidden></div>
+
+          <label class="switch-row">
+            <input id="reversePairingCheck" type="checkbox" />
+            <span data-i18n="cast.reversePairing">Scan computer QR on phone (new pairing)</span>
+          </label>
+          <div class="cta-row">
+            <button id="connectCastBtn" type="button" class="primary-btn full" data-i18n="cast.connectWebBtn">Start Web Cast</button>
+          </div>
+          </div></details>
+            </div><!-- /.cast-primary-col -->
+
+            <div class="cast-companion-col">
+          <!-- Background Companion Hub (Notifications, Media Remote, Handoff, Call, OTP, Files/APK) -->
+          <div id="companionHubCard" class="info-box companion-hub-card">
+            <div class="info-box-head">
+              <div class="standalone-history-title-group">
+                <strong data-i18n="workspace.background">Background connections</strong>
+                <span id="companionStatusPill" class="status-pill" data-i18n="companion.statusIdle">Disconnected</span>
+                <select id="companionDeviceSelect" aria-label="Device" hidden></select>
+                <span id="companionClipboardOwner" class="hint-text"></span>
+              </div>
+              <div class="standalone-history-actions">
+                <button id="companionConnectBtn" type="button" class="mini-btn" data-i18n="companion.connectBtn">Companion Only</button>
+                <button id="companionTransfersBtn" type="button" class="mini-btn" data-i18n="fm.taskTitle">Transfers</button>
+                <button id="companionDisconnectBtn" type="button" class="mini-btn" data-i18n="companion.disconnectBtn" hidden>Disconnect</button>
+              </div>
+            </div>
+            <p class="hint-text" data-i18n="workspace.backgroundHint">Files and notifications can stay connected without casting. Choose their device here.</p>
+
+            <div id="companionBody" class="companion-body" hidden>
+              <div class="companion-tools-row">
+                <button id="companionFilesBtn" type="button" class="btn-pill small primary" data-i18n="companion.btnFiles">Phone Files</button>
+                <button id="companionClipboardBtn" type="button" class="btn-pill small" data-i18n="companion.clipboardManual">Device clipboard</button>
+                <button id="companionStorageBtn" type="button" class="btn-pill small" data-i18n="companion.btnStorage">Storage Analyzer</button>
+                <button id="companionApkBtn" type="button" class="btn-pill small" data-i18n="companion.btnApk">Wireless APK</button>
+                <button id="companionDialerBtn" type="button" class="btn-pill small" data-i18n="companion.btnDialer">Quick Dialer</button>
+              </div>
+
+              <div id="companionHandoffRow" class="companion-strip" hidden>
+                <div class="companion-strip-text">
+                  <span class="status-pill ok" data-i18n="companion.handoffBadge">Handoff</span>
+                  <strong id="companionHandoffApp"></strong>
+                </div>
+                <button id="companionHandoffPopoutBtn" type="button" class="btn-pill small primary" data-i18n="companion.handoffPopoutBtn">Open on PC</button>
+              </div>
+
+              <div id="companionOtpBar" class="companion-strip otp" hidden>
+                <div class="companion-strip-text">
+                  <span id="companionOtpFrom" class="status-pill warn" data-i18n="companion.otpBadge">OTP</span>
+                  <code id="companionOtpCode" class="mono companion-otp-code">------</code>
+                </div>
+                <button id="companionOtpCopyBtn" type="button" class="btn-pill small primary" data-i18n="companion.otpCopyBtn">Copy OTP</button>
+              </div>
+
+              <div id="companionCallBanner" class="companion-call-banner" hidden></div>
+
+              <div id="companionMediaBox" class="companion-media-box" hidden>
+                <img id="companionMediaArt" class="companion-media-art" alt="" hidden />
+                <div class="companion-media-meta">
+                  <div id="companionMediaTitle" class="companion-media-title" data-i18n="companion.mediaNowPlaying">Now Playing</div>
+                  <div id="companionMediaArtist" class="companion-media-artist"></div>
+                </div>
+                <div class="companion-media-ctrls">
+                  <button id="companionMediaPrevBtn" type="button" class="mini-btn" data-i18n-title="companion.mediaPrevTitle" title="Previous Track">⏮</button>
+                  <button id="companionMediaPlayBtn" type="button" class="mini-btn" data-i18n-title="companion.mediaPlayTitle" data-i18n="companion.mediaPlay" title="Play / Pause">Play</button>
+                  <button id="companionMediaNextBtn" type="button" class="mini-btn" data-i18n-title="companion.mediaNextTitle" title="Next Track">⏭</button>
+                </div>
+              </div>
+
+              <div class="companion-notif-section">
+                <div class="info-box-head">
+                  <div class="standalone-history-title-group">
+                    <span class="companion-sub-label" data-i18n="companion.notifTitle">Notification Sync</span>
+                    <span id="companionNotifCount" class="status-pill mono">0</span>
+                  </div>
+                  <button id="companionClearNotifsBtn" type="button" class="text-btn" data-i18n="companion.clearAllBtn" hidden>Clear All</button>
+                </div>
+                <div id="companionNotifList" class="companion-notif-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- BLE Nearby Discovery & 1-Click Instant Hotspot (Windows Desktop Tauri only) -->
+          <div id="bleNearbyCard" class="info-box desktop-panel" hidden>
+            <div class="info-box-head">
+              <strong data-i18n="companion.bleTitle">BLE Nearby Discovery &amp; Instant Hotspot</strong>
+              <button id="refreshBleBtn" type="button" class="mini-btn" data-i18n="companion.bleRefreshBtn">Scan Nearby</button>
+            </div>
+            <p id="bleNearbyNote" class="hint-text" data-i18n="companion.bleDetecting">Checking BLE Nearby Discovery…</p>
+            <div id="bleNearbyList" class="adb-device-list"></div>
+          </div>
+
+          <!-- Recent Standalone Floating App Windows Bar -->
+          <div id="workspaceHistoryHome">
+          <div id="standaloneHistorySection" class="info-box standalone-history-box">
+            <div class="info-box-head">
+              <div class="standalone-history-title-group">
+                <strong data-i18n="standalone.historyTitle">Recent Standalone Windows</strong>
+                <span id="standaloneQuotaPill" class="status-pill mono">0/3</span>
+              </div>
+              <div class="standalone-history-actions">
+                <button id="closeAllStandaloneBtn" type="button" class="mini-btn" data-i18n="standalone.closeAllBtn" hidden>Close All</button>
+                <button id="clearStandaloneHistoryBtn" type="button" class="text-btn" data-i18n="standalone.clearHistoryBtn" hidden>Clear History</button>
+              </div>
+            </div>
+            <p class="hint-text" data-i18n="standalone.historyHint">Up to 3 concurrent Standalone Windows. Click a recent app to launch directly without opening full desktop.</p>
+            <div id="standaloneHistoryList" class="standalone-history-grid">
+              <span class="hint-text" data-i18n="standalone.historyEmpty">No recent windows yet: click "Standalone Window" on a device card or launch from the toolbar.</span>
+            </div>
+          </div>
+
+          </div><!-- workspaceHistoryHome -->
+            </div><!-- /.cast-companion-col -->
+          </div><!-- /.cast-workspace-grid -->
+          </section>
+          <section id="workspaceDevicePage" class="workspace-device-page" hidden>
+            <button id="workspaceDeviceBack" class="mini-btn" type="button" data-i18n="workspace.backDevices">Back to devices</button>
+            <div class="device-detail-layout">
+            <nav class="device-picker-rail" data-i18n-aria="workspace.deviceLibrary" aria-label="Devices">
+              <h2 data-i18n="workspace.deviceLibrary">Devices</h2>
+              <div id="workspaceDeviceRail"></div>
+            </nav>
+            <div class="device-detail-content">
+            <div class="workspace-device-hero"><p class="device-eyebrow" data-i18n="workspace.selection">Selected device</p><h2 id="workspaceDeviceTitle" tabindex="-1"></h2><p id="workspaceDeviceSubtitle" class="mono"></p>
+              <label id="workspaceRouteField" class="field device-route-field" hidden><span data-i18n="workspace.activeRoute">Connection path</span><select id="workspaceRouteSelect"></select></label>
+              <p id="workspaceDeviceUnavailable" role="status" data-i18n="workspace.unavailable" hidden>Device unavailable. Return to devices to reconnect.</p>
+              <div id="workspaceDeviceActions" class="workspace-detail-actions"></div>
+            </div>
+            <section class="device-tools-panel">
+              <h3 data-i18n="workspace.toolsHeading">Device tools</h3>
+              <div class="device-tool-actions"><span id="workspaceAppAction"></span>
+                <button id="workspaceFilesAction" type="button" class="mini-btn" data-i18n="workspace.filesAction" disabled>Browse files</button>
+                <button id="workspaceChooseBackground" type="button" class="mini-btn" data-i18n="workspace.chooseBackground">Choose a background device</button>
+              </div>
+              <p id="workspaceFilesHint" class="hint-text" data-i18n="workspace.filesOffline">No verified file connection for this device. Choose the device under Background connections instead.</p>
+            </section>
+            <div id="workspaceDeviceHistory"></div>
+            <p id="workspaceHistoryEmpty" class="hint-text" data-i18n="workspace.noHistory" hidden>No recent apps for this device.</p>
+            </div></div>
+          </section>
+        </div>
+
+        <!-- ===== TAB 2: LAN ACTIVATION HUB ===== -->
+        <div id="paneActivate" class="tab-pane" hidden>
+          <p class="pane-intro" data-i18n="activate.intro">
+            Open "Activate → Web Activation" in the OpalDesk Android app, then keep your phone on "Developer Options → Wireless Debugging → Pair device with pairing code" to activate cable-free.
+          </p>
+
+          <div class="form-grid three-col">
+            <label class="field">
+              <span data-i18n="activate.hostLabel">Phone LAN IP</span>
+              <input id="actHostInput" type="text" data-i18n-placeholder="cast.hostPlaceholder" placeholder="e.g. 192.168.31.88" autocomplete="off" />
+            </label>
+            <label class="field">
+              <span data-i18n="activate.portLabel">Activation Port</span>
+              <input id="actPortInput" type="number" value="19879" min="1" max="65535" />
+            </label>
+            <label class="field">
+              <span data-i18n="activate.codeLabel">6-Digit Session Code</span>
+              <input id="actCodeInput" type="text" inputmode="numeric" maxlength="6" data-i18n-placeholder="activate.codePlaceholder" placeholder="6-digit phone code" autocomplete="off" />
+            </label>
+          </div>
+
+          <div id="actTrustBox" class="alert-banner info" hidden>
+            <div class="banner-body">
+              <strong data-i18n="activate.trustTitle">Trust Activation Service Certificate</strong>
+              <p data-i18n="activate.trustDesc">Click the button on the right to trust the phone :19879 local certificate, then return here automatically.</p>
+            </div>
+            <button id="openActTrustBtn" type="button" class="primary-btn compact" data-i18n="activate.trustBtn">Trust Activation Cert</button>
+          </div>
+
+          <div id="actErrorBox" class="alert-banner danger" hidden></div>
+
+          <div class="cta-row">
+            <button id="connectActBtn" type="button" class="primary-btn full" data-i18n="activate.connectBtn">Connect Activation Service</button>
+            <button id="disconnectActBtn" type="button" class="ghost-btn" data-i18n="activate.disconnectBtn" hidden>Disconnect</button>
+          </div>
+
+          <!-- Connected Activation Workspace -->
+          <div id="actWorkspace" class="act-workspace" hidden>
+            <div class="device-status-strip">
+              <div>
+                <strong id="actDeviceTitle" data-i18n="activate.connectedTitle">Phone Connected</strong>
+                <div id="actDiscoverySummary" class="mono small-muted" data-i18n="activate.waitingMdns">Waiting for mDNS Wireless Debugging ports…</div>
+              </div>
+              <span id="actDaemonBadge" class="status-pill" data-i18n="activate.daemonInactive">Inactive</span>
+            </div>
+
+            <div class="act-panel">
+              <h3 data-i18n="activate.step1Title">① Pair &amp; Activate Wireless Debugging (First Time)</h3>
+              <div class="form-grid three-col">
+                <label class="field">
+                  <span data-i18n="activate.pairPortLabel">Pairing Port (Auto)</span>
+                  <input id="adbPairPortInput" type="number" data-i18n-placeholder="activate.pairPortPlaceholder" placeholder="Auto-filled" />
+                </label>
+                <label class="field">
+                  <span data-i18n="activate.pairCodeLabel">6-Digit Pairing Code</span>
+                  <input id="adbPairCodeInput" type="text" inputmode="numeric" maxlength="6" data-i18n-placeholder="activate.pairCodePlaceholder" placeholder="Enter system pairing code" />
+                </label>
+                <label class="field">
+                  <span data-i18n="activate.connPortLabel">Connect Port (Optional)</span>
+                  <input id="adbConnPortInput" type="number" data-i18n-placeholder="activate.connPortPlaceholder" placeholder="Auto-filled" />
+                </label>
+              </div>
+              <label class="switch-row">
+                <input id="actAutoCastCheck" type="checkbox" checked />
+                <span data-i18n="activate.autoCastLabel">Auto-enable Wireless Share and switch to Web Cast after activation</span>
+              </label>
+              <div class="cta-row">
+                <button id="actPairStartBtn" type="button" class="primary-btn" data-i18n="activate.pairStartBtn">Pair &amp; Activate Engine</button>
+                <button id="actDirectConnBtn" type="button" class="ghost-btn" data-i18n="activate.directConnBtn">Already Paired · Connect</button>
+                <button id="actShizukuBtn" type="button" class="ghost-btn" data-i18n="activate.shizukuBtn" hidden>Instant Shizuku Activate</button>
+              </div>
+            </div>
+
+            <div class="log-panel">
+              <div class="log-head">
+                <span data-i18n="activate.logTitle">Live Activation Log</span>
+                <button id="actRefreshStateBtn" type="button" class="mini-btn" data-i18n="activate.refreshPortsBtn">Refresh Ports</button>
+              </div>
+              <pre id="actLogOutput" class="log-output mono"></pre>
+            </div>
+
+            <details class="fallback-details">
+              <summary data-i18n="activate.fallbackSummary">Fallback: Copy Terminal Wireless ADB Command</summary>
+              <div class="fallback-body">
+                <code id="actFallbackCmd" class="mono-code"></code>
+                <button id="copyActFallbackBtn" type="button" class="mini-btn" data-i18n="activate.copyCmdBtn">Copy Command</button>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div id="paneSettings" class="tab-pane" role="tabpanel" aria-labelledby="tabSettingsBtn" hidden>
+          <div id="workspaceSettingsSlot"></div>
+        </div>
+
+        <!-- ===== TAB 3: DIAGNOSTICS LOGS & FEEDBACK ===== -->
+        <div id="paneLogs" class="tab-pane" hidden>
+          <div class="diag-hero-card">
+            <div class="diag-hero-top">
+              <div>
+                <h2 class="diag-title" data-i18n="diag.title">Diagnostics Log &amp; Issue / Feature Feedback</h2>
+                <div id="diagDeviceMeta" class="small-muted mono">OpalCast Client</div>
+              </div>
+              <div class="diag-hero-cta">
+                <button id="openBugReportBtn" type="button" class="primary-btn compact" data-i18n="diag.bugReportBtn">Report Issue</button>
+                <button id="openFeatureReportBtn" type="button" class="ghost-btn compact" data-i18n="diag.featureReportBtn">Request Feature</button>
+              </div>
+            </div>
+
+            <div class="diag-metrics-row">
+              <div class="diag-metric-pill">
+                <span data-i18n="diag.metricTotal">Log Entries</span>
+                <strong id="diagMetricTotal" class="mono">0</strong>
+              </div>
+              <div class="diag-metric-pill warn">
+                <span data-i18n="diag.metricWarn">Warnings / Errors</span>
+                <strong id="diagMetricWarn" class="mono">0</strong>
+              </div>
+              <div class="diag-metric-pill accent">
+                <span data-i18n="diag.metricQuota">Daily Quota</span>
+                <strong id="diagMetricQuota" class="mono">5/5</strong>
+              </div>
+            </div>
+
+            <div class="qq-channel-banner">
+              <span><span data-i18n="diag.qqBannerPrefix">Community QQ Channel: </span><a id="joinQqChannelLink" href="https://pd.qq.com/s/a1lx3pj7ii?b=9" target="_blank" rel="noopener noreferrer">OpalDesk</a><span data-i18n="diag.qqBannerSuffix"> (troubleshooting / feature ideas / releases)</span></span>
+              <button id="copyQqChannelBtn" type="button" class="mini-btn" data-i18n="diag.copyQqBtn">Copy Link</button>
+            </div>
+
+            <div class="diag-toolbar-row">
+              <button id="refreshLogsBtn" type="button" class="mini-btn" data-i18n="diag.refreshLogsBtn">Refresh</button>
+              <button id="copyLogsBtn" type="button" class="mini-btn" data-i18n="diag.copyLogsBtn">Copy Report</button>
+              <button id="exportLogsBtn" type="button" class="mini-btn" data-i18n="diag.exportLogsBtn">Export .txt</button>
+              <button id="clearLogsBtn" type="button" class="mini-btn danger-outline" data-i18n="diag.clearLogsBtn">Clear Logs</button>
+            </div>
+          </div>
+
+          <!-- Feedback Tracking Section -->
+          <div id="feedbackTrackingSection" class="info-box diag-card">
+            <div class="info-box-head">
+              <div class="standalone-history-title-group">
+                <strong data-i18n="diag.trackingTitle">My Feedback Tracking</strong>
+                <span id="feedbackSyncMeta" class="small-muted"></span>
+              </div>
+              <div class="standalone-history-actions">
+                <button id="lookupFeedbackBtn" type="button" class="mini-btn" data-i18n="diag.lookupBtn">Lookup Code</button>
+                <button id="refreshFeedbackBtn" type="button" class="mini-btn" data-i18n="diag.refreshFeedbackBtn">Refresh Status</button>
+              </div>
+            </div>
+
+            <div id="feedbackLookupBar" class="feedback-lookup-bar" hidden>
+              <input id="feedbackLookupInput" type="text" maxlength="9" data-i18n-placeholder="diag.lookupPlaceholder" placeholder="Enter 8-char feedback code (e.g. A1B2C3D4)" autocomplete="off" />
+              <button id="submitFeedbackLookupBtn" type="button" class="primary-btn compact" data-i18n="diag.lookupSubmitBtn">Lookup</button>
+              <button id="cancelFeedbackLookupBtn" type="button" class="mini-btn" data-i18n="diag.lookupCollapseBtn">Hide</button>
+            </div>
+            <div id="feedbackLookupStatus" class="hint-text" hidden></div>
+            <div id="feedbackRecordsList" class="feedback-records-list">
+              <span class="hint-text" data-i18n="diag.recordsEmptyDesktop">No local feedback records yet. Submit an issue/idea or click "Lookup Code" to track progress.</span>
+            </div>
+          </div>
+
+          <!-- Live Log Stream -->
+          <div class="info-box diag-card">
+            <div class="info-box-head">
+              <strong data-i18n="diag.liveLogTitle">Diagnostics Log</strong>
+              <div class="diag-filter-chips">
+                <button id="logWarnOnlyBtn" type="button" class="chip-btn compact-chip" data-i18n="diag.warnOnlyBtn">Warn / Error</button>
+                <button id="logOrderBtn" type="button" class="chip-btn compact-chip active" data-i18n="diag.orderNewest">Newest First</button>
+              </div>
+            </div>
+            <input id="logSearchInput" type="search" class="diag-search-input" data-i18n-placeholder="diag.searchPlaceholder" placeholder="Filter logs by tag or keyword…" autocomplete="off" />
+            <div id="diagLogConsole" class="diag-log-console mono"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+  </div>
+
+  <!-- ==================== FULLSCREEN CAST STAGE ==================== -->
+  <div id="stageView" class="stage-shell" hidden>
+    <button id="castPreviewRestore" class="cast-preview-restore" type="button" hidden
+        data-i18n-title="stage.restorePreview" data-i18n-aria="stage.restorePreview">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+        <path d="M2 6V2h4m4 0h4v4M2 10v4h4m4 0h4v-4"/>
+      </svg>
+    </button>
+    <!-- Minimal top grab handle to reveal auto-hidden toolbar without blocking app top bars -->
+    <button id="stageRevealHandle" type="button" class="stage-reveal-handle" data-i18n-title="stage.revealHandleTitle" data-i18n-aria="stage.revealHandleTitle" title="Show toolbar" aria-label="Show toolbar">
+      <span></span>
+    </button>
+
+    <div class="receiver-fullscreen-exits">
+      <button id="hiddenExitRemoteFsBtn" type="button" hidden data-i18n="stage.hiddenExitRemoteFs">Exit app fullscreen</button>
+      <button id="hiddenExitLocalFsBtn" type="button" hidden data-i18n="stage.hiddenExitLocalFs">Exit this screen’s fullscreen</button>
+    </div>
+    <!-- Floating Top Liquid Glass Pill Bar -->
+    <div class="hidden-toolbar-capture-status" role="status">
+      <span id="castRecordingStatus" data-i18n="cast.localRecordingActive" hidden>Recording</span>
+      <span id="castMicStatus" data-i18n="cast.localMicActive" hidden>Mic on</span>
+      <span id="castCameraStatus" data-i18n="cast.localCameraActive" hidden>Camera on</span>
+    </div>
+    <div id="stageToolbar" class="stage-toolbar">
+      <div class="tb-left">
+        <button id="tbDragGrip" type="button" class="tb-drag-grip" data-i18n-title="stage.dragToolbar" data-i18n-aria="stage.dragToolbar" title="Drag controls" aria-label="Drag controls">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="5.5" cy="3" r="1.3"/><circle cx="10.5" cy="3" r="1.3"/><circle cx="5.5" cy="8" r="1.3"/><circle cx="10.5" cy="8" r="1.3"/><circle cx="5.5" cy="13" r="1.3"/><circle cx="10.5" cy="13" r="1.3"/></svg>
+        </button>
+        <span class="live-dot"></span>
+        <strong id="stagePeerName">Android</strong>
+        <span id="stageTelemetry" class="mono tb-meta" data-i18n="stage.waitingVideo">Waiting for video…</span>
+      </div>
+      <div class="tb-actions">
+        <button id="tbBackBtn" type="button" class="tb-btn tb-icon-btn" data-i18n-title="stage.backTitle" data-i18n-aria="stage.backAria" title="Back (Esc / Right-Click)" aria-label="Back">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 3.2L5.5 8l5 4.8" /></svg>
+        </button>
+        <button id="tbHomeBtn" type="button" class="tb-btn tb-icon-btn" data-i18n-title="stage.homeTitle" data-i18n-aria="stage.homeAria" title="Show Desktop" aria-label="Show Desktop">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.2 7.8L8 2.6l5.8 5.2M4 7.2v5.8h8V7.2" /></svg>
+        </button>
+        <button id="tbExitAppFsBtn" type="button" class="tb-btn active" data-i18n="stage.exitAppFsBtn" data-i18n-title="stage.exitAppFsTitle" title="Exit remote app fullscreen" hidden>Exit Fullscreen</button>
+        <span class="tb-sep" aria-hidden="true"></span>
+        <button id="tbPinBtn" type="button" class="tb-btn" data-i18n="standalone.pinBtn" data-i18n-title="standalone.pinOffTitle" title="Pin window on top (Ctrl+Alt+T)" hidden>Pin</button>
+        <div id="tbStandalonePrefsGroup" class="tb-standalone-prefs" hidden>
+          <button id="tbPopoutFavoriteBtn" type="button" class="tb-btn" data-i18n-title="standalone.favAddTitle" title="Favorite &amp; pin to top">☆</button>
+          <select id="tbPopoutPresetSelect" class="tb-select" data-i18n-title="standalone.presetSelectTitle" title="Window aspect preset">
+            <option value="phone" data-i18n="standalone.presetPhone">Phone</option>
+            <option value="fold" data-i18n="standalone.presetFold">Fold</option>
+            <option value="tablet" data-i18n="standalone.presetTablet">Tablet</option>
+            <option value="custom" data-i18n="standalone.presetCustom">Free</option>
+          </select>
+          <button id="tbPopoutCompatBtn" type="button" class="tb-btn" data-i18n="standalone.compatBtn" data-i18n-title="standalone.compatOffTitle" title="Enable 1080×1920 @400DPI compatibility resolution">Compat</button>
+          <select id="tbPopoutDpiSelect" class="tb-select" data-i18n-title="standalone.dpiSelectTitle" title="Per-app DPI">
+            <option value="0" data-i18n="standalone.dpiAuto">Auto DPI</option>
+            <option value="240">240</option>
+            <option value="280">280</option>
+            <option value="320">320</option>
+            <option value="360">360</option>
+            <option value="400">400</option>
+            <option value="440">440</option>
+          </select>
+        </div>
+        <button id="tbBlackoutBtn" type="button" class="tb-btn" data-i18n="stage.blackoutBtn" data-i18n-title="stage.blackoutTitle" title="Toggle Host Screen Off (Ctrl+Alt+B)">Screen Off</button>
+        <button id="tbWorkspaceQuickBtn" type="button" class="tb-btn tb-icon-btn" data-i18n-title="quick.title" data-i18n-aria="quick.title" aria-haspopup="dialog" aria-controls="workspaceQuickDialog" hidden>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="3" width="11" height="10" rx="2"/><path d="M2.5 7h11M7 7v6"/></svg>
+        </button>
+        <button id="tbAppsBtn" type="button" class="tb-btn" data-i18n="stage.appsBtn" data-i18n-title="stage.appsTitle" title="Open phone apps or Standalone Windows">Apps</button>
+        <button id="tbFilesBtn" type="button" class="tb-btn" data-i18n="stage.filesBtn" data-i18n-title="stage.filesTitle" title="Phone Files / Storage Analyzer / Wireless APK">Files</button>
+        <button id="tbDialerBtn" type="button" class="tb-btn" data-i18n="stage.dialerBtn" data-i18n-title="stage.dialerTitle" title="Quick Dialer">Dialer</button>
+        <button id="tbScreenshotBtn" type="button" class="tb-btn" data-i18n="stage.screenshotBtn" data-i18n-title="stage.screenshotTitle" title="Save screenshot to Desktop &amp; copy to clipboard">Shot</button>
+        <button id="tbRecordBtn" type="button" class="tb-btn" data-i18n-title="stage.recordTitle" title="Start / Stop screen recording"><span id="tbRecordLabel" data-i18n="cast.recordLabel">Record</span></button>
+        <button id="tbInputModeBtn" type="button" class="tb-btn" data-i18n="stage.mouseBtn" data-i18n-title="stage.inputModeTitle" title="Mouse Pointer / Touch Swipe compatibility">Mouse</button>
+        <button id="tbStatsBtn" type="button" class="tb-btn" aria-pressed="false" data-i18n="workspace.performance">Performance</button>
+        <button id="tbQualityBtn" type="button" class="tb-btn" data-i18n="stage.qualityBtn" data-i18n-title="stage.qualityTitle" title="Resolution &amp; Refresh Rate">Quality</button>
+        <span class="tb-sep" aria-hidden="true"></span>
+        <button id="tbKeyboardBtn" type="button" class="tb-btn tb-icon-btn" data-i18n-title="stage.keyboardTitle" data-i18n-aria="stage.keyboardAria" title="Toggle soft keyboard" aria-label="Soft Keyboard">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9" rx="1.8" /><path d="M4.2 6.8h.01M6.7 6.8h.01M9.3 6.8h.01M11.8 6.8h.01M4.8 9.8h6.4" /></svg>
+        </button>
+        <button id="tbMicBtn" type="button" class="tb-btn tb-icon-btn" data-i18n-title="stage.micTitle" data-i18n-aria="stage.micAria" title="Stream local microphone to phone" aria-label="Microphone">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="1.8" width="5" height="7.4" rx="2.5" /><path d="M3.2 7.4a4.8 4.8 0 0 0 9.6 0M8 12.2v2.2M5.2 14.4h5.6" /></svg>
+        </button>
+        <button id="tbCameraBtn" type="button" class="tb-btn tb-icon-btn" data-i18n-title="stage.camTitle" data-i18n-aria="stage.camAria" title="Root required: map local webcam to phone" aria-label="Camera">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3.8" width="8.6" height="8.4" rx="1.8" /><path d="M10.3 6.4l4.2-2.1v7.4l-4.2-2.1z" /></svg>
+        </button>
+        <button id="tbAudioBtn" type="button" class="tb-btn tb-icon-btn" data-i18n-title="stage.audioTitle" data-i18n-aria="stage.audioAria" title="Mute / Unmute audio" aria-label="Audio">
+          <svg class="tb-icon-sound-on" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.2 6.2h2.7l3.4-2.8v9.2L4.9 9.8H2.2zM11 5.6a3.4 3.4 0 0 1 0 4.8M12.9 3.8a6 6 0 0 1 0 8.4" /></svg>
+          <svg class="tb-icon-sound-off" viewBox="0 0 16 16" aria-hidden="true" hidden><path d="M2.2 6.2h2.7l3.4-2.8v9.2L4.9 9.8H2.2zM10.8 6l3.6 4M14.4 6l-3.6 4" /></svg>
+          <span class="tb-inline-label" data-i18n="stage.audioUnlockLabel" hidden>Unmute</span>
+        </button>
+        <button id="tbFullscreenBtn" type="button" class="tb-btn tb-icon-btn" data-i18n-title="stage.fsEnterTitle" data-i18n-aria="stage.fsEnterTitle" title="Fullscreen" aria-label="Fullscreen">
+          <svg class="tb-icon-fs-enter" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.4 6V2.4H6M10 2.4h3.6V6M13.6 10v3.6H10M6 13.6H2.4V10" /></svg>
+          <svg class="tb-icon-fs-exit" viewBox="0 0 16 16" aria-hidden="true" hidden><path d="M2.4 6H6V2.4M13.6 6H10V2.4M13.6 10H10v3.6M2.4 10H6v3.6" /></svg>
+          <span class="tb-inline-label" data-i18n="stage.fsExitBtnLabel" hidden>Exit</span>
+        </button>
+        <span class="tb-sep" aria-hidden="true"></span>
+        <button id="tbMoreControlsBtn" type="button" class="tb-btn" aria-expanded="false" data-i18n="workspace.moreControls">More controls</button>
+        <button id="tbDisconnectBtn" type="button" class="tb-btn danger" data-i18n="stage.disconnectBtn" data-i18n-title="stage.disconnectTitle" title="Disconnect Cast">Disconnect</button>
+      </div>
+    </div>
+
+    <!-- Video Surface + Drag-Drop Highlight -->
+    <div id="canvasWrap" class="canvas-wrap">
+      <canvas id="castCanvas" class="cast-canvas"></canvas>
+      <div id="dropOverlay" class="drop-overlay" hidden>
+        <div class="drop-card glass-surface" data-i18n="stage.dropCard">Drop files here to send to phone Download/OpalDesk</div>
+      </div>
+    </div>
+
+    <div class="workspace-hud-region">
+      <div id="workspaceStatsHud" class="workspace-stats-hud" hidden role="button" tabindex="0" aria-live="off" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home Enter" data-i18n-title="stage.moveHud">
+        <strong data-i18n="workspace.performance">Performance</strong><div id="workspaceStatsText" class="mono"></div>
+      </div>
+    </div>
+
+    <!-- Waiting for Phone Consent Modal -->
+    <div id="approvalOverlay" class="stage-overlay workspace-pairing" role="dialog" aria-modal="true" aria-labelledby="approvalTitle" hidden>
+      <div class="overlay-card glass-surface">
+        <div class="spinner"></div>
+        <h2 id="approvalTitle" data-i18n="stage.approvalTitle">Waiting for Phone Approval…</h2>
+        <p id="approvalDesc" data-i18n="stage.approvalDesc">Tap "Always Allow" or "Allow Once" on your phone notification or OpalDesk dialog.</p>
+        <div id="reversePairingCard" hidden>
+          <canvas id="reversePairingQr" aria-label="Pairing QR code" style="display:block;max-width:100%;height:auto;margin:12px auto;border-radius:8px;"></canvas>
+          <p data-i18n="stage.reversePairingHint">On the phone, open Interconnect → Share → Scan computer QR. Choose Allow Once or Always Allow.</p>
+        </div>
+        <button id="cancelConnectBtn" type="button" class="ghost-btn" data-i18n="stage.cancelConnectBtn">Cancel Connection</button>
+      </div>
+    </div>
+
+    <!-- Quality Popover -->
+    <div id="qualityPopover" class="stage-popover glass-surface" hidden>
+      <div class="pop-head">
+        <strong data-i18n="stage.qualityTitleHead">Quality &amp; Resolution</strong>
+        <button id="closeQualityPopBtn" type="button" class="mini-btn" data-i18n="common.close">Close</button>
+      </div>
+      <div class="pop-grid">
+        <button type="button" class="chip-btn" data-preset="auto" data-i18n="stage.presetAuto">Fit Window</button>
+        <button type="button" class="chip-btn" data-preset="1920x1080">1080p 16:9</button>
+        <button type="button" class="chip-btn" data-preset="2560x1440">2K 16:9</button>
+        <button type="button" class="chip-btn" data-preset="1280x800" data-i18n="stage.preset720p">720p Saver</button>
+      </div>
+      <div class="pop-row">
+        <label><span data-i18n="cast.fpsLabel">Target FPS</span>
+          <select id="liveFpsSelect" aria-describedby="liveFpsHint"></select>
+        </label>
+        <label><span data-i18n="stage.bitrateLabel">Bitrate</span>
+          <select id="liveBitrateSelect">
+            <option value="auto" selected data-i18n="stage.bitrateAutoLive">Auto (Adaptive)</option>
+            <option value="8000">8 Mbps</option>
+            <option value="16000">16 Mbps</option>
+            <option value="24000">24 Mbps</option>
+            <option value="36000">36 Mbps</option>
+            <option value="50000">50 Mbps</option>
+            <option value="80000">80 Mbps</option>
+            <option value="100000">100 Mbps</option>
+            <option value="custom" data-i18n="cast.bitrateCustom">Custom (4–100 Mbps)</option>
+          </select>
+          <div id="liveCustomBitrateWrap" class="custom-bitrate-row" hidden>
+            <input id="liveCustomBitrateInput" type="number" min="4" max="100" step="1" value="50" placeholder="50" />
+            <span class="custom-bitrate-unit mono">Mbps</span>
+          </div>
+        </label>
+      </div>
+      <small class="fps-hint" id="liveFpsHint" data-i18n="cast.fpsHint"></small>
+      <div class="pop-row">
+        <label><span data-i18n="stage.dpiLabel">Display Density (DPI)</span>
+          <select id="liveDpiSelect">
+            <option value="0" selected data-i18n="stage.dpiAuto">Auto</option>
+            <option value="160">160 DPI</option>
+            <option value="200">200 DPI</option>
+            <option value="240">240 DPI</option>
+            <option value="280">280 DPI</option>
+            <option value="320">320 DPI</option>
+            <option value="360">360 DPI</option>
+            <option value="420">420 DPI</option>
+          </select>
+        </label>
+      </div>
+      <label class="switch-row">
+        <input id="hideLocalCursorCheck" type="checkbox" />
+        <span data-i18n="stage.hideCursorLabel">Hide local mouse cursor (fixes dual cursor on some devices)</span>
+      </label>
+      <button id="applyQualityBtn" type="button" class="primary-btn full compact" data-i18n="stage.applyQualityBtn">Apply Now</button>
+    </div>
+
+    <!-- Remote App Launcher Popover -->
+    <div id="appsPopover" class="stage-popover apps-popover glass-surface" hidden>
+      <div class="pop-head">
+        <div class="standalone-history-title-group">
+          <strong data-i18n="stage.appsLauncherTitle">Remote App Launcher</strong>
+          <span id="appsPopQuotaBadge" class="status-pill mono">0/3</span>
+        </div>
+        <div class="standalone-history-actions">
+          <button id="appsSortToggleBtn" type="button" class="mini-btn" data-i18n="standalone.sortRecent">Recent</button>
+          <button id="closeAppsPopBtn" type="button" class="mini-btn" data-i18n="common.close">Close</button>
+        </div>
+      </div>
+      <div id="appsPopHistoryWrap" class="pop-history-wrap" hidden>
+        <div class="pop-history-head" data-i18n="standalone.historyTitle">Recent Standalone Windows</div>
+        <div id="appsPopHistoryList" class="pop-history-chips"></div>
+      </div>
+      <input id="appSearchInput" type="search" data-i18n-placeholder="standalone.searchPlaceholder" placeholder="Search app name or package…" autocomplete="off" />
+      <div id="appsList" class="apps-list"></div>
+    </div>
+  </div>
+
+  <dialog id="fpsDialog" class="glass-surface" aria-labelledby="fpsDialogTitle">
+    <form>
+      <label class="field"><strong id="fpsDialogTitle" data-i18n="cast.fpsLabel">Target FPS</strong>
+        <input id="fpsDraft" type="text" inputmode="numeric" placeholder="30–185 FPS" autocomplete="off" aria-describedby="fpsError fpsHelp" autofocus>
+      </label>
+      <small id="fpsError" role="alert" data-i18n="cast.fpsInvalid" hidden></small>
+      <small class="fps-hint" id="fpsHelp" data-i18n="cast.fpsHint"></small>
+      <div class="pop-row"><button type="button" class="ghost-btn compact" data-i18n="common.cancel">Cancel</button><button type="submit" class="primary-btn compact" data-i18n="cast.fpsApply">Set target</button></div>
+    </form>
+  </dialog>
+  <link rel="stylesheet" href="./language-center.css">
+  <script type="module" src="./js/app.js"></script>
+  <script type="module" src="./js/workspace_ui.js"></script>
+</body>
+</html>

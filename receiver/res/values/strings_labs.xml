@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="labs_title">Labs</string>
+    <string name="labs_home_hint">USB tethering and AV1 decoding</string>
+    <string name="labs_destination">Labs · Tap to open</string>
+    <string name="labs_back">Back to settings</string>
+    <string name="labs_intro">OpalCast receiver experiments</string>
+    <string name="labs_scope">These settings affect this receiver only. Hosts, trusted devices, and default bitrate are unchanged. Transport and low latency are still automatic.</string>
+    <string name="labs_connection">Connection</string>
+    <string name="labs_video">Decoding</string>
+    <string name="labs_usb_title">USB tethering</string>
+    <string name="labs_usb_hint">The Discover page refreshes USB tethered hosts when you return. Applies on your next connection, without USB debugging or ADB.</string>
+    <string name="labs_av1_hint">Both devices need AV1 hardware support. Applies on your next connection. Turning it off restores your regular codec preference.</string>
+    <string name="labs_av1_unavailable">No compatible AV1 hardware decoder. Standard decoding remains available.</string>
+    <string name="labs_restore">Reset experiment preferences</string>
+    <string name="labs_restore_hint">Turn off USB tethering and AV1, and restore your regular codec. Pairing, bitrate, and current connections are unchanged.</string>
+    <string name="labs_av1_selected">AV1 is enabled in Labs. Turn it off there to change your regular codec.</string>
+    <string name="labs_av1_saved_unavailable">AV1 was enabled earlier, but no compatible decoder is available. Standard decoding is used; you can turn this off.</string>
+</resources>

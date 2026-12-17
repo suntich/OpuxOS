@@ -1,0 +1,92 @@
+/* Windows WebView2 only. The hit rectangle is exactly the visible capsule, not
+   the original wide transparent hover strip used on the browser viewer. */
+.native-cast-stage .stage-reveal-handle {
+  box-sizing: border-box;
+  padding: 0;
+  align-items: center;
+  border-radius: 999px;
+  background: linear-gradient(145deg, #3b475cdb, #121b2dd9);
+  border: 1px solid #ffffff42;
+  box-shadow: 0 3px 12px #05091647, inset 0 1px 0 #ffffff2b;
+  backdrop-filter: blur(18px) saturate(145%);
+  cursor: grab;
+  user-select: none;
+  transition: left .17s ease-out, top .17s ease-out, width .17s ease-out,
+              height .17s ease-out, border-radius .17s ease-out, background .15s ease;
+}
+.native-cast-stage .stage-reveal-handle[data-edge="top"] { border-radius: 0 0 18px 18px; border-top: 0; }
+.native-cast-stage .stage-reveal-handle[data-edge="bottom"] { border-radius: 18px 18px 0 0; border-bottom: 0; }
+.native-cast-stage .stage-reveal-handle[data-edge="left"] { border-radius: 0 18px 18px 0; border-left: 0; }
+.native-cast-stage .stage-reveal-handle[data-edge="right"] { border-radius: 18px 0 0 18px; border-right: 0; }
+.native-cast-stage .stage-reveal-handle span {
+  width: 28px;
+  height: 4px;
+  background: #edf3ffeb;
+  pointer-events: none;
+}
+.native-cast-stage .stage-reveal-handle:is([data-edge="left"],[data-edge="right"]) span {
+  width: 4px;
+  height: 28px;
+}
+.native-cast-stage .stage-reveal-handle:hover { border-color: #d6e8ffa8; background: #29446bd9; }
+.native-cast-stage .stage-reveal-handle:focus-visible { outline-offset: -3px; }
+.native-cast-stage .tb-drag-grip { border-radius: 12px; }
+.native-cast-stage .tb-drag-grip:hover { background: #ffffff22; color: white; }
+.native-cast-stage .stage-toolbar.dimmed { opacity: 0; pointer-events: none; }
+.native-cast-stage.dragging-controls .stage-reveal-handle,
+.native-cast-stage.dragging-controls .stage-toolbar { cursor: grabbing; transition: none; }
+.native-cast-stage::after {
+  content: '';
+  position: absolute;
+  z-index: 27;
+  pointer-events: none;
+  border-radius: 4px;
+  background: #98caff;
+  box-shadow: 0 0 12px 2px #4e9eff7d;
+}
+.native-cast-stage:is([data-toolbar-edge="left"], [data-window-edge="left"])::after { inset: 20% auto 20% 1px; width: 3px; }
+.native-cast-stage:is([data-toolbar-edge="right"], [data-window-edge="right"])::after { inset: 20% 1px 20% auto; width: 3px; }
+.native-cast-stage:is([data-toolbar-edge="top"], [data-window-edge="top"])::after { inset: 1px 20% auto; height: 3px; }
+.native-cast-stage:is([data-toolbar-edge="bottom"], [data-window-edge="bottom"])::after { inset: auto 20% 1px; height: 3px; }
+.native-cast-stage.cast-preview .stage-toolbar,
+.native-cast-stage.cast-preview .stage-reveal-handle,
+.native-cast-stage.cast-preview .workspace-stats-hud,
+.native-cast-stage.cast-preview .stage-popover { display: none; }
+.cast-preview-restore {
+  position: absolute;
+  inset: 0;
+  z-index: 26;
+  display: grid;
+  place-items: end center;
+  padding: 8px;
+  background: linear-gradient(transparent 62%, #070d183d);
+  color: #f2f8ff;
+  border: 1px solid #e2f0ff4d;
+  box-shadow: inset 0 0 0 1px #0d172549;
+  touch-action: none;
+  cursor: grab;
+}
+.cast-preview-restore svg {
+  box-sizing: border-box;
+  width: 32px;
+  height: 26px;
+  padding: 5px;
+  border-radius: 12px;
+  background: #111b2fbb;
+  border: 1px solid #e8f2ff5c;
+  backdrop-filter: blur(10px);
+  transition: transform .15s ease, background .15s ease;
+  pointer-events: none;
+}
+.cast-preview-restore:hover svg { transform: translateY(-2px); background: #284d7ae0; }
+.cast-preview-restore:active { cursor: grabbing; }
+.cast-preview-restore:focus-visible { outline: 2px solid #91bfff; outline-offset: -3px; }
+@media (prefers-reduced-motion: reduce) {
+  .native-cast-stage .stage-reveal-handle, .native-cast-stage .stage-reveal-handle span,
+  .cast-preview-restore svg { transition: none; }
+  .cast-preview-restore:hover svg { transform: none; }
+}
+@media (forced-colors: active) {
+  .native-cast-stage .stage-reveal-handle span, .native-cast-stage::after { background: ButtonText; }
+  .cast-preview-restore { forced-color-adjust: none; background: transparent; }
+}

@@ -1,0 +1,36 @@
+<resources>
+    <string name="online_wallpaper_gallery">风景壁纸</string>
+    <string name="online_wallpaper_direct">直连</string>
+    <string name="online_wallpaper_proxy">代理</string>
+    <string name="online_wallpaper_route">线路：%1$s</string>
+    <string name="online_wallpaper_close">关闭</string>
+    <string name="online_wallpaper_back">返回</string>
+    <string name="online_wallpaper_downloaded">已下载</string>
+    <string name="online_wallpaper_license">美国公有领域</string>
+    <string name="online_wallpaper_source">查看来源 ↗</string>
+    <string name="online_wallpaper_unsuitable">当前无法打开来源页</string>
+    <string name="online_wallpaper_loading">加载中…</string>
+    <string name="online_wallpaper_retry">点按重试</string>
+    <string name="online_wallpaper_error">下载失败，请检查网络或切换线路。</string>
+    <string name="online_wallpaper_note">浏览仅加载缩略图。选中后下载原图，换壁纸时保留。</string>
+    <string name="online_wallpaper_pixels">%1$d × %2$d  ·  %3$.1f MB</string>
+    <string name="online_wallpaper_download">下载并选择</string>
+    <string name="online_wallpaper_use">选择这张壁纸</string>
+    <string name="online_wallpaper_downloading">下载中…</string>
+    <string name="online_wallpaper_cancel">取消</string>
+    <string name="online_wallpaper_route_changed">原线路已不可用，已切换至直连。</string>
+    <string name="online_wallpaper_swiftcurrent">冰湖初阳</string>
+    <string name="online_wallpaper_medano">漠上霞光</string>
+    <string name="online_wallpaper_pebble_creek">雾隐杉林</string>
+    <string name="online_wallpaper_denali">北境流光</string>
+    <string name="online_wallpaper_holei">海蚀拱门</string>
+    <string name="online_wallpaper_rainier">雪峰暮色</string>
+    <string name="online_wallpaper_howe_ridge">粉彩晨曦</string>
+    <string name="online_wallpaper_crater_lake">深蓝之境</string>
+    <string name="online_wallpaper_balanced_rock">荒原落日</string>
+    <string name="online_wallpaper_smokies">层峦烟岚</string>
+    <string name="online_wallpaper_tatoosh">山野花甸</string>
+    <string name="online_wallpaper_sunbeam">林间光束</string>
+    <string name="online_wallpaper_mcdonald">湖畔金晨</string>
+    <string name="online_wallpaper_boreal">极光之森</string>
+</resources>

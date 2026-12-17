@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="window_chrome_style">窗口栏样式</string>
+    <string name="window_chrome_standard">经典 Mac 式</string>
+    <string name="window_chrome_minimal">极简模式</string>
+    <string name="window_chrome_slot_scope">仅应用于当前槽位的 DeX 和台前调度，切回经典时恢复原来的按钮布局。</string>
+    <string name="window_chrome_setup_title">布置你的桌面</string>
+    <string name="window_chrome_skip">使用默认进入</string>
+    <string name="window_chrome_apply">应用</string>
+    <string name="window_chrome_save_failed">当前槽位保存失败，请重试。</string>
+    <string name="window_chrome_icon_theme">顶栏与 Dock 图标</string>
+    <string name="window_chrome_shared_icons">跟随全局</string>
+    <string name="window_chrome_classic_icons">经典</string>
+    <string name="window_chrome_round_icons">圆线</string>
+    <string name="window_chrome_duo_icons">叠色</string>
+    <string name="window_chrome_wallpaper">壁纸</string>
+    <string name="window_chrome_shared_wallpaper">跟随全局</string>
+    <string name="window_chrome_glacier">冰川青蓝</string>
+    <string name="window_chrome_solid">纯色</string>
+    <string name="window_chrome_slot_icons_hint">只替换当前槽位的一整套顶栏与 Dock 图标；选择跟随全局时，使用下方自定义图标。</string>
+    <string name="window_chrome_slot_wallpaper_hint">槽位壁纸仅应用于当前槽位，不改变全局壁纸。</string>
+    <string name="window_chrome_shared_wallpaper_title">全局壁纸</string>
+    <string name="window_chrome_online_selected">已选择在线壁纸</string>
+    <string name="window_chrome_browse_online">浏览在线壁纸</string>
+    <string name="window_chrome_preview">实时示例</string>
+    <string name="window_chrome_setup_subtitle">为这个工作区挑一套外观，随时可在 DeX 设置中修改。</string>
+    <string name="window_chrome_preview_window">工作区示例</string>
+</resources>

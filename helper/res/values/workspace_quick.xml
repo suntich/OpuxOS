@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="workspace_quick_entry">Quick actions</string>
+    <string name="workspace_quick_title">Desktop quick actions</string>
+    <string name="workspace_quick_refresh">Refresh workspace</string>
+    <string name="workspace_quick_search">Find apps shown here</string>
+    <string name="workspace_quick_apps">Quick launch</string>
+    <string name="workspace_quick_results">Matching apps</string>
+    <string name="workspace_quick_empty">No apps are available here.</string>
+    <string name="workspace_quick_windows">Open windows</string>
+    <string name="workspace_quick_groups">Stage groups</string>
+    <string name="workspace_quick_layouts">Saved layouts</string>
+    <string name="workspace_quick_active">Active</string>
+    <string name="workspace_quick_minimize">Minimize window</string>
+    <string name="workspace_quick_loading">Getting this desktop…</string>
+    <string name="workspace_quick_pending">Waiting for the desktop to confirm…</string>
+    <string name="workspace_quick_busy">The desktop is busy. Refresh when it is ready.</string>
+    <string name="workspace_quick_stale">The workspace changed. Review the list and try again.</string>
+    <string name="workspace_quick_unavailable">This desktop cannot accept this action.</string>
+    <string name="workspace_quick_partial">The desktop did not confirm every change. Check the screen before trying again.</string>
+    <string name="workspace_quick_failed">The desktop could not complete this action. Refresh and try again.</string>
+    <string name="workspace_quick_success">Updated on the connected desktop.</string>
+    <string name="workspace_quick_restore_title">Restore %1$s?</string>
+    <string name="workspace_quick_restore_notice">Apps will open and matching windows may move on the connected desktop. Other windows are not closed.</string>
+    <string name="workspace_quick_restore">Restore layout</string>
+    <string name="workspace_quick_mode_dex">DeX Desktop</string>
+    <string name="workspace_quick_mode_stage">Stage Manager</string>
+    <string name="workspace_quick_mode_multitask">Multitasking</string>
+</resources>

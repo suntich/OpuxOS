@@ -1,0 +1,16 @@
+<resources>
+    <string name="host_mode_launch_default">Default: %1$s</string>
+    <string name="host_mode_short_desktop">DeX</string>
+    <string name="host_mode_short_stage">Stage</string>
+    <string name="host_mode_short_multitask">Tasks</string>
+    <string name="host_mode_choose">Choose startup mode</string>
+    <string name="host_mode_one_shot">Enter a mode just this time without changing your slot default.</string>
+    <string name="host_mode_desktop">DeX desktop</string>
+    <string name="host_mode_desktop_detail">Freeform windows, desktop and Dock</string>
+    <string name="host_mode_stage">Stage Manager</string>
+    <string name="host_mode_stage_detail">Organize apps into switchable workbenches</string>
+    <string name="host_mode_multitask_detail">Work with one or two main apps and live previews</string>
+    <string name="host_mode_default_title">Default startup mode</string>
+    <string name="host_mode_default_hint">Saved immediately for this slot. Applies the next time you enter.</string>
+    <string name="host_mode_slot_summary">Slot %1$d · %2$s · Default: %3$s</string>
+</resources>

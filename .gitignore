@@ -1,19 +1,62 @@
-*.iml
-.gradle
-.kotlin
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
+# Build artifacts
+build/
+helper/build/
+helper/assets/opaldesk.jar
+out/
+*.apk
+*.idsig
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+*.dex
+*.class
+*.ap_
+
+# Signing keys (keep private keys out of version control)
+*.p12
+*.pk8
+*.jks
+*.keystore
+*.pem
+*.der
+
+# Temporary / debug files
+*.log
+*.tmp
+*.xml.dump
 .DS_Store
-/build
-/captures
-.externalNativeBuild
-.cxx
+Thumbs.db
+
+# IDE & Gradle files
+.idea/
+.vscode/
+*.iml
+.gradle/
+.kotlin/
 local.properties
-.env
-debug.keystore
-.android-preview/
+
+# Local agent / session state
+.coding-tools/
+.opaldesk-r8-mappings/
+docs/history-session/
+
+# Local helper & release scripts
+scripts/adb-wireless-install.sh
+scripts/apply-v1.0.20-notes.sh
+scripts/build-and-install-release.sh
+scripts/inspect-dpi-log.sh
+scripts/publish-v1.0.8.sh
+scripts/push-v1.0.20.sh
+scripts/retag-v1.0.20.sh
+scripts/update-release-notes.sh
+scripts/v1.0.20-notes.md
+scripts/watch-ci.sh
+
+# Local project-level skills
+.agents/skills/
+
+# Original user-uploaded diagnostic logs (kept locally)
+/user-uploaded-logs/
+
+# Verified ADB runtime staged from Google by the Windows build
+/windows/src-tauri/platform-tools/
+/windows/src-tauri/.adb-stage-*/

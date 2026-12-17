@@ -1,0 +1,488 @@
+package io.github.lengsukq.opaldesk.ui
+
+import android.widget.Toast
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import io.github.lengsukq.opaldesk.ui.packStringResource as stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import io.github.lengsukq.opaldesk.BridgeClient
+import io.github.lengsukq.opaldesk.BridgeService
+import io.github.lengsukq.opaldesk.R
+import io.github.lengsukq.opaldesk.cast.BleNearbyRuntimeState
+import io.github.lengsukq.opaldesk.cast.BleNearbyService
+import io.github.lengsukq.opaldesk.notifications.OpalCallControlBridge
+import io.github.lengsukq.opaldesk.prefs.AppPrefs
+import io.github.lengsukq.opaldesk.prefs.ProfileConfigStore
+import io.github.lengsukq.opaldesk.protocol.BridgeProtocol
+import io.github.lengsukq.opaldesk.protocol.DaemonStatus
+import io.github.lengsukq.opaldesk.l10n.packString
+
+@Composable
+internal fun ConsoleNotificationAndCompanionCard(
+    notifAccessGranted: Boolean,
+    callControlEnabled: Boolean,
+    bleNearbyEnabled: Boolean,
+    bleRuntime: BleNearbyRuntimeState,
+    permRefreshTick: Int,
+    navController: ConsoleNavigationController?,
+    onRequestCallPermissions: (Array<String>) -> Unit,
+    onRequestBlePermissions: (Array<String>) -> Unit,
+    onBumpPermTick: () -> Unit,
+) {
+    val ctx = LocalContext.current
+    OpalCollapsibleSectionCard(
+        title = stringResource(R.string.console_companion_title),
+        subtitle = stringResource(R.string.console_companion_summary),
+        sectionKey = ConsoleSectionKeys.NOTIFICATIONS_COMPANION,
+        controller = navController,
+    ) {
+        NotificationAccessControls(showTitle = true)
+
+        Spacer(Modifier.height(10.dp))
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(0.7.dp)
+                .background(OpalPalette.DividerColor),
+        )
+        Spacer(Modifier.height(8.dp))
+
+        val callPhoneGranted = remember(permRefreshTick, callControlEnabled) {
+            OpalCallControlBridge.hasReadPhoneStatePermission(ctx)
+        }
+        val callAnswerGranted = remember(permRefreshTick, callControlEnabled) {
+            OpalCallControlBridge.hasAnswerPhoneCallsPermission(ctx)
+        }
+        OpalSwitchRow(
+            title = stringResource(R.string.settings_call_title),
+            subtitle = stringResource(R.string.settings_call_sub),
+            checked = callControlEnabled,
+            onCheckedChange = { enabled ->
+                if (enabled) {
+                    AppPrefs.setCallControlSyncEnabled(ctx, true)
+                    val missing = OpalCallControlBridge.requiredRuntimePermissions()
+                        .filterNot { OpalCallControlBridge.hasPermission(ctx, it) }
+                    if (missing.isNotEmpty()) {
+                        onRequestCallPermissions(missing.toTypedArray())
+                    } else {
+                        OpalCallControlBridge.syncEnabledState(ctx)
+                        onBumpPermTick()
+                        Toast.makeText(ctx, ctx.packString(R.string.settings_call_toast_full), Toast.LENGTH_SHORT).show()
+                    }
+                } else {
+                    AppPrefs.setCallControlSyncEnabled(ctx, false)
+                    OpalCallControlBridge.stop(ctx)
+                    onBumpPermTick()
+                }
+            },
+        )
+        if (callControlEnabled) {
+            val callBadge = when {
+                callPhoneGranted && callAnswerGranted -> stringResource(R.string.settings_call_badge_ready) to OpalPalette.AccentEmerald
+                callPhoneGranted || notifAccessGranted -> stringResource(R.string.settings_call_badge_partial) to OpalPalette.AccentAmber
+                else -> stringResource(R.string.settings_call_badge_pending) to OpalPalette.AccentAmber
+            }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                OpalStatusBadge(label = callBadge.first, color = callBadge.second)
+                if (!callPhoneGranted || !callAnswerGranted) {
+                    OpalButton(
+                        label = stringResource(R.string.settings_call_grant_btn),
+                        compact = true,
+                        filled = false,
+                        accent = OpalPalette.AccentAmber,
+                        onClick = {
+                            val missing = OpalCallControlBridge.requiredRuntimePermissions()
+                                .filterNot { OpalCallControlBridge.hasPermission(ctx, it) }
+                            if (missing.isNotEmpty()) {
+                                onRequestCallPermissions(missing.toTypedArray())
+                            }
+                        },
+                    )
+                }
+            }
+        }
+
+        Spacer(Modifier.height(6.dp))
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(0.7.dp)
+                .background(OpalPalette.DividerColor),
+        )
+        Spacer(Modifier.height(8.dp))
+
+        val bleSupported = remember(permRefreshTick, bleRuntime.supported) {
+            BleNearbyService.isBleSupported(ctx)
+        }
+        val blePermGranted = remember(permRefreshTick, bleRuntime.hasPermissions) {
+            BleNearbyService.hasRequiredPermissions(ctx)
+        }
+        val bleBtOn = remember(permRefreshTick, bleRuntime.bluetoothEnabled) {
+            BleNearbyService.isBluetoothEnabled(ctx)
+        }
+        OpalSwitchRow(
+            title = stringResource(R.string.settings_ble_title),
+            subtitle = if (!bleSupported) {
+                stringResource(R.string.settings_ble_sub_unsupported)
+            } else {
+                stringResource(R.string.settings_ble_sub)
+            },
+            checked = bleNearbyEnabled,
+            onCheckedChange = { enabled ->
+                if (enabled) {
+                    if (!bleSupported) {
+                        Toast.makeText(ctx, ctx.packString(R.string.settings_ble_toast_unsupported), Toast.LENGTH_SHORT).show()
+                        return@OpalSwitchRow
+                    }
+                    val needed = BleNearbyService.requiredRuntimePermissions()
+                        .filterNot { OpalCallControlBridge.hasPermission(ctx, it) }
+                    if (needed.isNotEmpty()) {
+                        onRequestBlePermissions(needed.toTypedArray())
+                    } else {
+                        AppPrefs.setBleNearbyEnabled(ctx, true)
+                        BleNearbyService.start(ctx)
+                        onBumpPermTick()
+                        val hint = if (BleNearbyService.isBluetoothEnabled(ctx)) {
+                            ctx.packString(R.string.settings_ble_toast_on)
+                        } else {
+                            ctx.packString(R.string.settings_ble_toast_bt_off)
+                        }
+                        Toast.makeText(ctx, hint, Toast.LENGTH_SHORT).show()
+                    }
+                } else {
+                    AppPrefs.setBleNearbyEnabled(ctx, false)
+                    BleNearbyService.stop()
+                    onBumpPermTick()
+                }
+            },
+        )
+        if (bleNearbyEnabled || !bleSupported) {
+            val bleBadge = when {
+                !bleSupported -> stringResource(R.string.settings_ble_badge_unsupported) to OpalPalette.TextMuted
+                !blePermGranted -> stringResource(R.string.settings_ble_badge_perm) to OpalPalette.AccentAmber
+                !bleBtOn -> stringResource(R.string.settings_ble_badge_bt_off) to OpalPalette.AccentAmber
+                bleRuntime.advertising -> stringResource(R.string.settings_ble_badge_adv) to OpalPalette.AccentEmerald
+                else -> stringResource(R.string.settings_ble_badge_ready) to OpalPalette.AccentCyan
+            }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                OpalStatusBadge(label = bleBadge.first, color = bleBadge.second)
+                if (bleSupported && !blePermGranted) {
+                    OpalButton(
+                        label = stringResource(R.string.settings_ble_grant_btn),
+                        compact = true,
+                        filled = false,
+                        accent = OpalPalette.AccentAmber,
+                        onClick = {
+                            val needed = BleNearbyService.requiredRuntimePermissions()
+                                .filterNot { OpalCallControlBridge.hasPermission(ctx, it) }
+                            if (needed.isNotEmpty()) {
+                                onRequestBlePermissions(needed.toTypedArray())
+                            }
+                        },
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+internal fun ConsoleAudioMediaCard(
+    splitAudioOn: Boolean,
+    forcePhoneSpeaker: Boolean,
+    remoteMicEnabled: Boolean,
+    effectiveCameraEnabled: Boolean,
+    navController: ConsoleNavigationController?,
+) {
+    val audioSummary = when {
+        forcePhoneSpeaker -> stringResource(R.string.settings_force_phone_speaker_badge)
+        splitAudioOn && (remoteMicEnabled || effectiveCameraEnabled) -> stringResource(R.string.settings_audio_sum_split_media)
+        splitAudioOn -> stringResource(R.string.settings_audio_sum_split)
+        remoteMicEnabled || effectiveCameraEnabled -> stringResource(R.string.settings_audio_sum_all_media)
+        else -> stringResource(R.string.settings_audio_sum_all)
+    }
+    OpalCollapsibleSectionCard(
+        title = stringResource(R.string.settings_audio_title),
+        subtitle = stringResource(R.string.settings_audio_sub),
+        sectionKey = ConsoleSectionKeys.AUDIO_MEDIA,
+        controller = navController,
+        summaryText = audioSummary,
+        summaryAccent = if (forcePhoneSpeaker || splitAudioOn || remoteMicEnabled || effectiveCameraEnabled) {
+            OpalPalette.AccentEmerald
+        } else {
+            OpalPalette.TextMuted
+        },
+        defaultExpanded = false,
+    ) {
+        MediaSettingsControls()
+    }
+}
+
+@Composable
+internal fun ConsoleEngineLowLevelCard(
+    status: DaemonStatus,
+    effectiveQuota: Int,
+    inputBlocked: Boolean,
+    navController: ConsoleNavigationController?,
+) {
+    val ctx = LocalContext.current
+    val backendShort = when (status.inputBackendMode) {
+        BridgeProtocol.InputBackend.SYSTEM -> stringResource(R.string.settings_backend_system)
+        BridgeProtocol.InputBackend.UHID -> "UHID"
+        else -> stringResource(R.string.common_auto)
+    }
+    OpalCollapsibleSectionCard(
+        title = stringResource(R.string.settings_engine_lowlevel_title),
+        subtitle = stringResource(R.string.settings_engine_lowlevel_sub),
+        sectionKey = ConsoleSectionKeys.ENGINE_LOWLEVEL,
+        controller = navController,
+        summaryText = stringResource(R.string.settings_engine_lowlevel_summary, backendShort, effectiveQuota),
+        summaryAccent = if (inputBlocked) OpalPalette.AccentAmber else OpalPalette.AccentBlue,
+        defaultExpanded = false,
+    ) {
+        OpalText(
+            text = stringResource(R.string.settings_input_hint),
+            fontSize = 11.5.sp,
+            color = OpalPalette.TextSecondary,
+            lineHeight = 16.sp,
+        )
+        Spacer(Modifier.height(10.dp))
+
+        val inputIdx = when (status.inputBackendMode) {
+            BridgeProtocol.InputBackend.SYSTEM -> 1
+            BridgeProtocol.InputBackend.UHID -> 2
+            else -> 0
+        }
+        OpalSegmentedRow(
+            options = listOf(
+                stringResource(R.string.settings_input_opt_auto),
+                stringResource(R.string.settings_input_opt_system),
+                stringResource(R.string.settings_input_opt_uhid),
+            ),
+            selectedIndex = inputIdx,
+            onSelect = { idx ->
+                val mode = when (idx) {
+                    1 -> BridgeProtocol.InputBackend.SYSTEM
+                    2 -> BridgeProtocol.InputBackend.UHID
+                    else -> BridgeProtocol.InputBackend.AUTO
+                }
+                ProfileConfigStore.setWorkingInputBackendMode(mode)
+                BridgeClient.updateCompositorConfigAsync(inputBackendMode = mode)
+            },
+        )
+
+        Spacer(Modifier.height(14.dp))
+        OpalText(
+            text = stringResource(R.string.settings_quota_label),
+            fontSize = 12.sp,
+            color = OpalPalette.TextSecondary,
+        )
+        Spacer(Modifier.height(7.dp))
+        val poolOptions = listOf(3, 4, 5, 6, 8, 10)
+        val curMaxIdx = poolOptions.indexOf(effectiveQuota).let { if (it >= 0) it else 3 }
+        OpalSegmentedRow(
+            options = poolOptions.map { stringResource(R.string.settings_quota_unit, it) },
+            selectedIndex = curMaxIdx,
+            onSelect = { idx ->
+                ProfileConfigStore.setWorkingMaxVdCount(poolOptions[idx])
+                BridgeClient.updateCompositorConfigAsync(maxVdCount = poolOptions[idx])
+            },
+        )
+
+        if (!inputBlocked) {
+            Spacer(Modifier.height(12.dp))
+            TouchInputTroubleshootingTipCard(
+                ctx = ctx,
+                inputBlocked = false,
+            )
+        }
+    }
+}
+
+@Composable
+internal fun ConsoleSessionMaintenanceCard(
+    status: DaemonStatus,
+    navController: ConsoleNavigationController?,
+    onStopEngine: () -> Unit,
+) {
+    val ctx = LocalContext.current
+    val zh = ctx.resources.configuration.locales[0].language == "zh"
+    var pendingAction by remember(status.connected) { mutableStateOf<Int?>(null) }
+    pendingAction?.let { action ->
+        val stop = action == R.string.settings_stop_engine
+        OpalPortalDialog(modalKey = "session_maintenance", onDismissRequest = { pendingAction = null }) {
+            Box(
+                Modifier.fillMaxSize().background(Color.Black.copy(alpha = .45f))
+                    .clickable(indication = null, interactionSource = remember { MutableInteractionSource() }) { pendingAction = null }
+                    .padding(20.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                MacGlassSectionCard(modifier = Modifier.widthIn(max = 380.dp)
+                    .clickable(indication = null, interactionSource = remember { MutableInteractionSource() }) {}) {
+                    OpalText(stringResource(action), fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+                    Spacer(Modifier.height(10.dp))
+                    OpalText(
+                        when {
+                            stop && zh -> "将停止引擎并退出 OpalDesk。请先保存窗口中的工作。"
+                            stop -> "OpalDesk will stop the engine and exit. Save your work first."
+                            zh -> "将关闭所有窗口并移除任务，未保存的内容可能丢失。"
+                            else -> "All windows and tasks will close. Unsaved changes may be lost."
+                        },
+                        fontSize = 13.sp, color = OpalPalette.TextSecondary,
+                    )
+                    Spacer(Modifier.height(16.dp))
+                    OpalButton(label = stringResource(action), modifier = Modifier.fillMaxWidth(),
+                        accent = OpalPalette.AccentDanger, onClick = {
+                            pendingAction = null
+                            if (stop) onStopEngine() else BridgeClient.closeAllWindowsAsync(removeTasks = true)
+                        })
+                    Spacer(Modifier.height(8.dp))
+                    OpalButton(label = stringResource(android.R.string.cancel), modifier = Modifier.fillMaxWidth(),
+                        filled = false, onClick = { pendingAction = null })
+                }
+            }
+        }
+    }
+    OpalCollapsibleSectionCard(
+        title = stringResource(R.string.console_maintenance_title),
+        subtitle = stringResource(R.string.console_maintenance_summary),
+        sectionKey = ConsoleSectionKeys.MAINTENANCE,
+        controller = navController,
+    ) {
+        if (status.connected) {
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
+                OpalButton(
+                    label = stringResource(R.string.dash_hero_close_all_windows),
+                    filled = false,
+                    compact = true,
+                    accent = OpalPalette.AccentAmber,
+                    onClick = { pendingAction = R.string.dash_hero_close_all_windows },
+                    modifier = Modifier.weight(1f),
+                )
+                OpalButton(
+                    label = stringResource(R.string.settings_stop_engine),
+                    filled = false,
+                    compact = true,
+                    accent = OpalPalette.AccentDanger,
+                    onClick = { pendingAction = R.string.settings_stop_engine },
+                    modifier = Modifier.weight(1f),
+                )
+            }
+        }
+        Spacer(Modifier.height(10.dp))
+        PrepareUninstallControl(engineConnected = status.connected)
+    }
+}
+
+@Composable
+private fun PrepareUninstallControl(engineConnected: Boolean) {
+    val ctx = LocalContext.current
+    var showConfirm by remember { mutableStateOf(false) }
+    var keepConfig by remember { mutableStateOf(true) }
+    var busy by remember { mutableStateOf(false) }
+    OpalButton(
+        label = stringResource(R.string.settings_clean_uninstall),
+        filled = false,
+        accent = OpalPalette.AccentDanger,
+        compact = true,
+        enabled = engineConnected && !busy,
+        modifier = Modifier.fillMaxWidth(),
+        onClick = { keepConfig = true; showConfirm = true },
+    )
+    if (!engineConnected && !busy) {
+        OpalText(text = stringResource(R.string.settings_uninstall_requires_engine), fontSize = 11.sp, color = OpalPalette.TextSecondary)
+    }
+    if (showConfirm) {
+        OpalPortalDialog(
+            modalKey = "clean_uninstall",
+            dismissible = !busy,
+            onDismissRequest = { if (!busy) showConfirm = false },
+        ) {
+            Box(
+                modifier = Modifier.fillMaxSize()
+                    .background(Color.Black.copy(alpha = 0.45f))
+                    .clickable(indication = null, interactionSource = remember { MutableInteractionSource() }) {
+                        if (!busy) showConfirm = false
+                    }
+                    .padding(20.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+            MacGlassSectionCard(
+                modifier = Modifier.widthIn(max = 380.dp)
+                    .clickable(indication = null, interactionSource = remember { MutableInteractionSource() }) {},
+            ) {
+                OpalText(text = stringResource(R.string.settings_clean_uninstall), fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+                Spacer(Modifier.height(10.dp))
+                OpalText(text = stringResource(R.string.settings_clean_uninstall_desc), fontSize = 12.sp, color = OpalPalette.TextSecondary)
+                Spacer(Modifier.height(10.dp))
+                OpalSwitchRow(
+                    title = stringResource(R.string.settings_uninstall_keep_config),
+                    subtitle = stringResource(R.string.settings_uninstall_keep_config_desc),
+                    checked = keepConfig,
+                    enabled = !busy,
+                    onCheckedChange = { keepConfig = it },
+                )
+                Spacer(Modifier.height(12.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OpalButton(label = stringResource(android.R.string.cancel), filled = false, enabled = !busy, modifier = Modifier.weight(1f), onClick = { showConfirm = false })
+                    OpalButton(
+                        label = stringResource(R.string.settings_clean_uninstall),
+                        accent = OpalPalette.AccentDanger,
+                        enabled = !busy,
+                        modifier = Modifier.weight(1f),
+                        onClick = {
+                            busy = true
+                            BridgeService.prepareUninstall(ctx, keepConfig) { cleaned ->
+                                busy = false
+                                showConfirm = false
+                                if (cleaned) {
+                                    val intent = android.content.Intent(
+                                        android.content.Intent.ACTION_DELETE,
+                                        android.net.Uri.parse("package:${ctx.packageName}"),
+                                    ).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+                                    runCatching { ctx.startActivity(intent) }.onFailure {
+                                        Toast.makeText(ctx, R.string.settings_uninstall_open_failed, Toast.LENGTH_LONG).show()
+                                    }
+                                } else {
+                                    Toast.makeText(ctx, R.string.settings_uninstall_cleanup_failed, Toast.LENGTH_LONG).show()
+                                }
+                            }
+                        },
+                    )
+                }
+            }
+            }
+        }
+    }
+}

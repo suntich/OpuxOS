@@ -1,0 +1,13 @@
+# name encoded-width-px encoded-height-px canvas-width-logical canvas-height-logical expected-DPI
+mac-retina 848 1680 420 840 323
+mac-non-retina 624 1264 420 840 241
+windows-125-percent 1200 800 960 640 200
+windows-150-percent 1440 960 960 640 240
+web-retina-capped 2560 1440 1600 900 256
+web-no-device-pixel-ratio 960 640 960 640 160
+android-phone-capped 1152 2560 411.428571 914.285714 448
+desktop-letterbox 1920 1080 1000 800 307
+large-render-cap 2560 1440 3840 2160 107
+floor 480 480 2000 2000 80
+ceiling 1920 1080 320 180 640
+unknown-view 1920 1080 0 0 0

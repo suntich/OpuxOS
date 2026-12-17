@@ -1,0 +1,55 @@
+[
+  {
+    "id": "moonlight",
+    "abi": "arm64-v8a",
+    "minApi": 4,
+    "hostApi": 4,
+    "maxDownloadBytes": 6293516,
+    "native": "libopal_enet.so",
+    "entry": "io.github.lengsukq.opaldesk.extensions.moonlight.MoonlightExtensionImpl",
+    "localOnly": false
+  },
+  {
+    "id": "ipv6",
+    "abi": "any",
+    "minApi": 1,
+    "hostApi": 1,
+    "maxDownloadBytes": 262144,
+    "native": null,
+    "entry": "io.github.lengsukq.opaldesk.extensions.ipv6.Ipv6ExtensionImpl",
+    "localOnly": false
+  },
+  {
+    "id": "carplay",
+    "abi": "any",
+    "minApi": 2,
+    "hostApi": 3,
+    "maxDownloadBytes": 2099212,
+    "native": null,
+    "entry": "io.github.lengsukq.opaldesk.extensions.carplay.CarPlayExtensionImpl",
+    "localOnly": true,
+    "connector": "io.github.lengsukq.opaldesk.extensions.carplay.CarPlayConnector"
+  },
+  {
+    "id": "iccoa",
+    "abi": "any",
+    "minApi": 3,
+    "hostApi": 3,
+    "maxDownloadBytes": 2099212,
+    "native": null,
+    "entry": "io.github.lengsukq.opaldesk.extensions.iccoa.IccoaExtensionImpl",
+    "localOnly": true,
+    "connector": "io.github.lengsukq.opaldesk.extensions.iccoa.IccoaConnector"
+  },
+  {
+    "id": "airplay",
+    "abi": "any",
+    "minApi": 3,
+    "hostApi": 3,
+    "maxDownloadBytes": 2099212,
+    "native": null,
+    "entry": "io.github.lengsukq.opaldesk.extensions.airplay.AirPlayExtensionImpl",
+    "localOnly": true,
+    "connector": "io.github.lengsukq.opaldesk.extensions.airplay.AirPlayConnector"
+  }
+]

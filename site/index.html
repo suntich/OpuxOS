@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="prism-pulse">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>OpalDesk — 让 Android 成为你的桌面工作站</title>
+  <meta name="description" content="一段可滚动、可拖动的交互短片。探索 OpalDesk 的 DeX 桌面、台前调度、多任务、独立窗口和 OpalCast 跨设备互联。">
+  <meta property="og:title" content="OpalDesk · Android 桌面工作站">
+  <meta property="og:description" content="一部 Android 手机，多个工作空间。滚动探索 OpalDesk 与 OpalCast。">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
+  <link rel="stylesheet" href="./film/screen.css">
+  <link rel="stylesheet" href="./film/controls.css">
+  <link rel="modulepreload" href="./film/vendor/three.module.min.js">
+  <script>
+    try {
+      if (localStorage.getItem('opaldesk-showcase-theme-v1') === 'pure-frost') {
+        document.documentElement.dataset.theme = 'pure-frost';
+      }
+      if (localStorage.getItem('opaldesk-showcase-lang-v1') === 'en') document.documentElement.lang = 'en';
+    } catch { /* Storage is optional for presenting the film. */ }
+  </script>
+</head>
+<body>
+  <div class="light-field" aria-hidden="true"></div>
+  <div id="stage" aria-hidden="true">
+    <img class="poster" src="./assets/screenshots/dex-workstation-dark.jpg" alt="">
+  </div>
+  <header class="mast">
+    <a class="wordmark" href="#sec-0" data-jump="0"><img src="./assets/icon.svg" width="32" height="32" alt="">OpalDesk</a>
+    <nav aria-label="OpalDesk">
+      <a href="./overview.html" data-en="Overview">产品详解</a>
+      <a href="./cast/" data-en="Web Cast">Web 投屏</a>
+      <a href="./classic.html" class="classic" data-en="Classic 3D">经典版 3D</a>
+      <a href="https://github.com/lengsukq/OpalDesk" rel="noopener noreferrer" target="_blank">GitHub</a>
+    </nav>
+    <div class="toolbar">
+      <button id="theme" class="icon" type="button" aria-label="切换主题" data-label="Switch theme">
+        <svg viewBox="0 0 24 24" class="sun" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+        <svg viewBox="0 0 24 24" class="moon" aria-hidden="true"><path d="M21 14A9.3 9.3 0 0 1 10 3a9.3 9.3 0 1 0 11 11Z"/></svg>
+      </button>
+      <button id="language" type="button" data-en="中文">EN</button>
+      <a class="download" href="https://github.com/lengsukq/OpalDesk/releases/latest" target="_blank" rel="noopener noreferrer">
+        <span data-en="Get APK">下载 APK</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M5 20h14"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main id="film">
+    <section id="sec-0" data-name="展开" data-name-en="Expand" class="shot is-active">
+      <div class="copy">
+        <div class="script">
+          <p class="kicker">01    /    OpalDesk</p>
+          <h1 data-en="Your Android, unfolded.">掌中的手机，展开的桌面。</h1>
+          <p class="lede" data-en="Open Android apps side by side. No root required.">让 Android 应用并排工作。无线调试、Shizuku 或 ADB 均可激活，无需 Root。</p>
+        </div>
+        <div class="actions">
+          <a class="jump" href="./overview.html#gallery"><span data-en="Real devices">真机画廊</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+          <a class="jump" href="./overview.html#download"><span data-en="Get started">下载与激活</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+          <p class="hint" data-en="Scroll to scrub. Drag the devices to rotate.">滚动推进镜头 · 拖动设备旋转</p>
+        </div>
+      </div>
+    </section>
+    <section id="sec-1" data-name="布局" data-name-en="Workspace" class="shot">
+      <div class="copy">
+        <div class="script">
+          <p class="kicker">02    /    VirtualDisplay</p>
+          <h2 data-en="One display for each app.">每个应用，有自己的屏幕。</h2>
+          <p class="lede" id="modeDetail">调整窗口大小，或选一种适合手头任务的布局。</p>
+        </div>
+        <div class="actions">
+          <div class="choices" data-choice="mode" role="group" aria-label="工作模式" data-label="Workspace mode">
+          <button type="button" data-value="desktop" aria-pressed="true" data-en="DeX">DeX 桌面</button>
+          <button type="button" data-value="stage" aria-pressed="false" data-en="Stage">台前调度</button>
+          <button type="button" data-value="split" aria-pressed="false" data-en="Multitask">多任务</button>
+        </div>
+
+          <button type="button" id="layers" class="switch" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8l10-5 10 5-10 5ZM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span data-en="Layers">拆解</span><i></i></button>
+
+          <div class="links">
+            <a class="jump" href="./overview.html#architecture"><span data-en="Compositor">窗口引擎</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+            <a class="jump" href="./overview.html#simulator"><span data-en="Try layouts">布局模拟器</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="sec-2" data-name="投屏" data-name-en="Cast" class="shot">
+      <div class="copy">
+        <div class="script">
+          <p class="kicker">03    /    OpalCast</p>
+          <h2 data-en="Take the desktop with you.">换块屏幕，接着工作。</h2>
+          <p class="lede" id="castDetail">连接大屏，手机变成触控板。</p>
+        </div>
+        <div class="actions">
+          <div class="choices" data-choice="cast" role="group" aria-label="投屏演示" data-label="Cast demo">
+          <button type="button" data-value="desk" aria-pressed="true" data-en="Desktop">桌面投屏</button>
+          <button type="button" data-value="app" aria-pressed="false" data-en="One app">单应用</button>
+          <button type="button" data-value="tablet" aria-pressed="false" data-en="Tablet">平板接收</button>
+        </div>
+
+          <div class="links"><a class="jump" href="./cast/"><span data-en="Open Web Cast">打开 Web 投屏端</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+        </div>
+      </div>
+    </section>
+    <section id="sec-3" data-name="互联" data-name-en="Companion" class="shot">
+      <div class="copy">
+        <div class="script">
+          <p class="kicker">04    /    Companion</p>
+          <h2 data-en="Stop casting. Stay connected.">投屏结束，互联继续。</h2>
+          <p class="lede" id="shareDetail">配对并授权后，按需传递文件、剪贴板或手机通知。</p>
+        </div>
+        <div class="actions">
+          <div class="choices" data-choice="share" role="group" aria-label="互联演示" data-label="Companion demo">
+          <button type="button" data-value="file" aria-pressed="true" data-en="Files">文件传输</button>
+          <button type="button" data-value="clip" aria-pressed="false" data-en="Clipboard">剪贴板</button>
+          <button type="button" data-value="notice" aria-pressed="false" data-en="Alerts">通知</button>
+        </div>
+
+          <div class="links">
+            <a class="jump" href="./overview.html#features"><span data-en="Features">互联功能</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+            <a class="jump" href="./overview.html#download"><span data-en="Get started">下载与激活</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="deck">
+    <div class="cue">
+      <span id="chapterName"></span>
+      <span class="illustration" data-en="Illustration · Varies by build and device">交互示意 · 功能依设备与版本而异</span>
+    </div>
+    <div class="transport">
+      <button id="play" class="icon" type="button" aria-label="播放" aria-pressed="false"><svg viewBox="0 0 24 24" class="play-icon" aria-hidden="true"><path d="M6 4a1 1 0 0 1 1.5-.86l13.3 8a1 1 0 0 1 0 1.72l-13.3 8A1 1 0 0 1 6 20Z"/></svg><svg viewBox="0 0 24 24" class="pause-icon" aria-hidden="true"><path d="M6 4h4v16H6ZM14 4h4v16h-4Z"/></svg><svg viewBox="0 0 24 24" class="restart-icon" aria-hidden="true"><path d="M4 10a8.5 8.5 0 1 1 2 8M4 4v6h6"/></svg></button>
+      <time id="elapsed">00:00</time>
+      <div class="timeline">
+        <div class="track" aria-hidden="true"><span class="fill"></span><span class="head"></span></div>
+        <input type="range" id="seek" min="0" max="25" step=".1" value="0" aria-label="影片进度" data-label="Film position">
+        <nav id="chapters" aria-label="跳转章节" data-label="Chapters"></nav>
+      </div>
+      <time id="duration">00:25</time>
+      <div class="steps">
+        <button type="button" class="icon" id="prev" aria-label="上一幕" data-label="Previous chapter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14M19 5 9 12l10 7Z"/></svg></button>
+        <button type="button" class="icon" id="next" aria-label="下一幕" data-label="Next chapter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5v14M5 5l10 7-10 7Z"/></svg></button>
+      </div>
+      <button type="button" class="icon" id="sound" aria-label="开启配乐" aria-pressed="false"><svg viewBox="0 0 24 24" class="loud" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3ZM16 9a5 5 0 0 1 0 6M19 6a9 9 0 0 1 0 12"/></svg><svg viewBox="0 0 24 24" class="quiet" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3ZM16 10l5 5m0-5-5 5"/></svg><span id="audioLabel">开启配乐</span></button>
+    </div>
+  </footer>
+  <script type="module" src="./film/player.js"></script>
+</body>
+</html>

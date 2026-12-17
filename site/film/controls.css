@@ -1,0 +1,80 @@
+.choices,.switch {display:flex; align-items:center; min-height:42px; flex-wrap:nowrap; border:1px solid var(--line); border-radius:11px; background:var(--soft); padding:4px}
+.choices button,.switch {font-size:clamp(13px,1.04vw,18px); font-weight:550; white-space:nowrap}
+.choices button {padding:0 clamp(11px,1vw,24px); min-height:33px; color:var(--muted); border-radius:7px}
+.choices button[aria-pressed=true] {background:var(--accent);color:var(--inverse)}
+.switch {gap:5px; padding-inline:14px}
+.switch svg {width:17px}
+.switch[aria-pressed=true] {color:var(--accent);border-color:var(--accent)}
+.deck { position:fixed; bottom:0; height:var(--bottom); padding-bottom:env(safe-area-inset-bottom); display:none; user-select:none }
+.ready .deck { display:block }
+.cue,.transport,.steps { display:flex; align-items:center }
+.cue { justify-content:space-between; font-size:12px; margin-bottom:2px }
+#chapterName { letter-spacing:.055em; font-weight:620 }
+.illustration { font-size:11px; color:var(--sub); text-align:right }
+.transport { gap:clamp(8px,1vw,18px); height:38px }
+.transport time { font:500 12px/1 var(--mono); font-variant-numeric:tabular-nums; letter-spacing:.025em }
+#duration { color:var(--sub) }
+#play { margin-left:-8px }
+#sound { width:auto; min-height:31px; height:34px; display:flex; gap:6px; align-items:center; padding:0 10px; color:var(--accent); background:var(--soft); border:1px solid var(--line); font-size:12px; border-radius:7px; white-space:nowrap }
+#sound svg { width:17px }
+#sound:disabled { color:var(--muted) }
+#play .pause-icon,#play .restart-icon,#play[aria-pressed="true"] .play-icon,#play.ended .play-icon { display:none }
+#play[aria-pressed="true"] .pause-icon,#play.ended .restart-icon { display:block }
+.steps .icon { width:30px }
+.steps svg { width:16px; height:16px; stroke-width:2 }
+.timeline { position:relative; flex:1; height:100%; min-width:60px; margin:0 5px; --at:0% }
+.track,.track .fill,.track .head,.track b { position:absolute; pointer-events:none }
+.track { left:0; right:0; top:calc(50% - 1.5px); height:4px; background:var(--line); border-radius:3px }
+.track .fill { inset:0 auto 0 0; width:var(--at); background:var(--accent); border-radius:3px; box-shadow:0 0 12px color-mix(in srgb,var(--accent) 30%,transparent) }
+.track b { top:-2px; width:1px; height:7px; opacity:.7; background:var(--ink) }
+.track .head { left:var(--at); top:50%; width:10px; height:10px; border-radius:50%; background:var(--solid); transform:translate(-50%,-50%); transition:scale .15s; z-index:2; box-shadow:0 0 12px #38badd88 }
+.timeline:focus-within .head,.timeline:hover .head { width:13px; height:13px }
+#seek { position:absolute; inset:0 -6px; height:100%; width:calc(100% + 12px); appearance:none; -webkit-appearance:none; background:transparent; margin:0; cursor:pointer; touch-action:pan-y pinch-zoom }
+#seek::-webkit-slider-thumb { appearance:none; -webkit-appearance:none; width:12px; height:28px; background:none; border:none }
+#seek::-moz-range-thumb { width:12px; height:28px; background:none; border:0 }
+#seek::-moz-range-track { background:transparent; border:0 }
+#chapters { position:absolute; inset:auto 0 -22px; display:flex; font-size:12px; font-weight:550 }
+#chapters button { min-height:28px; color:var(--sub); text-align:left; white-space:nowrap }
+#chapters button[aria-current],#chapters button:hover { color:var(--ink) }
+#chapters span { font:500 10px/1 var(--mono); opacity:.85; margin-right:8px }
+#chapters [aria-current] span { color:var(--accent); opacity:1 }
+
+@media (max-width:1100px) {
+  #chapters span {display:none}
+  .choices button,.switch {font-size:12px;padding-inline:10px}
+  .steps .icon {width:29px}
+}
+@media (max-width:855px),(max-height:675px) {
+  :root { --bottom:calc(73px + env(safe-area-inset-bottom)) }
+  #chapters {display:none}
+  .transport {gap:6px}
+  .transport time {font-size:11px}
+  .illustration {font-size:10px}
+  .cue {font-size:11px;margin-bottom:4px;gap:10px}
+  .choices,.switch {min-height:37px}
+  .choices button {min-height:29px}
+  .choices button,.switch {padding-inline:9px}
+  .steps .icon {width:26px}
+}
+@media (max-width:380px), (max-width:800px) and (orientation:landscape) {
+  .choices button,.switch {font-size:11px; padding-inline:7px}
+  .transport {gap:4px}
+  .illustration {font-size:9px}
+  .switch {gap:3px}
+  .switch svg {width:14px}
+}
+@media (max-height:510px) {
+  :root {--bottom:calc(46px + env(safe-area-inset-bottom))}
+  .cue {display:none}
+  .choices button {min-height:26px}
+  .choices,.switch {min-height:32px; padding-block:2px}
+}
+
+@media (max-width:560px) {
+  #sound { gap:4px; padding-inline:7px; font-size:11px }
+  #sound svg { width:15px }
+  #duration { display:none }
+}
+@media (max-width:350px) {
+  #elapsed { display:none }
+}

@@ -1,0 +1,9 @@
+<resources>
+    <string name="cast_edge_on">靠边收纳：开</string>
+    <string name="cast_edge_off">靠边收纳：关</string>
+    <string name="cast_edge_reset">重置工具栏位置</string>
+    <string name="cast_edge_av_active">麦克风或摄像头正在使用</string>
+    <string name="cast_edge_restore_window">恢复投屏小窗</string>
+    <string name="cast_edge_title">投屏靠边收纳</string>
+    <string name="cast_edge_hint">拖动工具栏把手或小窗标题栏，靠边松手即可收纳。点按恢复。</string>
+</resources>

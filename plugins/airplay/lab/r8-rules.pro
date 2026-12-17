@@ -1,0 +1,9 @@
+-keep class io.github.lengsukq.opaldesk.extensions.airplay.AirPlayConnector { public *; }
+-keep class io.github.lengsukq.opaldesk.extensions.airplay.AirPlayExtensionImpl { public *; }
+-keep class io.github.lengsukq.opaldesk.extensions.airplay.AirPlayDiscovery { *; }
+-keep class io.github.lengsukq.opaldesk.extensions.airplay.AirPlayInfoProbe { *; }
+-keep class io.github.lengsukq.opaldesk.extensions.airplay.AirPlayMirrorSender { *; }
+-keep class * implements io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.** { public *; }
+-dontobfuscate
+-dontoptimize
+-keepattributes Exceptions,InnerClasses,EnclosingMethod

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <cache-path name="apk_updates" path="updates/" />
+    <cache-path name="diagnostic_logs" path="logs/" />
+    <cache-path name="file_shelf" path="file_shelf/" />
+</paths>

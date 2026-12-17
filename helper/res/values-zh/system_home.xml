@@ -1,0 +1,26 @@
+<resources>
+    <string name="system_home_title">默认桌面应用</string>
+    <string name="system_home_held">已设为默认</string>
+    <string name="system_home_not_held">非默认</string>
+    <string name="system_home_explain">在系统中选择 OpalDesk 后，回到主屏幕就会打开它。随时可以在这里换回原来的桌面。</string>
+    <string name="system_home_request">将 OpalDesk 设为默认桌面</string>
+    <string name="system_home_change">更换默认桌面</string>
+    <string name="system_home_settings">打开系统桌面设置</string>
+    <string name="system_home_manual">请到系统设置 → 应用 → 默认应用 → 桌面，选择要使用的桌面应用。</string>
+    <string name="system_home_auto">回到主屏幕时自动进入桌面</string>
+    <string name="system_home_auto_hint">仅在 OpalDesk 为默认桌面时生效。引擎未就绪或正在投屏时，仍可从启动页打开本机应用。</string>
+    <string name="system_home_slot">跟随当前槽位</string>
+    <string name="system_home_mode_hint">指定模式只对主屏幕生效，不修改槽位。返回已打开的桌面时保留原模式。</string>
+    <string name="system_home_apps">显示应用启动页</string>
+    <string name="system_home_all_apps">本机应用</string>
+    <string name="system_home_console">打开控制台</string>
+    <string name="system_home_configure">主屏幕偏好</string>
+    <string name="system_home_enter">进入桌面</string>
+    <string name="system_home_activate">激活引擎</string>
+    <string name="system_home_checking">正在检查桌面引擎…</string>
+    <string name="system_home_inactive">引擎暂未就绪，仍可直接打开下方应用。</string>
+    <string name="system_home_busy">正在投屏、配对或切换桌面，可在控制台管理当前会话。</string>
+    <string name="system_home_error">暂时无法进入桌面。请在控制台检查引擎，或更换默认桌面。</string>
+    <string name="system_home_app_error">无法打开该应用，可能已卸载或停用。</string>
+    <string name="system_home_list_error">无法读取应用列表，请重试或更换默认桌面。</string>
+</resources>

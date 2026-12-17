@@ -1,0 +1,7 @@
+<resources>
+    <string name="cast_edge_on">Edge docking: On</string>
+    <string name="cast_edge_off">Edge docking: Off</string>
+    <string name="cast_edge_reset">Reset toolbar position</string>
+    <string name="cast_edge_av_active">Microphone or camera active</string>
+    <string name="cast_edge_restore_window">Restore cast window</string>
+</resources>

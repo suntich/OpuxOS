@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="pure-frost">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpalDesk — Android 桌面工作站与跨设备接收端</title>
+  <meta name="description" content="OpalDesk 是面向 Android 11–17 的桌面工作站。它使用独立 VirtualDisplay 与客户端工作区管理窗口，并提供外接显示、跨设备投屏，以及 Android、macOS、Windows 和 Web 接收端。设备支持与显示表现因系统、硬件和接收端而异。" />
+  <meta property="og:title" content="OpalDesk — Android 桌面工作站与跨设备接收端" />
+  <meta property="og:description" content="OpalDesk 使用独立 VirtualDisplay 管理窗口，支持客户端工作区、后台快照和跨设备接收。主机端优先使用免 Root 激活；兼容性取决于 Android 设备与 ROM。" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <script>
+    (function () {
+      try {
+        var savedTheme = window.localStorage.getItem('opaldesk-showcase-theme-v1');
+        var theme = (savedTheme === 'pure-frost' || savedTheme === 'prism-pulse')
+          ? savedTheme
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'prism-pulse' : 'pure-frost');
+        document.documentElement.setAttribute('data-theme', theme);
+        var savedLang = window.localStorage.getItem('opaldesk-showcase-lang-v1');
+        if (savedLang === 'en') document.documentElement.lang = 'en';
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="./experience.css" />
+  <link rel="stylesheet" href="./experience-topology.css" />
+  <link rel="stylesheet" href="./cinema.css" />
+  <style>
+    .home-film { font-size: 11px; color: var(--accent); }
+    :lang(en) .home-film { font-size: 0; }
+    :lang(en) .home-film::after { content: "Film ↗"; font-size: 11px; }
+    @media(max-width:415px){ .brand-mark .brand-name{display:none} }
+  </style>
+</head>
+<body>
+  <!-- Fullscreen WebGL2 Multi-Stage Opal Glass Compositor Stage -->
+  <div id="canvasContainer" class="webgl-stage" aria-label="OpalDesk Interactive 3D Compositor Stage"></div>
+
+  <!-- Floating Glass Node Whisper (Appears on 3D Node Hover) -->
+  <div class="cursor-aura" id="cursorAura" aria-hidden="true">
+    <span class="cursor-node-pill">
+      <span class="cursor-node-dot" aria-hidden="true"></span>
+      <span class="cursor-node-label mono" id="cursorNodeLabel"></span>
+    </span>
+  </div>
+
+  <!-- Floating Liquid Glass Capsule Header (Isomorphic with 2D Overview Page) -->
+  <header class="film-header">
+    <nav class="header-capsule" aria-label="主导航">
+      <div class="header-left">
+        <a href="./index.html" class="brand-mark" id="brandTopLink" aria-label="新版影片 / New film">
+          <img src="./assets/icon.svg" alt="OpalDesk" width="24" height="24" />
+          <span class="brand-name">OpalDesk</span>
+          <span class="home-film" data-i18n="film_home">新版 ↗</span>
+        </a>
+
+        <div class="chapter-pill-wrap">
+          <button
+            type="button"
+            class="stage-morph-pill mono"
+            id="stageMorphBtn"
+            aria-expanded="false"
+            aria-haspopup="menu"
+            aria-controls="chapterPopover"
+            data-fx="pill"
+          >
+            <span class="stage-dot" aria-hidden="true"></span>
+            <span id="stageMorphTag">00 · Wayland 式多窗工作站</span>
+            <svg class="chevron-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
+
+          <div class="chapter-popover" id="chapterPopover" role="menu" aria-label="快速跳转章节" hidden>
+            <button type="button" class="chapter-menu-item active" role="menuitem" data-jump="0">
+              <span class="mono chapter-idx">00</span>
+              <span data-i18n="ch_0">序章 · Android 桌面工作站</span>
+            </button>
+            <button type="button" class="chapter-menu-item" role="menuitem" data-jump="1">
+              <span class="mono chapter-idx">01</span>
+              <span data-i18n="ch_1">一窗一独立虚拟屏 · 皮肉合一合成</span>
+            </button>
+            <button type="button" class="chapter-menu-item" role="menuitem" data-jump="2">
+              <span class="mono chapter-idx">02</span>
+              <span data-i18n="ch_2">VirtualDisplayPool LRU 智能休眠</span>
+            </button>
+            <button type="button" class="chapter-menu-item" role="menuitem" data-jump="3">
+              <span class="mono chapter-idx">03</span>
+              <span data-i18n="ch_3">跨设备无线投屏 · 独立小窗与触控板</span>
+            </button>
+            <button type="button" class="chapter-menu-item" role="menuitem" data-jump="4">
+              <span class="mono chapter-idx">04</span>
+              <span data-i18n="ch_4">双通道键鼠路由 · 免 Root 降权架构</span>
+            </button>
+            <button type="button" class="chapter-menu-item" role="menuitem" data-jump="5">
+              <span class="mono chapter-idx">05</span>
+              <span data-i18n="ch_5">获取最新 APK / Mac 伴侣端</span>
+            </button>
+          </div>
+        </div>
+
+        <a href="./overview.html" class="glass-pill-btn back-link" data-fx="pill">
+          <span data-i18n="nav_overview">2D 详解</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12" />
+            <polyline points="12 5 19 12 12 19" />
+          </svg>
+        </a>
+        <a href="./cast/" class="glass-pill-btn back-link nav-web-pill" data-fx="pill" title="打开 OpalCast Web 控制端与局域网激活中心">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="14" rx="2" />
+            <line x1="8" y1="21" x2="16" y2="21" />
+            <line x1="12" y1="18" x2="12" y2="21" />
+          </svg>
+          <span data-i18n="nav_web">Web 投屏端</span>
+        </a>
+      </div>
+
+      <div class="header-right">
+        <button type="button" class="glass-pill-btn theme-pill-btn" id="themeToggleBtn" data-fx="pill" title="切换晴霜浅色 / 曜石暗色">
+          <span class="theme-icon-wrap" aria-hidden="true">
+            <svg class="theme-svg icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4.2" fill="currentColor" fill-opacity="0.16" />
+              <line x1="12" y1="2.2" x2="12" y2="4.6" />
+              <line x1="12" y1="19.4" x2="12" y2="21.8" />
+              <line x1="4.9" y1="4.9" x2="6.6" y2="6.6" />
+              <line x1="17.4" y1="17.4" x2="19.1" y2="19.1" />
+              <line x1="2.2" y1="12" x2="4.6" y2="12" />
+              <line x1="19.4" y1="12" x2="21.8" y2="12" />
+              <line x1="4.9" y1="19.1" x2="6.6" y2="17.4" />
+              <line x1="17.4" y1="6.6" x2="19.1" y2="4.9" />
+            </svg>
+            <svg class="theme-svg icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.4 14.6A8.6 8.6 0 0 1 9.4 3.6a8.6 8.6 0 1 0 11 11z" fill="currentColor" fill-opacity="0.16" />
+            </svg>
+          </span>
+          <span id="themeToggleLabel" data-i18n="theme_light">晴霜浅色</span>
+        </button>
+
+        <button type="button" class="glass-pill-btn minimal-btn" id="soundToggleBtn" aria-pressed="true" data-fx="pill" title="Sound / 音效">
+          <span class="sound-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span id="soundToggleLabel" data-i18n="sound_on">音效</span>
+        </button>
+
+        <button type="button" class="glass-pill-btn minimal-btn" id="filmPlayBtn" data-fx="pill">
+          <span class="play-indicator" id="playIndicator" aria-hidden="true"></span>
+          <span id="filmPlayLabel" data-i18n="btn_play">自动导览</span>
+        </button>
+
+        <button type="button" class="glass-pill-btn mono" id="langToggleBtn" data-fx="pill" title="切换语言 / Switch Language">EN</button>
+
+        <a href="https://github.com/lengsukq/OpalDesk/releases/latest" target="_blank" rel="noopener noreferrer" class="minimal-cta" data-fx="primary">
+          <span data-i18n="nav_get">下载 APK</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Floating Liquid Glass Vertical Chapter Rail -->
+  <aside class="timecode-rail" aria-label="产品章节导航">
+    <div class="timecode-num mono" id="timecodeIndex" aria-hidden="true">00</div>
+    <div class="timecode-dots" id="timecodeDots" role="group" aria-label="章节快捷跳转">
+      <span class="rail-droplet" id="railDroplet" aria-hidden="true"></span>
+      <button type="button" class="tc-dot active" data-jump="0" aria-current="step" aria-label="00 · Wayland 式通用多窗工作站">
+        <span class="tc-dot-core" aria-hidden="true"></span>
+        <span class="tc-tooltip mono" data-i18n="rail_0">00 · 多窗工作站</span>
+      </button>
+      <button type="button" class="tc-dot" data-jump="1" aria-label="01 · 一窗一独立虚拟屏">
+        <span class="tc-dot-core" aria-hidden="true"></span>
+        <span class="tc-tooltip mono" data-i18n="rail_1">01 · 一窗一虚拟屏</span>
+      </button>
+      <button type="button" class="tc-dot" data-jump="2" aria-label="02 · LRU 虚拟屏池休眠">
+        <span class="tc-dot-core" aria-hidden="true"></span>
+        <span class="tc-tooltip mono" data-i18n="rail_2">02 · 虚拟屏池休眠</span>
+      </button>
+      <button type="button" class="tc-dot" data-jump="3" aria-label="03 · 跨设备无线互投与小窗">
+        <span class="tc-dot-core" aria-hidden="true"></span>
+        <span class="tc-tooltip mono" data-i18n="rail_3">03 · 跨设备互投</span>
+      </button>
+      <button type="button" class="tc-dot" data-jump="4" aria-label="04 · 双通道输入与免 Root 架构">
+        <span class="tc-dot-core" aria-hidden="true"></span>
+        <span class="tc-tooltip mono" data-i18n="rail_4">04 · 键鼠路由与架构</span>
+      </button>
+      <button type="button" class="tc-dot" data-jump="5" aria-label="05 · 下载与开源">
+        <span class="tc-dot-core" aria-hidden="true"></span>
+        <span class="tc-tooltip mono" data-i18n="rail_5">05 · 下载与开源</span>
+      </button>
+    </div>
+    <div class="timecode-track" aria-hidden="true">
+      <div class="timecode-fill" id="timecodeFill"></div>
+    </div>
+    <div class="timecode-total mono" aria-hidden="true">05</div>
+  </aside>
+
+  <!-- Minimalist Native Boot Curtain -->
+  <div class="boot-curtain" id="bootVeil" aria-hidden="true">
+    <div class="curtain-inner">
+      <img src="./assets/icon.svg" alt="" class="curtain-icon" width="60" height="60" />
+      <div class="curtain-line"><div class="curtain-line-fill" id="bootBarFill"></div></div>
+    </div>
+  </div>
+
+  <!-- Scroll-Choreographed Liquid Glass Product Story -->
+  <main class="film-scroll" id="filmScroll">
+
+    <!-- 00 · PROLOGUE -->
+    <section class="film-scene scene-center" id="sec-0" data-scene="0">
+      <div class="scene-copy" data-kinetic>
+        <div class="glass-surface glass-hero-dock" data-glass-card>
+          <div class="eyebrow mono" data-i18n="s0_eyebrow">双工作模式 · ANDROID 11–17 · 免 ROOT 优先 · MIT 开源</div>
+          <h1 class="hero-display" data-i18n="s0_title"><span class="title-clause">自由桌面，专注调度。</span><span class="title-clause">重塑安卓桌面工作站。</span></h1>
+          <p class="lead-prose" data-i18n="s0_desc">
+            <span class="prose-clause">使用标准全屏任务和独立 VirtualDisplay 管理窗口。</span><span class="prose-clause">通过客户端工作区组织桌面，并连接 Android、macOS、Windows 或 Web 接收端；设备能力有所差异。</span>
+          </p>
+          <div class="inline-actions">
+            <button type="button" class="pulse-trigger" id="heroPulseBtn" data-fx="primary">
+              <kbd class="kbd-whisper mono" id="heroKeycap">3D</kbd>
+              <span data-i18n="s0_trigger">触发 3D 多窗分屏脉冲</span>
+            </button>
+            <a href="./cast/" class="dock-secondary-link" data-fx="pill">
+              <span data-i18n="s0_web_cta">打开 Web 投屏端 / 局域网激活</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="./overview.html" class="dock-secondary-link" data-fx="pill">
+              <span data-i18n="s0_overview_cta">查看真机实拍与布局示意</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+          <div class="scroll-cue mono" data-i18n="s0_scroll">向下滚动探索六幕架构 · 支持 ↑ / ↓ 与 1–6 快捷键切换</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 · ONE WINDOW, ONE VIRTUALDISPLAY -->
+    <section class="film-scene scene-left" id="sec-1" data-scene="1">
+      <div class="scene-copy" data-kinetic>
+        <div class="glass-surface glass-story-card" data-glass-card>
+          <div class="index-num mono" data-i18n="s1_eyebrow">01 / 05 · WAYLAND-STYLE COMPOSITOR</div>
+          <h2 class="section-display" data-i18n="s1_title">一种引擎，<br/>两种工作方式。</h2>
+          <p class="body-prose" data-i18n="s1_desc">
+            在自由桌面与台前调度之间切换。独立窗口引擎统一管理应用显示，窗口自由调整，界面大小按应用独立设置。
+          </p>
+          <div class="workspace-selector" role="group" aria-label="工作模式演示">
+            <button type="button" data-workspace-mode="desktop" aria-pressed="false"><span class="mode-symbol">▦</span><span data-i18n="mode_desktop">自由桌面</span></button>
+            <button type="button" data-workspace-mode="stage" class="active" aria-pressed="true"><span class="mode-symbol">◧</span><span data-i18n="mode_stage">台前调度</span></button>
+            <button type="button" data-workspace-mode="split" aria-pressed="false"><span class="mode-symbol">◫</span><span data-i18n="mode_split">智能分屏</span></button>
+            <button type="button" data-workspace-mode="engine" aria-pressed="false"><span class="mode-symbol">◇</span><span data-i18n="mode_engine">窗口引擎</span></button>
+          </div>
+          <p class="concept-caption" data-i18n="mode_caption">直接点击屏幕上的应用、任务组或 Dock，拖动分屏中线。网页模拟，不连接真实设备。</p>
+          <dl class="metric-tiles">
+            <div class="metric-tile">
+              <dt class="mono">VirtualDisplay</dt>
+              <dd data-i18n="s1_m1">窗口移动主要更新客户端几何</dd>
+            </div>
+            <div class="metric-tile">
+              <dt class="mono">App scale</dt>
+              <dd data-i18n="s1_m2">自动布局 · 独立百分比缩放</dd>
+            </div>
+            <div class="metric-tile">
+              <dt class="mono">Layouts</dt>
+              <dd data-i18n="s1_m3">二分 / 三列 / 四宫格一键分屏</dd>
+            </div>
+          </dl>
+          <a href="./overview.html#simulator" class="editorial-arrow-link">
+            <span data-i18n="s1_link">前往 2D 页面查看交互式布局示意与真机画廊</span>
+            <span class="arrow-glyph" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · VIRTUALDISPLAYPOOL SNAPSHOT LIFECYCLE -->
+    <section class="film-scene scene-right" id="sec-2" data-scene="2">
+      <div class="scene-copy" data-kinetic>
+        <div class="glass-surface glass-story-card" data-glass-card>
+          <div class="index-num mono" data-i18n="s2_eyebrow">02 / 05 · VIRTUALDISPLAYPOOL LRU</div>
+          <h2 class="section-display" data-i18n="s2_title">管理虚拟屏资源，<br/>为非活动窗口保存快照。</h2>
+          <p class="body-prose" data-i18n="s2_desc">
+            OpalDesk 可为非活动窗口保存 TaskSnapshot 并释放虚拟屏槽位；恢复时需要重新取得显示屏。可用槽位和恢复耗时受 Android 版本、ROM、设备资源与应用状态影响。下方交互仅演示状态变化：
+          </p>
+          <div class="pool-slot-list" id="poolSlotList" role="group" aria-label="VirtualDisplayPool 状态示意交互"></div>
+          <div class="pool-summary mono" id="poolSummaryLine"></div>
+          <a href="./overview.html#gallery" class="editorial-arrow-link">
+            <span data-i18n="s2_link">浏览小米平板 8 Pro &amp; 小米 14 Pro 全套实机截图</span>
+            <span class="arrow-glyph" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · CROSS-DEVICE CASTING & FLOATING APP -->
+    <section class="film-scene scene-left" id="sec-3" data-scene="3">
+      <div class="scene-copy" data-kinetic>
+        <div class="glass-surface glass-story-card" data-glass-card>
+          <div class="index-num mono" data-i18n="s3_eyebrow">03 / 05 · OPALCAST &amp; FLOATING WINDOW</div>
+          <h2 class="section-display" data-i18n="s3_title">跨设备无线互投，<br/>连接多种接收端。</h2>
+          <p class="body-prose" data-i18n="s3_desc">
+            手机与平板可共享桌面或单个应用，并可连接 macOS、Windows 与 Web 接收端。实际显示、编解码和输入能力取决于设备与客户端：
+          </p>
+          <div class="topo-selector" id="topoSelector" role="radiogroup" aria-label="跨设备拓扑模式">
+            <span class="topo-indicator" id="topoIndicator" aria-hidden="true"></span>
+            <button type="button" class="topo-option active" role="radio" aria-checked="true" data-topo="cast">
+              <span class="mono topo-idx">01</span>
+              <span data-i18n="t_cast">手机 → 平板无线桌面 + 手机精密触控板</span>
+            </button>
+            <button type="button" class="topo-option" role="radio" aria-checked="false" data-topo="float">
+              <span class="mono topo-idx">02</span>
+              <span data-i18n="t_float">跨设备单应用全局悬浮窗（1:1 宿主 DPI）</span>
+            </button>
+            <button type="button" class="topo-option" role="radio" aria-checked="false" data-topo="mac">
+              <span class="mono topo-idx">03</span>
+              <span data-i18n="t_mac">USB-C 2K/4K 外接满屏 + Mac 原生伴侣端</span>
+            </button>
+          </div>
+          <div class="topo-detail-box" id="topoDetailBox">
+            <div class="topo-detail-quote" id="topoDetailQuote">“手机与平板可通过局域网共享桌面，发送端也可提供触控板操作；显示与输入能力取决于设备和连接。”</div>
+            <div class="topo-detail-meta mono" id="topoDetailMeta">Wi-Fi TLS · Device and client support varies</div>
+          </div>
+          <div class="editorial-links-row">
+            <a href="./cast/" class="editorial-arrow-link">
+              <span data-i18n="s3_web_link">立即打开 Web 被投屏端（免安装浏览器直连）</span>
+              <span class="arrow-glyph" aria-hidden="true">→</span>
+            </a>
+            <a href="./overview.html#gallery" class="editorial-arrow-link">
+              <span data-i18n="s3_link">查看真机投屏、独立小窗与触控板实拍画廊</span>
+              <span class="arrow-glyph" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · DUAL INPUT ROUTING & ROOTLESS ARCHITECTURE -->
+    <section class="film-scene scene-right" id="sec-4" data-scene="4">
+      <div class="scene-copy" data-kinetic>
+        <div class="glass-surface glass-story-card" data-glass-card>
+          <div class="index-num mono" data-i18n="s4_eyebrow">04 / 05 · INPUT ROUTER &amp; ROOTLESS SECURITY</div>
+          <h2 class="section-display" data-i18n="s4_title">按显示器路由输入，<br/>免 Root 优先启动守护进程。</h2>
+          <p class="body-prose" data-i18n="s4_desc">
+            主通道按 displayId 路由输入；具体事件类型与跨屏能力取决于 Android 版本和 ROM。设备条件允许时可使用 /dev/uhid 回退。主机端支持 Wireless Debugging、Shizuku/Sui 和电脑 ADB 激活，Binder 服务校验 APK 签名。
+          </p>
+          <dl class="metric-tiles">
+            <div class="metric-tile">
+              <dt class="mono">uid=2000</dt>
+              <dd data-i18n="s4_m1">u:r:shell:s0 降权运行，零悬浮窗依赖</dd>
+            </div>
+            <div class="metric-tile">
+              <dt class="mono">/dev/uhid</dt>
+              <dd data-i18n="s4_m2">设备允许时使用 /dev/uhid 回退</dd>
+            </div>
+            <div class="metric-tile">
+              <dt class="mono">SHA-256</dt>
+              <dd data-i18n="s4_m3">Binder 双向鉴权 + 应用内直连更新校验</dd>
+            </div>
+          </dl>
+          <a href="./overview.html#architecture" class="editorial-arrow-link">
+            <span data-i18n="s4_link">查阅 Bridge、Helper 与多端接收器架构</span>
+            <span class="arrow-glyph" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · FINALE -->
+    <section class="film-scene scene-center scene-finale" id="sec-5" data-scene="5">
+      <div class="scene-copy" data-kinetic>
+        <div class="glass-surface glass-hero-dock finale-copy" data-glass-card>
+          <div class="eyebrow mono" data-i18n="s5_eyebrow">OPALDESK · ANDROID 11–17 · MACOS · WINDOWS · WEB · MIT</div>
+            <h2 class="hero-display" data-i18n="s5_title"><span class="title-clause">Android 桌面工作站，</span><span class="title-clause">连接兼容的接收端。</span></h2>
+          <p class="lead-prose" data-i18n="s5_desc">
+            MIT 永久开源免费，内置无线调试免电脑激活，应用内直连 GitHub Releases 自动校验升级。
+          </p>
+
+          <div class="finale-cta-row">
+            <a href="./overview.html#download" class="primary-film-cta" data-fx="primary">
+              <span data-i18n="s5_cta_apk">查看所有客户端与下载</span>
+            </a>
+            <a href="./cast/" class="secondary-film-cta" data-fx="pill">
+              <span data-i18n="s5_cta_web">打开 Web 投屏端 &amp; 局域网激活&nbsp;→</span>
+            </a>
+            <a href="./overview.html" class="secondary-film-cta" data-fx="pill">
+              <span data-i18n="s5_cta_home">进入 2D 实拍画廊与布局示意&nbsp;→</span>
+            </a>
+          </div>
+
+          <nav class="portal-strip" aria-label="直达 2D 详解页与 Web 投屏端">
+            <a href="./cast/" data-fx="pill" data-i18n="p_web">Web 被投屏端 &amp; 局域网激活</a>
+            <a href="./overview.html#simulator" data-fx="pill" data-i18n="p_sim">交互式布局示意</a>
+            <a href="./overview.html#gallery" data-fx="pill" data-i18n="p_gallery">双机真机实拍画廊</a>
+            <a href="./overview.html#compare" data-fx="pill" data-i18n="p_compare">架构路线对比</a>
+            <a href="./overview.html#features" data-fx="pill" data-i18n="p_features">核心特性总览</a>
+            <a href="./overview.html#architecture" data-fx="pill" data-i18n="p_arch">四端架构蓝图</a>
+            <a href="./overview.html#download" data-fx="pill" data-i18n="p_dl">多通道激活指南</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="./sound.js"></script>
+  <script type="module">
+    // Reuse the film's pinned runtime. The classic CDN / canvas fallback stays intact.
+    try { window.THREE = await import('./film/vendor/three.module.min.js'); }
+    catch (error) { console.warn('Local Three.js unavailable, trying legacy sources.', error); }
+    await import('./experience.js');
+  </script>
+</body>
+</html>

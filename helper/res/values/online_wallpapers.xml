@@ -1,0 +1,36 @@
+<resources>
+    <string name="online_wallpaper_gallery">Landscape wallpapers</string>
+    <string name="online_wallpaper_direct">Direct</string>
+    <string name="online_wallpaper_proxy">Proxy</string>
+    <string name="online_wallpaper_route">Route: %1$s</string>
+    <string name="online_wallpaper_close">Close</string>
+    <string name="online_wallpaper_back">Back</string>
+    <string name="online_wallpaper_downloaded">Saved</string>
+    <string name="online_wallpaper_license">U.S. public domain</string>
+    <string name="online_wallpaper_source">View source ↗</string>
+    <string name="online_wallpaper_unsuitable">No browser available</string>
+    <string name="online_wallpaper_loading">Loading…</string>
+    <string name="online_wallpaper_retry">Tap to retry</string>
+    <string name="online_wallpaper_error">Download failed. Check your connection or change the route.</string>
+    <string name="online_wallpaper_note">Previews only. Choose a photo to download it. Originals stay on this device.</string>
+    <string name="online_wallpaper_pixels">%1$d × %2$d  ·  %3$.1f MB</string>
+    <string name="online_wallpaper_download">Download &amp; select</string>
+    <string name="online_wallpaper_use">Select wallpaper</string>
+    <string name="online_wallpaper_downloading">Downloading…</string>
+    <string name="online_wallpaper_cancel">Cancel</string>
+    <string name="online_wallpaper_route_changed">This route is no longer available. Using direct access.</string>
+    <string name="online_wallpaper_swiftcurrent">Swiftcurrent Sunrise</string>
+    <string name="online_wallpaper_medano">Medano at Dusk</string>
+    <string name="online_wallpaper_pebble_creek">Pines in the Mist</string>
+    <string name="online_wallpaper_denali">Denali Aurora</string>
+    <string name="online_wallpaper_holei">Hōlei Sea Arch</string>
+    <string name="online_wallpaper_rainier">Rainier at Sunset</string>
+    <string name="online_wallpaper_howe_ridge">Pastel Dawn</string>
+    <string name="online_wallpaper_crater_lake">Crater Lake</string>
+    <string name="online_wallpaper_balanced_rock">Balanced Rock</string>
+    <string name="online_wallpaper_smokies">Blue Ridges</string>
+    <string name="online_wallpaper_tatoosh">Tatoosh Meadows</string>
+    <string name="online_wallpaper_sunbeam">Sunlit Forest</string>
+    <string name="online_wallpaper_mcdonald">Lake McDonald</string>
+    <string name="online_wallpaper_boreal">Boreal Lights</string>
+</resources>

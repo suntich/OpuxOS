@@ -1,0 +1,686 @@
+package io.github.lengsukq.opaldesk.widgets
+
+import io.github.lengsukq.opaldesk.ui.packText
+
+import androidx.compose.foundation.background
+import io.github.lengsukq.opaldesk.ui.desktopPanelEntrance
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
+import io.github.lengsukq.opaldesk.ui.desktopHorizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import io.github.lengsukq.opaldesk.ui.desktopVerticalScroll
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import io.github.lengsukq.opaldesk.prefs.DockCustomizationStore
+import io.github.lengsukq.opaldesk.ui.ChromeGlyph
+import io.github.lengsukq.opaldesk.ui.LocalOpalColors
+import io.github.lengsukq.opaldesk.ui.OpalButton
+import io.github.lengsukq.opaldesk.ui.OpalGlyphIcon
+import io.github.lengsukq.opaldesk.ui.OpalPalette
+import io.github.lengsukq.opaldesk.ui.OpalShapes
+import io.github.lengsukq.opaldesk.ui.OpalText
+import io.github.lengsukq.opaldesk.ui.OpalTextInput
+import io.github.lengsukq.opaldesk.ui.liquidGlassSurface
+import java.util.Locale
+
+private enum class StoreFilterTab {
+    ALL,
+    DOCK,
+    MEDIA,
+    TIME,
+    SYSTEM,
+    INFO,
+    PRODUCTIVITY,
+    INSTALLED,
+    NATIVE,
+    COMMUNITY,
+}
+
+@Composable
+fun DesktopWidgetStoreModal(
+    instances: List<DesktopWidgetInstance>,
+    maxHeight: Dp,
+    onAddWidget: (DesktopWidgetType) -> Unit,
+    onRemoveWidget: (String) -> Unit,
+    onResetDefaults: () -> Unit,
+    onEnterEditMode: () -> Unit,
+    onDismiss: () -> Unit,
+    modifier: Modifier = Modifier,
+    onOpenExtensionCenter: (() -> Unit)? = null,
+) {
+    val ctx = LocalContext.current
+    val isZh = remember(ctx) {
+        val lang = runCatching {
+            ctx.resources.configuration.locales.takeIf { !it.isEmpty }?.get(0)?.language
+        }.getOrNull() ?: Locale.getDefault().language
+        lang.equals("zh", ignoreCase = true)
+    }
+    var query by remember { mutableStateOf("") }
+    var selectedTab by remember { mutableStateOf(StoreFilterTab.ALL) }
+
+    val dockConfig by remember(ctx) { DockCustomizationStore.observe(ctx) }.collectAsState()
+    val activeDockWidgets = remember(dockConfig.dockWidgetIds) {
+        DockWidgetType.resolveActive(dockConfig.dockWidgetIds)
+    }
+    val filteredDockWidgets = remember(query) {
+        val q = query.trim().lowercase(Locale.ROOT)
+        if (q.isEmpty()) DockWidgetType.entries
+        else DockWidgetType.entries.filter {
+            it.titleZh.lowercase(Locale.ROOT).contains(q) ||
+                it.titleEn.lowercase(Locale.ROOT).contains(q) ||
+                it.subtitleZh.lowercase(Locale.ROOT).contains(q) ||
+                it.subtitleEn.lowercase(Locale.ROOT).contains(q)
+        }
+    }
+    val countByType = remember(instances) {
+        instances.groupingBy { it.type }.eachCount()
+    }
+    val filteredSpecs = remember(query, selectedTab) {
+        val base = when (selectedTab) {
+            StoreFilterTab.ALL, StoreFilterTab.DOCK, StoreFilterTab.INSTALLED, StoreFilterTab.NATIVE,
+            StoreFilterTab.COMMUNITY -> DesktopWidgetCatalog.specs
+            StoreFilterTab.MEDIA -> DesktopWidgetCatalog.byCategory(DesktopWidgetCategory.MEDIA)
+            StoreFilterTab.TIME -> DesktopWidgetCatalog.byCategory(DesktopWidgetCategory.TIME)
+            StoreFilterTab.SYSTEM -> DesktopWidgetCatalog.byCategory(DesktopWidgetCategory.SYSTEM)
+            StoreFilterTab.INFO -> DesktopWidgetCatalog.byCategory(DesktopWidgetCategory.INFO)
+            StoreFilterTab.PRODUCTIVITY -> DesktopWidgetCatalog.byCategory(DesktopWidgetCategory.PRODUCTIVITY)
+        }
+        val q = query.trim().lowercase(Locale.ROOT)
+        if (q.isEmpty()) {
+            base
+        } else {
+            base.filter { spec ->
+                spec.title(isZh).lowercase(Locale.ROOT).contains(q) || spec.titleZh.lowercase(Locale.ROOT).contains(q) ||
+                    spec.titleEn.lowercase(Locale.ROOT).contains(q) ||
+                    spec.subtitleZh.lowercase(Locale.ROOT).contains(q) ||
+                    spec.subtitleEn.lowercase(Locale.ROOT).contains(q)
+            }
+        }
+    }
+
+    Box(
+        modifier = modifier
+            .fillMaxSize()
+            .background(OpalPalette.ScrimColor.copy(alpha = 0.34f))
+            .pointerInput(Unit) { detectTapGestures { onDismiss() } }
+            .padding(horizontal = 20.dp, vertical = 18.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        val modalShape = RoundedCornerShape(28.dp)
+        Column(
+            modifier = Modifier
+                .desktopPanelEntrance()
+                .widthIn(max = 880.dp)
+                .fillMaxWidth()
+                .heightIn(min = 320.dp, max = maxHeight)
+                .liquidGlassSurface(
+                    shape = modalShape,
+                    fill = OpalPalette.LiquidPopoverFill,
+                    rim = OpalPalette.LiquidGlassRim,
+                    elevation = 30.dp,
+                    borderWidth = 1.dp,
+                )
+                .pointerInput(Unit) { detectTapGestures {} }
+                .padding(horizontal = 22.dp, vertical = 18.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            StoreHeaderBar(
+                isZh = isZh,
+                installedCount = instances.size,
+                onEnterEditMode = {
+                    onDismiss()
+                    onEnterEditMode()
+                },
+                onDismiss = onDismiss,
+            )
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                OpalTextInput(
+                    value = query,
+                    onValueChange = { query = it },
+                    placeholder = packText("ui.desktop_widget_store_modal.search_widgets.8d76a350", "Search widgets…", "搜索组件名称或功能…", isZh),
+                    modifier = Modifier.weight(1f),
+                )
+
+                if (query.isNotEmpty()) {
+                    OpalButton(
+                        label = if (isZh) "清空" else "Clear",
+                        onClick = { query = "" },
+                        filled = false,
+                        compact = true,
+                    )
+                }
+            }
+
+            StoreCategoryStrip(
+                isZh = isZh,
+                selectedTab = selectedTab,
+                dockActiveCount = activeDockWidgets.size,
+                installedCount = instances.size,
+                onSelectTab = { selectedTab = it },
+            )
+
+            BoxWithConstraints(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f, fill = false),
+            ) {
+                val twoColumns = maxWidth >= 560.dp
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .desktopVerticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    if (selectedTab == StoreFilterTab.NATIVE) {
+                        NativeWidgetStoreSection(query, isZh, onDismiss)
+                    } else if (selectedTab == StoreFilterTab.COMMUNITY) {
+                        CommunityWidgetStore(query, isZh, onOpenExtensionCenter)
+                    } else if (selectedTab == StoreFilterTab.DOCK) {
+                        CommunityDockStackOrder(dockConfig.dockWidgetIds, isZh)
+                        DockExclusiveStoreSection(
+                            isZh = isZh,
+                            twoColumns = twoColumns,
+                            widgets = filteredDockWidgets,
+                            activeWidgets = activeDockWidgets,
+                            onToggleDockWidget = { widgetType ->
+                                DockCustomizationStore.toggleDockWidget(ctx, widgetType.id)
+                            },
+                            onMoveDockWidget = { fromIdx, toIdx ->
+                                val oldId = activeDockWidgets.getOrNull(fromIdx)?.id
+                                val newId = activeDockWidgets.getOrNull(toIdx)?.id
+                                val old = dockConfig.dockWidgetIds.indexOf(oldId)
+                                val new = dockConfig.dockWidgetIds.indexOf(newId)
+                                if (old >= 0 && new >= 0) DockCustomizationStore.moveDockWidget(ctx, old, new)
+                            },
+                        )
+                    } else if (selectedTab == StoreFilterTab.INSTALLED) {
+                        InstalledWidgetsSection(
+                            isZh = isZh,
+                            instances = instances,
+                            onRemoveWidget = onRemoveWidget,
+                            onResetDefaults = onResetDefaults,
+                            onBrowseStore = { selectedTab = StoreFilterTab.ALL },
+                            onEnterEditMode = {
+                                onDismiss()
+                                onEnterEditMode()
+                            },
+                        )
+                    } else if (filteredSpecs.isEmpty()) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 42.dp),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            OpalText(
+                                text = packText("ui.desktop_widget_store_modal.no_matching_widgets_found.52cc4eef", "No matching widgets found", "没有找到匹配的桌面组件", isZh),
+                                color = OpalPalette.TextMuted,
+                                fontSize = 13.5.sp,
+                            )
+                        }
+                    } else if (twoColumns) {
+                        filteredSpecs.chunked(2).forEach { pair ->
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                            ) {
+                                pair.forEach { spec ->
+                                    StoreWidgetCard(
+                                        spec = spec,
+                                        isZh = isZh,
+                                        installedCount = countByType[spec.type] ?: 0,
+                                        onAdd = { onAddWidget(spec.type) },
+                                        modifier = Modifier.weight(1f),
+                                    )
+                                }
+                                if (pair.size == 1) {
+                                    Spacer(Modifier.weight(1f))
+                                }
+                            }
+                        }
+                    } else {
+                        filteredSpecs.forEach { spec ->
+                            StoreWidgetCard(
+                                spec = spec,
+                                isZh = isZh,
+                                installedCount = countByType[spec.type] ?: 0,
+                                onAdd = { onAddWidget(spec.type) },
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                        }
+                    }
+                    Spacer(Modifier.height(4.dp))
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun NativeWidgetStoreSection(query: String, isZh: Boolean, onDismiss: () -> Unit) {
+    val ctx = LocalContext.current
+    var providers by remember { mutableStateOf<List<NativeWidgetEntry>?>(null) }
+    val widgetRevision by SystemWidgetHost.revision.collectAsState()
+    androidx.compose.runtime.DisposableEffect(ctx) {
+        SystemWidgetHost.acquire(ctx)
+        onDispose { SystemWidgetHost.release(ctx) }
+    }
+    androidx.compose.runtime.LaunchedEffect(ctx) {
+        while (true) { SystemWidgetHost.ensureListening(ctx); kotlinx.coroutines.delay(5000) }
+    }
+    androidx.compose.runtime.LaunchedEffect(ctx, widgetRevision) {
+        providers = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { SystemWidgetHost.catalog(ctx) }
+    }
+    val entries = providers
+    OpalText(if (isZh) "从已安装的 Android 应用添加小组件。首次添加可能需要系统授权或应用配置。" else "Add widgets from installed Android apps. The first addition may require system permission or setup.", fontSize = 12.sp, color = OpalPalette.TextSecondary)
+    if (entries == null) {
+        OpalText(packText("ui.desktop_widget_store_modal.loading_widgets.8caa782a", "Loading widgets…", "正在加载小组件…", isZh), color = OpalPalette.TextMuted)
+        return
+    }
+    val filtered = entries.filter { it.label.contains(query.trim(), true) || it.appLabel.contains(query.trim(), true) || it.component.packageName.contains(query.trim(), true) }
+    if (filtered.isEmpty()) OpalText(packText("ui.desktop_widget_store_modal.no_matching_widgets.e51bcee3", "No matching widgets", "没有找到可用的小组件", isZh), color = OpalPalette.TextMuted)
+    filtered.forEach { entry ->
+        var preview by remember(entry.component, widgetRevision) { mutableStateOf<android.graphics.Bitmap?>(null) }
+        androidx.compose.runtime.LaunchedEffect(entry.component, widgetRevision) {
+            preview = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { SystemWidgetHost.preview(ctx, entry.component) }
+        }
+        Row(Modifier.fillMaxWidth().liquidGlassSurface(shape = OpalShapes.control, fill = OpalPalette.SolidPopoverFill, rim = OpalPalette.SolidPopoverRim).padding(12.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            preview?.let { image -> androidx.compose.foundation.Image(image.asImageBitmap(), contentDescription = entry.label, modifier = Modifier.size(72.dp), contentScale = androidx.compose.ui.layout.ContentScale.Fit) }
+            Column(Modifier.weight(1f)) {
+                OpalText(entry.label, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+                OpalText(entry.appLabel + " · ${entry.widthDp}×${entry.heightDp} dp", fontSize = 11.sp, color = OpalPalette.TextSecondary, maxLines = 1)
+            }
+            OpalButton(label = packText("ui.desktop_widget_store_modal.add.86194c23", "+ Add", "+ 添加", isZh), compact = true, onClick = {
+                if (SystemWidgetPickerActivity.open(ctx, entry.component)) onDismiss()
+            })
+        }
+    }
+}
+
+@Composable
+private fun StoreHeaderBar(
+    isZh: Boolean,
+    installedCount: Int,
+    onEnterEditMode: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Box(
+            modifier = Modifier
+                .size(40.dp)
+                .clip(RoundedCornerShape(13.dp))
+                .background(
+                    Brush.linearGradient(
+                        listOf(OpalPalette.AccentBlue, OpalPalette.AccentCyan),
+                    ),
+                )
+                .border(0.9.dp, Color.White.copy(alpha = 0.35f), RoundedCornerShape(13.dp)),
+            contentAlignment = Alignment.Center,
+        ) {
+            OpalGlyphIcon(glyph = ChromeGlyph.APPS_GRID, tint = Color.White, size = 18.dp)
+        }
+        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            OpalText(
+                text = packText("ui.desktop_widget_store_modal.desktop_widget_store.fdce03a9", "Desktop Widget Store", "桌面组件商店", isZh),
+                fontSize = 18.sp,
+                fontWeight = FontWeight.Bold,
+                color = OpalPalette.TextPrimary,
+            )
+            OpalText(
+                text = if (isZh) {
+                    "液态毛玻璃组件 · 当前桌面已添加 $installedCount 个组件"
+                } else {
+                    "Liquid glass widgets · $installedCount active on desktop"
+                },
+                fontSize = 12.sp,
+                color = OpalPalette.TextSecondary,
+            )
+        }
+        OpalButton(
+            label = packText("ui.desktop_widget_store_modal.edit_layout.93e3f43d", "Edit Layout", "排版编辑", isZh),
+            onClick = onEnterEditMode,
+            filled = false,
+            compact = true,
+        )
+        Box(
+            modifier = Modifier
+                .size(32.dp)
+                .clip(CircleShape)
+                .background(OpalPalette.ChipFill)
+                .border(0.8.dp, OpalPalette.BorderSubtle, CircleShape)
+                .clickable(onClick = onDismiss),
+            contentAlignment = Alignment.Center,
+        ) {
+            OpalGlyphIcon(glyph = ChromeGlyph.CLOSE, tint = OpalPalette.TextPrimary, size = 13.dp)
+        }
+    }
+}
+
+@Composable
+private fun StoreCategoryStrip(
+    isZh: Boolean,
+    selectedTab: StoreFilterTab,
+    dockActiveCount: Int,
+    installedCount: Int,
+    onSelectTab: (StoreFilterTab) -> Unit,
+) {
+    val tabs = listOf(
+        StoreFilterTab.ALL to (packText("ui.desktop_widget_store_modal.all.67b4bb20", "All", "全部", isZh)),
+        StoreFilterTab.NATIVE to (packText("ui.desktop_widget_store_modal.app_widgets.c3c9421a", "App widgets", "应用小组件", isZh)),
+        StoreFilterTab.COMMUNITY to (packText("ui.desktop_widget_store_modal.community.8fe95cbb", "Community", "社区组件", isZh)),
+        StoreFilterTab.DOCK to (packText("ui.desktop_widget_store_modal.dock_arg1.bbccc4fd", "Dock ({arg1})", "Dock 专属 ({arg1})", isZh, mapOf("arg1" to io.github.lengsukq.opaldesk.l10n.packArgument(dockActiveCount)))),
+        StoreFilterTab.MEDIA to (packText("ui.desktop_widget_store_modal.media.75fbb0c8", "Media", "媒体", isZh)),
+        StoreFilterTab.TIME to (packText("ui.desktop_widget_store_modal.time.103eede4", "Time", "时间", isZh)),
+        StoreFilterTab.SYSTEM to (packText("ui.desktop_widget_store_modal.system.cd0b3416", "System", "系统", isZh)),
+        StoreFilterTab.INFO to (packText("ui.desktop_widget_store_modal.info.c9d239dd", "Info", "资讯", isZh)),
+        StoreFilterTab.PRODUCTIVITY to (packText("ui.desktop_widget_store_modal.productivity.97f4f9a7", "Productivity", "效率", isZh)),
+        StoreFilterTab.INSTALLED to (packText("ui.desktop_widget_store_modal.installed_arg1.2141a15a", "Installed ({arg1})", "已添加管理 ({arg1})", isZh, mapOf("arg1" to io.github.lengsukq.opaldesk.l10n.packArgument(installedCount)))),
+    )
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .desktopHorizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        tabs.forEach { (tab, label) ->
+            val active = tab == selectedTab
+            val bg = if (active) OpalPalette.AccentBlue else OpalPalette.ChipFill
+            val borderCol = if (active) Color.White.copy(alpha = 0.28f) else OpalPalette.BorderHairline
+            val textCol = if (active) Color.White else OpalPalette.TextPrimary
+            Box(
+                modifier = Modifier
+                    .clip(CircleShape)
+                    .background(bg)
+                    .border(0.8.dp, borderCol, CircleShape)
+                    .clickable { onSelectTab(tab) }
+                    .padding(horizontal = 13.dp, vertical = 7.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                OpalText(
+                    text = label,
+                    fontSize = 12.sp,
+                    fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium,
+                    color = textCol,
+                    maxLines = 1,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun StoreWidgetCard(
+    spec: DesktopWidgetSpec,
+    isZh: Boolean,
+    installedCount: Int,
+    onAdd: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val colors = LocalOpalColors.current
+    val accent = Color(spec.accentColorHex)
+    val shape = RoundedCornerShape(22.dp)
+    val canAdd = spec.allowMultiple || installedCount == 0
+    val cardFill = Brush.verticalGradient(
+        listOf(
+            accent.copy(alpha = if (colors.isDark) 0.14f else 0.10f),
+            colors.glassSurface,
+        ),
+    )
+    Column(
+        modifier = modifier
+            .clip(shape)
+            .background(cardFill)
+            .border(1.dp, OpalPalette.LiquidGlassRim, shape)
+            .padding(14.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            WidgetBadgeIcon(type = spec.type, accent = accent)
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
+                OpalText(
+                    text = spec.title(isZh),
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = OpalPalette.TextPrimary,
+                    maxLines = 1,
+                )
+                OpalText(
+                    text = if (isZh) spec.titleEn else spec.titleZh,
+                    fontSize = 10.5.sp,
+                    color = OpalPalette.TextMuted,
+                    maxLines = 1,
+                )
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.CenterVertically) {
+                if (installedCount > 0) {
+                    Box(
+                        modifier = Modifier
+                            .clip(CircleShape)
+                            .background(OpalPalette.AccentEmerald.copy(alpha = if (colors.isDark) 0.24f else 0.16f))
+                            .border(0.7.dp, OpalPalette.AccentEmerald.copy(alpha = 0.45f), CircleShape)
+                            .padding(horizontal = 7.dp, vertical = 3.dp),
+                    ) {
+                        OpalText(
+                            text = packText("ui.desktop_widget_store_modal.added_arg1.27f19ca2", "Added {arg1}", "已添加 {arg1}", isZh, mapOf("arg1" to io.github.lengsukq.opaldesk.l10n.packArgument(installedCount))),
+                            fontSize = 10.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = OpalPalette.AccentEmerald,
+                            maxLines = 1,
+                        )
+                    }
+                }
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(7.dp))
+                        .background(OpalPalette.ChipFill)
+                        .border(0.7.dp, OpalPalette.BorderHairline, RoundedCornerShape(7.dp))
+                        .padding(horizontal = 6.dp, vertical = 3.dp),
+                ) {
+                    OpalText(
+                        text = "${spec.defaultColSpan}×${spec.defaultRowSpan}",
+                        fontSize = 10.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = OpalPalette.TextSecondary,
+                        maxLines = 1,
+                    )
+                }
+            }
+        }
+
+        WidgetMiniPreview(type = spec.type, accent = accent)
+
+        OpalText(
+            text = spec.subtitle(isZh),
+            fontSize = 12.sp,
+            lineHeight = 16.5.sp,
+            color = OpalPalette.TextSecondary,
+            maxLines = 2,
+        )
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            OpalText(
+                text = "${spec.minColSpan}×${spec.minRowSpan} – ${spec.maxColSpan}×${spec.maxRowSpan}",
+                fontSize = 10.5.sp,
+                color = OpalPalette.TextMuted,
+            )
+            OpalButton(
+                label = when {
+                    !canAdd && isZh -> "已在桌面"
+                    !canAdd -> "On Desktop"
+                    isZh -> "+ 添加到桌面"
+                    else -> "+ Add to Desktop"
+                },
+                onClick = onAdd,
+                accent = accent,
+                filled = canAdd,
+                enabled = canAdd,
+                compact = true,
+            )
+        }
+    }
+}
+
+@Composable
+private fun InstalledWidgetsSection(
+    isZh: Boolean,
+    instances: List<DesktopWidgetInstance>,
+    onRemoveWidget: (String) -> Unit,
+    onResetDefaults: () -> Unit,
+    onBrowseStore: () -> Unit,
+    onEnterEditMode: () -> Unit,
+) {
+    val colors = LocalOpalColors.current
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp))
+            .background(OpalPalette.ChipFill)
+            .border(0.8.dp, OpalPalette.BorderHairline, RoundedCornerShape(16.dp))
+            .padding(horizontal = 14.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween,
+    ) {
+        OpalText(
+            text = packText("ui.desktop_widget_store_modal.arg1_active_widgets_on_desktop.8536250d", "{arg1} active widgets on desktop", "桌面共有 {arg1} 个运行中的组件", isZh, mapOf("arg1" to io.github.lengsukq.opaldesk.l10n.packArgument(instances.size))),
+            fontSize = 12.5.sp,
+            fontWeight = FontWeight.SemiBold,
+            color = OpalPalette.TextPrimary,
+        )
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            OpalButton(
+                label = if (isZh) "清空组件" else "Clear All",
+                onClick = onResetDefaults,
+                accent = OpalPalette.AccentAmber,
+                filled = false,
+                enabled = instances.isNotEmpty(),
+                compact = true,
+            )
+            OpalButton(
+                label = packText("ui.desktop_widget_store_modal.edit_on_desktop.570d7d63", "Edit on Desktop", "进入桌面编辑", isZh),
+                onClick = onEnterEditMode,
+                accent = OpalPalette.AccentBlue,
+                filled = true,
+                compact = true,
+            )
+        }
+    }
+
+    if (instances.isEmpty()) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 36.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            OpalText(
+                text = packText("ui.desktop_widget_store_modal.no_widgets_on_desktop_yet.b842ee3e", "No widgets on desktop yet. Add widgets from the store.", "桌面上还没有任何组件，可从组件商店按需添加", isZh),
+                fontSize = 14.sp,
+                color = OpalPalette.TextMuted,
+            )
+            OpalButton(
+                label = packText("ui.desktop_widget_store_modal.widget_store.3faa85d1", "+ Widget Store", "+ 组件商店", isZh),
+                onClick = onBrowseStore,
+                accent = OpalPalette.AccentCyan,
+                filled = true,
+                compact = true,
+            )
+        }
+        return
+    }
+
+    instances.forEach { item ->
+        val spec = DesktopWidgetCatalog.specOf(item)
+        val accent = Color(spec.accentColorHex)
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(18.dp))
+                .background(colors.glassSurface)
+                .border(0.9.dp, OpalPalette.BorderSubtle, RoundedCornerShape(18.dp))
+                .padding(horizontal = 14.dp, vertical = 11.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            WidgetBadgeIcon(type = item.type, accent = accent)
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                OpalText(
+                    text = if (item.type == DesktopWidgetType.SYSTEM_APP_WIDGET)
+                        item.options().optString("providerLabel").ifBlank { spec.title(isZh) }
+                        else spec.title(isZh),
+                    fontSize = 13.5.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = OpalPalette.TextPrimary,
+                    maxLines = 1,
+                )
+                OpalText(
+                    text = if (isZh) {
+                        "位置 (${item.col + 1}, ${item.row + 1}) · 尺寸 ${item.colSpan}×${item.rowSpan}"
+                    } else {
+                        "Grid (${item.col + 1}, ${item.row + 1}) · Size ${item.colSpan}×${item.rowSpan}"
+                    },
+                    fontSize = 11.5.sp,
+                    color = OpalPalette.TextSecondary,
+                    maxLines = 1,
+                )
+            }
+            OpalButton(
+                label = if (isZh) "移除" else "Remove",
+                onClick = { onRemoveWidget(item.id) },
+                accent = OpalPalette.AccentDanger,
+                filled = false,
+                compact = true,
+            )
+        }
+    }
+}

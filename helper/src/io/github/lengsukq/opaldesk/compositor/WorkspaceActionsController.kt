@@ -1,0 +1,346 @@
+package io.github.lengsukq.opaldesk.compositor
+
+import android.app.ActivityOptions
+import android.content.Context
+import android.os.SystemClock
+import android.view.Display
+import android.widget.Toast
+import io.github.lengsukq.opaldesk.BridgeClient
+import io.github.lengsukq.opaldesk.BridgeService
+import io.github.lengsukq.opaldesk.MainActivity
+import io.github.lengsukq.opaldesk.R
+import io.github.lengsukq.opaldesk.external.ExternalTrackpadBridge
+import io.github.lengsukq.opaldesk.external.ExternalTrackpadLauncher
+import io.github.lengsukq.opaldesk.prefs.AppPrefs
+import io.github.lengsukq.opaldesk.protocol.AppProfileKey
+import io.github.lengsukq.opaldesk.protocol.BridgeProtocol
+import io.github.lengsukq.opaldesk.protocol.CompositorGeometry
+import io.github.lengsukq.opaldesk.protocol.CompositorScene
+import io.github.lengsukq.opaldesk.protocol.DaemonStatus
+import io.github.lengsukq.opaldesk.protocol.RemoteStreamStatus
+import io.github.lengsukq.opaldesk.protocol.WindowTilingLayout
+import io.github.lengsukq.opaldesk.search.DesktopCommandSpec
+import io.github.lengsukq.opaldesk.search.DexCommandIds
+import io.github.lengsukq.opaldesk.search.SpotlightCategory
+import io.github.lengsukq.opaldesk.search.SpotlightItem
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import io.github.lengsukq.opaldesk.l10n.packString
+
+internal fun togglePhoneTrackpadAction(
+    ctx: Context,
+    phoneTrackpadVisible: Boolean,
+    onOpenConsole: () -> Unit,
+) {
+    if (phoneTrackpadVisible) {
+        val closed = ExternalTrackpadBridge.requestClosePhoneTrackpad()
+        if (!closed) {
+            onOpenConsole()
+        }
+        Toast.makeText(ctx, ctx.packString(R.string.workspace_trackpad_closed), Toast.LENGTH_SHORT).show()
+    } else {
+        val launched = ExternalTrackpadLauncher.openPhoneTrackpad(ctx)
+        Toast.makeText(
+            ctx,
+            ctx.getString(
+                if (launched) R.string.workspace_trackpad_opened else R.string.workspace_trackpad_no_target,
+            ),
+            Toast.LENGTH_SHORT,
+        ).show()
+    }
+}
+
+internal fun openConsoleSectionAction(
+    ctx: Context,
+    isExternalMonitor: Boolean,
+    onOpenConsoleSection: ((tabIndex: Int, sectionKey: String) -> Unit)?,
+    tabIndex: Int,
+    sectionKey: String,
+) {
+    if (onOpenConsoleSection != null) {
+        onOpenConsoleSection(tabIndex, sectionKey)
+        return
+    }
+    val intent = MainActivity.createLaunchIntent(
+        ctx = ctx,
+        fromDesktop = true,
+        focusTab = tabIndex,
+        focusSectionKey = sectionKey,
+    )
+    if (isExternalMonitor) {
+        try {
+            val opts = ActivityOptions.makeBasic()
+                .setLaunchDisplayId(Display.DEFAULT_DISPLAY)
+                .toBundle()
+            ctx.startActivity(intent, opts)
+            return
+        } catch (_: Throwable) {
+        }
+    }
+    runCatching { ctx.startActivity(intent) }
+}
+
+internal fun openNotificationAppAction(
+    ctx: Context,
+    scope: CoroutineScope,
+    ui: WorkspaceUiState,
+    scene: CompositorScene,
+    pkg: String,
+) {
+    ui.dismissAllPopovers()
+    val existing = scene.windows.firstOrNull { it.pkg == pkg }
+    if (existing != null) {
+        WorkspaceWindowActions.focus(ui, existing)
+        return
+    }
+    val entry = ui.allApps.firstOrNull { it.pkg == pkg }
+    val cls = entry?.activityClass.orEmpty()
+    launchNewWorkspaceApp(ctx, scope, ui, pkg, cls, 0)
+}
+
+internal fun launchNewWorkspaceApp(
+    ctx: Context, scope: CoroutineScope, ui: WorkspaceUiState, pkg: String, cls: String, userId: Int,
+) {
+    if (ui.stageRequested) {
+        StageLaunchPolicy.enqueue(ui, InstalledAppEntry(pkg, cls, pkg, userId))
+        return
+    }
+    AppPrefs.recordAppLaunch(ctx, AppProfileKey.format(pkg, userId))
+    scope.launch(Dispatchers.IO) { BridgeClient.openWindow(pkg, cls, userId = userId) }
+}
+
+internal fun minimizeAllVisibleWindows(scene: CompositorScene) {
+    scene.visibleWindows.forEach { win ->
+        BridgeClient.sendWindowActionAsync(win.windowId, BridgeProtocol.WinAction.MINIMIZE)
+    }
+}
+
+internal fun toggleHostScreenPowerAction(ctx: Context, screenOn: Boolean) {
+    io.github.lengsukq.opaldesk.ui.toggleHostScreenPowerWithToast(ctx, screenOn)
+}
+
+internal fun launchOrToggleDockAppAction(
+    ctx: Context,
+    scope: CoroutineScope,
+    ui: WorkspaceUiState,
+    scene: CompositorScene,
+    pkg: String,
+    cls: String,
+    userId: Int,
+) {
+    val appKey = AppProfileKey.format(pkg, userId)
+    val nowMs = SystemClock.uptimeMillis()
+    val prevTapMs = ui.dockLastTapMsByPkg[appKey] ?: 0L
+    if (nowMs - prevTapMs < 280L) return
+    ui.dockLastTapMsByPkg[appKey] = nowMs
+    if (ui.stageRequested && ui.stage.busy) return
+    if (WorkspaceWindowActions.selectSplitCompanion(ui, appKey, scene)) return
+    ui.dismissAllPopovers()
+    val existing = WorkspaceWindowActions.preferredInstance(scene.windows, appKey, ui.stage.groups.takeIf { ui.stageRequested })
+    if (existing != null && existing.focused && !existing.isMinimized) {
+        if (ui.stageRequested && existing.windowId in ui.stage.groups?.active?.windows.orEmpty()) {
+            ui.stage.moveRequest = existing.windowId to StageTaskGroups.NEW_GROUP_TARGET
+        } else BridgeClient.sendWindowActionAsync(existing.windowId, BridgeProtocol.WinAction.MINIMIZE)
+    } else if (existing != null) {
+        WorkspaceWindowActions.focus(ui, existing)
+    } else {
+        launchNewWorkspaceApp(ctx, scope, ui, pkg, cls, userId)
+    }
+}
+
+internal fun handleFeatureGuideAction(
+    ctx: Context,
+    ui: WorkspaceUiState,
+    action: String,
+    url: String,
+    onOpenConsole: () -> Unit,
+) {
+    when (action) {
+        io.github.lengsukq.opaldesk.guide.OpalGuidePolicy.ACTION_OPEN_SHORTCUTS -> {
+            ui.showFeatureGuide = false
+            ui.showShortcutsPopover = true
+        }
+        io.github.lengsukq.opaldesk.guide.OpalGuidePolicy.ACTION_OPEN_DPI -> {
+            ui.showFeatureGuide = false
+            ui.showDpiPopover = true
+        }
+        io.github.lengsukq.opaldesk.guide.OpalGuidePolicy.ACTION_OPEN_TILING -> {
+            ui.openExposeOverview(openTools = true)
+        }
+        io.github.lengsukq.opaldesk.guide.OpalGuidePolicy.ACTION_OPEN_DOCK_SETTINGS -> {
+            ui.showFeatureGuide = false
+            ui.openDexSettings(io.github.lengsukq.opaldesk.settings.DexSettingsCategory.DOCK)
+        }
+        io.github.lengsukq.opaldesk.guide.OpalGuidePolicy.ACTION_OPEN_CONTROL_CENTER -> {
+            ui.showFeatureGuide = false
+            ui.controlCenterInitialTab = 0
+            ui.controlCenterAnchor = PopoverAnchorSource.DOCK
+            ui.showControlCenter = true
+        }
+        io.github.lengsukq.opaldesk.guide.OpalGuidePolicy.ACTION_OPEN_CONSOLE -> {
+            ui.showFeatureGuide = false
+            onOpenConsole()
+        }
+        io.github.lengsukq.opaldesk.guide.OpalGuidePolicy.ACTION_JOIN_QQ -> {
+            io.github.lengsukq.opaldesk.ui.joinOpalDeskQqChannel(ctx)
+        }
+        io.github.lengsukq.opaldesk.guide.OpalGuidePolicy.ACTION_OPEN_URL -> {
+            io.github.lengsukq.opaldesk.ui.openAllowedGuideUrl(ctx, url)
+        }
+    }
+}
+
+internal fun launchOrFocusSpotlightApp(
+    ctx: Context, scope: CoroutineScope, ui: WorkspaceUiState, scene: CompositorScene, app: InstalledAppEntry,
+) {
+    if (ui.stageRequested && ui.stage.busy) return
+    val existing = WorkspaceWindowActions.preferredInstance(scene.windows, app.appKey, ui.stage.groups.takeIf { ui.stageRequested })
+    if (existing != null) {
+        WorkspaceWindowActions.focus(ui, existing)
+    } else {
+        launchNewWorkspaceApp(ctx, scope, ui, app.pkg, app.activityClass, app.userId)
+    }
+}
+
+internal fun handleWorkspaceSpotlightSelection(
+    ctx: Context,
+    scope: CoroutineScope,
+    ui: WorkspaceUiState,
+    status: DaemonStatus,
+    scene: CompositorScene,
+    remote: RemoteStreamStatus,
+    curExtDisplay: BridgeService.ExternalDisplayInfo?,
+    appsByKey: Map<String, InstalledAppEntry>,
+    chosen: SpotlightItem,
+    canvasW: Int,
+    canvasH: Int,
+    densityVal: Float,
+    effectiveDockInsetDp: Float,
+    effectiveTopWorkInsetDp: Float = CompositorGeometry.TOP_BAR_DP,
+    isExternalMonitor: Boolean,
+    isCurrentlyDark: Boolean,
+    dockVisible: Boolean,
+    topBarVisible: Boolean = false,
+    phoneTrackpadVisible: Boolean,
+    onPickCustomWallpaper: () -> Unit,
+    onOpenConsole: () -> Unit,
+    onOpenConsoleSection: ((tabIndex: Int, sectionKey: String) -> Unit)?,
+    desktopCaptureWindow: android.view.Window?,
+    queueDesktopScreenshot: (() -> Unit) -> Unit,
+) {
+    AppPrefs.recordSpotlightRecent(ctx, chosen.id)
+    if (chosen.category == SpotlightCategory.DEX_ACTION) {
+        DesktopCommandSpec.find(chosen.id)?.let { command ->
+            runDesktopScreenshot(command, ctx, desktopCaptureWindow, scene.focusedWindow?.windowId ?: -1,
+                queueDesktopScreenshot) { ui.showSpotlight = false }
+            return
+        }
+    }
+    ui.showSpotlight = false
+    when (chosen.category) {
+        SpotlightCategory.RUNNING_WINDOW -> {
+            WorkspaceWindowActions.runningTarget(scene.windows, chosen.id, chosen.payload)?.let {
+                WorkspaceWindowActions.focus(ui, it)
+            }
+        }
+        SpotlightCategory.APP -> {
+            val appKey = chosen.payload.ifBlank { chosen.id.removePrefix("app:") }
+            val app = appsByKey[appKey] ?: return
+            launchOrFocusSpotlightApp(ctx, scope, ui, scene, app)
+        }
+        SpotlightCategory.DEX_ACTION -> {
+            when (chosen.id) {
+                DexCommandIds.SPLIT_2 -> {
+                    ui.dismissAllPopovers()
+                    applyWindowTilingLayout(WindowTilingLayout.SPLIT_2_COLS, scene, canvasW, canvasH, densityVal, effectiveDockInsetDp, effectiveTopWorkInsetDp, ui)
+                }
+                DexCommandIds.SPLIT_2_MAIN_SIDE -> {
+                    ui.dismissAllPopovers()
+                    applyWindowTilingLayout(WindowTilingLayout.SPLIT_2_MAIN_SIDE, scene, canvasW, canvasH, densityVal, effectiveDockInsetDp, effectiveTopWorkInsetDp, ui)
+                }
+                DexCommandIds.SPLIT_3 -> {
+                    ui.dismissAllPopovers()
+                    applyWindowTilingLayout(WindowTilingLayout.SPLIT_3_COLS, scene, canvasW, canvasH, densityVal, effectiveDockInsetDp, effectiveTopWorkInsetDp, ui)
+                }
+                DexCommandIds.SPLIT_4_COLS -> {
+                    ui.dismissAllPopovers()
+                    applyWindowTilingLayout(WindowTilingLayout.SPLIT_4_COLS, scene, canvasW, canvasH, densityVal, effectiveDockInsetDp, effectiveTopWorkInsetDp, ui)
+                }
+                DexCommandIds.SPLIT_4_GRID -> {
+                    ui.dismissAllPopovers()
+                    applyWindowTilingLayout(WindowTilingLayout.SPLIT_4_GRID, scene, canvasW, canvasH, densityVal, effectiveDockInsetDp, effectiveTopWorkInsetDp, ui)
+                }
+                DexCommandIds.SPLIT_6_GRID -> {
+                    ui.dismissAllPopovers()
+                    applyWindowTilingLayout(WindowTilingLayout.SPLIT_6_GRID, scene, canvasW, canvasH, densityVal, effectiveDockInsetDp, effectiveTopWorkInsetDp, ui)
+                }
+                DexCommandIds.CASCADE -> {
+                    ui.dismissAllPopovers()
+                    applyWindowTilingLayout(WindowTilingLayout.CASCADE, scene, canvasW, canvasH, densityVal, effectiveDockInsetDp, effectiveTopWorkInsetDp, ui)
+                }
+                DexCommandIds.EXPOSE -> ui.showExposeOverview = true
+                DexCommandIds.MINIMIZE_ALL -> WorkspaceWindowActions.minimizeAll(scene, ui)
+                DexCommandIds.CLOSE_ALL -> WorkspaceWindowActions.closeAll(scene, ui, removeTasks = true)
+                DexCommandIds.TOGGLE_BLACKOUT -> toggleHostScreenPowerAction(ctx, status.hostScreenOff)
+                DexCommandIds.TOGGLE_TRACKPAD -> togglePhoneTrackpadAction(ctx, phoneTrackpadVisible, onOpenConsole)
+                DexCommandIds.OPEN_DPI -> ui.showDpiPopover = true
+                DexCommandIds.OPEN_RESOLUTION -> {
+                    if (isExternalMonitor || curExtDisplay != null || remote.connected) {
+                        ui.showResolutionModal = true
+                    } else {
+                        openConsoleSectionAction(
+                            ctx,
+                            isExternalMonitor,
+                            onOpenConsoleSection,
+                            1,
+                            io.github.lengsukq.opaldesk.ui.ConsoleSectionKeys.CUSTOM_RESOLUTION,
+                        )
+                    }
+                }
+                DexCommandIds.OPEN_IME -> ui.showImePopover = true
+                DexCommandIds.OPEN_SHORTCUTS -> ui.showShortcutsPopover = true
+                DexCommandIds.PICK_WALLPAPER -> onPickCustomWallpaper()
+                DexCommandIds.TOGGLE_THEME -> {
+                    val next = if (isCurrentlyDark) AppPrefs.THEME_LIGHT else AppPrefs.THEME_DARK
+                    AppPrefs.setThemeMode(ctx, next)
+                }
+                DexCommandIds.TOGGLE_DOCK -> AppPrefs.setDockVisible(ctx, !dockVisible)
+                DexCommandIds.TOGGLE_TOP_BAR -> TopMenuBarPolicy.toggleTopBarVisible(ctx, !topBarVisible)
+                DexCommandIds.OPEN_GUIDE -> ui.showFeatureGuide = true
+                DexCommandIds.OPEN_NOTIFICATIONS -> {
+                    ui.notificationCenterAnchor = PopoverAnchorSource.DOCK
+                    ui.showNotificationCenter = true
+                    io.github.lengsukq.opaldesk.notifications.OpalNotificationStore.refreshAccessState(ctx)
+                    io.github.lengsukq.opaldesk.notifications.OpalNotificationStore.requestSync()
+                }
+                DexCommandIds.OPEN_CONTROL_CENTER -> {
+                    ui.controlCenterInitialTab = 0
+                    ui.controlCenterAnchor = PopoverAnchorSource.DOCK
+                    ui.showControlCenter = true
+                }
+                DexCommandIds.OPEN_CONSOLE -> onOpenConsole()
+                DexCommandIds.EXIT_DEX -> ui.showExitSlotModal = true
+            }
+        }
+        SpotlightCategory.CONSOLE_SECTION -> {
+            val tab = chosen.tabIndex ?: 0
+            val section = chosen.sectionKey.orEmpty()
+            openConsoleSectionAction(ctx, isExternalMonitor, onOpenConsoleSection, tab, section)
+        }
+        SpotlightCategory.CONSOLE_ACTION -> onOpenConsole()
+        SpotlightCategory.WORKFLOW -> {
+            val store = io.github.lengsukq.opaldesk.prefs.ProfileConfigStore
+            val snapshot = store.stateFlow.value.slots.firstOrNull { it.id == chosen.payload.toIntOrNull() }?.stageWorkspace
+            if (snapshot != null && snapshot.groups.isNotEmpty()) {
+                runCatching {
+                    android.app.AlertDialog.Builder(ctx)
+                        .setTitle(chosen.title)
+                        .setMessage(if (ctx.resources.configuration.locales[0].language == "zh") "恢复此工作台布局？当前工作台可能发生变化。" else "Restore this workspace layout? The current workspace may change.")
+                        .setPositiveButton(android.R.string.ok) { _, _ -> store.requestStageTemplateRestore(snapshot) }
+                        .setNegativeButton(android.R.string.cancel, null).show()
+                }
+            }
+        }
+    }
+}

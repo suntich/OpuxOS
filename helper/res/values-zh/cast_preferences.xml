@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cast_quality_title">投屏音质</string>
+    <string name="cast_quality_smooth">流畅 · 128k</string>
+    <string name="cast_quality_standard">标准 · 256k</string>
+    <string name="cast_quality_high">高音质 · 320k</string>
+    <string name="cast_quality_hint">AAC-LC · 48 kHz 双声道 · 下次音频连接时生效。</string>
+    <string name="cast_blackout_mode_title">息屏方式</string>
+    <string name="cast_blackout_physical">真正息屏优先</string>
+    <string name="cast_blackout_pseudo">伪息屏</string>
+    <string name="cast_blackout_mode_hint">物理息屏无效时，可手动切换为伪息屏，不会自动切换。伪息屏只显示黑色遮罩，双击恢复；镜像投屏不支持。</string>
+</resources>

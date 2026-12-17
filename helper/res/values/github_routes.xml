@@ -1,0 +1,4 @@
+<resources>
+    <string name="github_routes_hint">Download route · All mirrors are third-party services</string>
+    <string name="github_routes_legacy">Legacy · %1$s</string>
+</resources>

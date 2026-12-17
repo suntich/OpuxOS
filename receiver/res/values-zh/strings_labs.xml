@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="labs_title">实验室</string>
+    <string name="labs_home_hint">USB 网络共享和 AV1 解码</string>
+    <string name="labs_destination">实验室 · 点按查看</string>
+    <string name="labs_back">返回设置</string>
+    <string name="labs_intro">OpalCast 接收实验</string>
+    <string name="labs_scope">仅影响这台接收设备，不会更改主机的设置、已信任设备或默认码率。低延迟和传输协议仍自动选择。</string>
+    <string name="labs_connection">连接</string>
+    <string name="labs_video">解码</string>
+    <string name="labs_usb_title">USB 网络共享直连</string>
+    <string name="labs_usb_hint">返回发现页后刷新 USB 网络共享主机。下次连接使用新设置；不需要 USB 调试或 ADB。</string>
+    <string name="labs_av1_hint">两端需支持 AV1 硬件编解码，下次连接生效。关闭后恢复原来的常规解码偏好。</string>
+    <string name="labs_av1_unavailable">未发现可用的 AV1 硬件解码器，常规解码仍可用。</string>
+    <string name="labs_restore">恢复实验偏好默认值</string>
+    <string name="labs_restore_hint">关闭 USB 网络共享和 AV1 实验，恢复常规解码偏好。配对、码率与当前连接不受影响。</string>
+    <string name="labs_av1_selected">已在实验室启用 AV1。关闭实验后可调整常规视频解码。</string>
+    <string name="labs_av1_saved_unavailable">已保留此前开启的选项，但没有可用的 AV1 硬件解码器。目前使用常规解码，可在此关闭。</string>
+</resources>

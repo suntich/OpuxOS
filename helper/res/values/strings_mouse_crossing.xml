@@ -1,0 +1,18 @@
+<resources>
+    <string name="mouse_cross_title">Move across displays · Beta</string>
+    <string name="mouse_cross_wired">Start a wired desktop and keep both screens awake.</string>
+    <string name="mouse_cross_manual">Use native pointer mode and end input rescue or global binding first.</string>
+    <string name="mouse_cross_empty">Connect a dedicated USB or Bluetooth mouse. Trackpads and combination devices are excluded.</string>
+    <string name="mouse_cross_hint">Choose one mouse for this session. In OpalDesk, pause at the green edge to cross. The system places the pointer. Manual selection turns this off.</string>
+    <string name="mouse_cross_failed">Native routing could not be verified. Use a manual target or reconnect and try again.</string>
+    <string name="mouse_cross_side">External display position</string>
+    <string name="mouse_cross_left">Left</string>
+    <string name="mouse_cross_right">Right</string>
+    <string name="mouse_cross_above">Above</string>
+    <string name="mouse_cross_below">Below</string>
+    <string name="mouse_cross_host">This device</string>
+    <string name="mouse_cross_external">Monitor</string>
+    <string name="mouse_cross_device">%1$s · #%2$d</string>
+    <string name="mouse_cross_checking">Checking the system binding…</string>
+    <string name="mouse_cross_active">Mouse on %1$s</string>
+</resources>

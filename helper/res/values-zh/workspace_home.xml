@@ -1,0 +1,8 @@
+<resources>
+    <string name="wm_continue_last">继续上次 · %1$s</string>
+    <string name="wm_frequent">常用组合</string>
+    <string name="wm_pin_shortcut">固定快捷方式</string>
+    <string name="wm_shortcut_missing">当前槽位没有这个组合。</string>
+    <string name="wm_shortcut_unavailable">此启动器不支持固定快捷方式。</string>
+    <string name="wm_home_restore_hint">在空闲的本机桌面恢复布局，不会替换正在使用的会话。</string>
+</resources>

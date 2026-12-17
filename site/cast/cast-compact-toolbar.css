@@ -1,0 +1,87 @@
+.stage-toolbar.cast-toolbar-compact {
+  --cast-control-size: 36px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  width: max-content;
+  max-inline-size: calc(100vw - 12px);
+  padding: 4px;
+  gap: 4px;
+}
+.cast-toolbar-compact .tb-left { overflow: visible; }
+.cast-toolbar-compact .tb-left :is(.live-dot, #stagePeerName, #stageTelemetry),
+.cast-toolbar-compact .tb-actions > .tb-sep { display: none; }
+.cast-toolbar-compact .tb-actions {
+  flex: none;
+  gap: 3px;
+  min-width: max-content;
+  overflow: visible;
+  touch-action: manipulation;
+}
+.cast-toolbar-compact :is(.tb-drag-grip, .tb-actions > .tb-btn) {
+  box-sizing: border-box;
+  padding: 0;
+  min-width: var(--cast-control-size);
+  width: var(--cast-control-size);
+  min-height: var(--cast-control-size);
+  height: var(--cast-control-size);
+  border-color: transparent;
+  border-radius: 50%;
+}
+.cast-toolbar-compact .tb-actions > .tb-btn { background: transparent; }
+.cast-toolbar-compact .tb-actions > .tb-btn:hover,
+.cast-toolbar-compact .tb-actions > .tb-btn[aria-expanded="true"] { background: #9bbcff37; }
+.cast-toolbar-compact .tb-actions .tb-inline-label { display: none; }
+.cast-toolbar-compact .tb-actions .tb-btn svg { width: 16px; height: 16px; }
+.cast-toolbar-compact :is(button, .tb-btn):focus-visible,
+.cast-more :is(button, select):focus-visible { outline: 2px solid #addbff; outline-offset: 2px; }
+.cast-more {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 14px;
+  width: min(22rem, calc(100vw - 16px));
+  max-height: calc(100dvh - 16px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: linear-gradient(154deg,#28364af8,#131d2bf8 72%);
+  color: #f4f7ff;
+  border: 1px solid #9cbaf04f;
+  border-radius: 18px;
+  backdrop-filter: blur(24px) saturate(145%);
+  box-shadow: 0 18px 50px #070c177f, inset 0 1px 0 #ffffff26;
+}
+.cast-more::backdrop { background: #080e1730; }
+.cast-more header { display: flex; align-items: center; gap: 8px; justify-content: space-between; }
+.cast-more h2 { margin: 0; font-size: .94rem; overflow-wrap: anywhere; }
+.cast-more h3 { margin: 12px 0 5px; color: #bdcce5; font-size: .76rem; font-weight: 650; }
+.cast-more section:not(:has(.cast-more-grid > :not([hidden]))) { display: none; }
+.cast-more-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 4px; }
+.cast-more-grid > .tb-standalone-prefs { grid-column: 1 / -1; flex-wrap: wrap; }
+.cast-more .tb-btn {
+  justify-content: flex-start;
+  min-width: 0;
+  min-height: 36px;
+  height: auto;
+  padding: 6px 9px;
+  text-align: start;
+  white-space: normal;
+  border-radius: 10px;
+}
+.cast-more .tb-btn:disabled { opacity: .6; cursor: default; }
+.cast-more .tb-btn[hidden], .cast-toolbar-compact .tb-btn[hidden], .cast-more .tb-inline-label { display: none; }
+.cast-more footer { margin-top: 12px; padding-top: 9px; border-top: 1px solid #a9c6f431; }
+.cast-more footer button { width: 100%; }
+@media (pointer: coarse), (max-width: 600px) {
+  .stage-toolbar.cast-toolbar-compact { --cast-control-size: 44px; }
+  .cast-more :is(.tb-btn, .tb-select) { min-height: 44px; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .cast-more { background: #1c283b; backdrop-filter: none; }
+}
+@media (forced-colors: active) {
+  .stage-toolbar.cast-toolbar-compact, .cast-more { background: Canvas; color: CanvasText; border: 1px solid CanvasText; box-shadow: none; }
+  .cast-more :is(.tb-btn, h3), .cast-toolbar-compact :is(.tb-btn, .tb-drag-grip) { color: ButtonText; }
+  .cast-toolbar-compact :is(button, .tb-btn):focus-visible, .cast-more :is(button, select):focus-visible { outline-color: Highlight; }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "iccoa",
+  "hostApi": 3,
+  "localOnly": true,
+  "version": "0.2.0",
+  "stageTask": ":iccoa-lab:dexIccoaLab",
+  "abi": "any",
+  "native": null,
+  "maxDownloadBytes": 2099212
+}

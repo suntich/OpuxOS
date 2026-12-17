@@ -1,0 +1,508 @@
+public interface io.github.lengsukq.opaldesk.daemon.plugin.sdk.DdnsProviderExtension {
+  public abstract int apiVersion();
+    descriptor: ()I
+  public abstract void update(io.github.lengsukq.opaldesk.daemon.plugin.sdk.DdnsProviderExtension$Config, java.lang.String, io.github.lengsukq.opaldesk.daemon.plugin.sdk.DdnsProviderExtension$Transport) throws java.lang.Exception;
+    descriptor: (Lio/github/lengsukq/opaldesk/daemon/plugin/sdk/DdnsProviderExtension$Config;Ljava/lang/String;Lio/github/lengsukq/opaldesk/daemon/plugin/sdk/DdnsProviderExtension$Transport;)V
+}
+public final class io.github.lengsukq.opaldesk.daemon.plugin.sdk.DdnsProviderExtension$Config {
+  public final java.lang.String provider;
+    descriptor: Ljava/lang/String;
+  public final java.lang.String hostname;
+    descriptor: Ljava/lang/String;
+  public final java.lang.String zone;
+    descriptor: Ljava/lang/String;
+  public final java.lang.String recordId;
+    descriptor: Ljava/lang/String;
+  public final java.lang.String accessId;
+    descriptor: Ljava/lang/String;
+  public final java.lang.String secret;
+    descriptor: Ljava/lang/String;
+  public io.github.lengsukq.opaldesk.daemon.plugin.sdk.DdnsProviderExtension$Config(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+  public java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+}
+public final class io.github.lengsukq.opaldesk.daemon.plugin.sdk.DdnsProviderExtension$Failure extends java.lang.Exception {
+  public final java.lang.String code;
+    descriptor: Ljava/lang/String;
+  public io.github.lengsukq.opaldesk.daemon.plugin.sdk.DdnsProviderExtension$Failure(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+}
+public final class io.github.lengsukq.opaldesk.daemon.plugin.sdk.DdnsProviderExtension$Request {
+  public final java.lang.String method;
+    descriptor: Ljava/lang/String;
+  public final java.lang.String url;
+    descriptor: Ljava/lang/String;
+  public final java.lang.String body;
+    descriptor: Ljava/lang/String;
+  public final java.util.Map<java.lang.String, java.lang.String> headers;
+    descriptor: Ljava/util/Map;
+  public io.github.lengsukq.opaldesk.daemon.plugin.sdk.DdnsProviderExtension$Request(java.lang.String, java.lang.String, java.util.Map<java.lang.String, java.lang.String>, java.lang.String);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;)V
+  public java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+}
+public interface io.github.lengsukq.opaldesk.daemon.plugin.sdk.DdnsProviderExtension$Transport {
+  public abstract java.lang.String execute(io.github.lengsukq.opaldesk.daemon.plugin.sdk.DdnsProviderExtension$Request) throws java.lang.Exception;
+    descriptor: (Lio/github/lengsukq/opaldesk/daemon/plugin/sdk/DdnsProviderExtension$Request;)Ljava/lang/String;
+}
+public interface io.github.lengsukq.opaldesk.daemon.plugin.sdk.Ipv6Extension extends io.github.lengsukq.opaldesk.daemon.plugin.sdk.OfficialPluginExtension {
+  public abstract int apiVersion();
+    descriptor: ()I
+  public abstract io.github.lengsukq.opaldesk.daemon.plugin.sdk.PluginSettings settings();
+    descriptor: ()Lio/github/lengsukq/opaldesk/daemon/plugin/sdk/PluginSettings;
+  public abstract int[] limits();
+    descriptor: ()[I
+  public abstract int[] limits(java.util.Map<java.lang.String, java.lang.String>);
+    descriptor: (Ljava/util/Map;)[I
+  public abstract java.lang.String detectAddress();
+    descriptor: ()Ljava/lang/String;
+}
+public interface io.github.lengsukq.opaldesk.daemon.plugin.sdk.MoonlightControlPlane extends java.lang.AutoCloseable {
+  public static final int HTTP_PORT = 47989;
+    descriptor: I
+  public static final int HTTPS_PORT = 47984;
+    descriptor: I
+  public abstract void start();
+    descriptor: ()V
+  public abstract io.github.lengsukq.opaldesk.daemon.plugin.sdk.MoonlightControlPlane$Request pending();
+    descriptor: ()Lio/github/lengsukq/opaldesk/daemon/plugin/sdk/MoonlightControlPlane$Request;
+  public abstract boolean approve(java.lang.String, java.lang.String) throws java.lang.Exception;
+    descriptor: (Ljava/lang/String;Ljava/lang/String;)Z
+  public abstract boolean reject(java.lang.String);
+    descriptor: (Ljava/lang/String;)Z
+  public abstract java.util.Set<java.lang.String> pins();
+    descriptor: ()Ljava/util/Set;
+  public abstract boolean revoke(java.lang.String) throws java.lang.Exception;
+    descriptor: (Ljava/lang/String;)Z
+  public abstract void close();
+    descriptor: ()V
+}
+public interface io.github.lengsukq.opaldesk.daemon.plugin.sdk.MoonlightControlPlane$DesktopBackend {
+  public abstract boolean active();
+    descriptor: ()Z
+  public default boolean hevc();
+    descriptor: ()Z
+  public default int hevcPixels();
+    descriptor: ()I
+  public abstract java.lang.String launch(java.lang.String, java.lang.String, byte[], int) throws java.lang.Exception;
+    descriptor: (Ljava/lang/String;Ljava/lang/String;[BI)Ljava/lang/String;
+  public default java.lang.String resume(java.lang.String, java.lang.String, byte[], int) throws java.lang.Exception;
+    descriptor: (Ljava/lang/String;Ljava/lang/String;[BI)Ljava/lang/String;
+  public abstract boolean cancel(java.lang.String);
+    descriptor: (Ljava/lang/String;)Z
+}
+public final class io.github.lengsukq.opaldesk.daemon.plugin.sdk.MoonlightControlPlane$Request {
+  public final java.lang.String requestId;
+    descriptor: Ljava/lang/String;
+  public final java.lang.String peer;
+    descriptor: Ljava/lang/String;
+  public final java.lang.String clientFingerprint;
+    descriptor: Ljava/lang/String;
+  public io.github.lengsukq.opaldesk.daemon.plugin.sdk.MoonlightControlPlane$Request(java.lang.String, java.lang.String);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;)V
+}
+public interface io.github.lengsukq.opaldesk.daemon.plugin.sdk.MoonlightDiscovery extends java.lang.AutoCloseable {
+  public abstract void start();
+    descriptor: ()V
+  public abstract boolean isRegistered();
+    descriptor: ()Z
+  public abstract void close();
+    descriptor: ()V
+}
+public interface io.github.lengsukq.opaldesk.daemon.plugin.sdk.MoonlightExtension extends io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionExtension {
+  public abstract io.github.lengsukq.opaldesk.daemon.plugin.sdk.MoonlightDiscovery discovery(android.content.Context, java.net.Inet4Address);
+    descriptor: (Landroid/content/Context;Ljava/net/Inet4Address;)Lio/github/lengsukq/opaldesk/daemon/plugin/sdk/MoonlightDiscovery;
+  public abstract io.github.lengsukq.opaldesk.daemon.plugin.sdk.MoonlightControlPlane controlPlane(java.net.Inet4Address, int, java.io.File, java.io.File, io.github.lengsukq.opaldesk.daemon.plugin.sdk.MoonlightControlPlane$DesktopBackend) throws java.lang.Exception;
+    descriptor: (Ljava/net/Inet4Address;ILjava/io/File;Ljava/io/File;Lio/github/lengsukq/opaldesk/daemon/plugin/sdk/MoonlightControlPlane$DesktopBackend;)Lio/github/lengsukq/opaldesk/daemon/plugin/sdk/MoonlightControlPlane;
+  public abstract io.github.lengsukq.opaldesk.daemon.plugin.sdk.MoonlightSession createProjectionSession(java.lang.String, io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionResources, android.content.Context, java.net.Inet4Address, java.net.Inet4Address, byte[], int, int, io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionCapabilities, java.util.function.Consumer<io.github.lengsukq.opaldesk.daemon.plugin.sdk.MoonlightSession>);
+    descriptor: (Ljava/lang/String;Lio/github/lengsukq/opaldesk/daemon/plugin/sdk/projection/ProjectionResources;Landroid/content/Context;Ljava/net/Inet4Address;Ljava/net/Inet4Address;[BIILio/github/lengsukq/opaldesk/daemon/plugin/sdk/projection/ProjectionCapabilities;Ljava/util/function/Consumer;)Lio/github/lengsukq/opaldesk/daemon/plugin/sdk/MoonlightSession;
+  public abstract io.github.lengsukq.opaldesk.daemon.plugin.sdk.MoonlightExtension$JavaOpusEncoder createJavaOpus(int) throws java.lang.Exception;
+    descriptor: (I)Lio/github/lengsukq/opaldesk/daemon/plugin/sdk/MoonlightExtension$JavaOpusEncoder;
+}
+public interface io.github.lengsukq.opaldesk.daemon.plugin.sdk.MoonlightExtension$JavaOpusEncoder {
+  public abstract int encode(short[], int, byte[]) throws java.lang.Exception;
+    descriptor: ([SI[B)I
+}
+public interface io.github.lengsukq.opaldesk.daemon.plugin.sdk.MoonlightSession extends io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionSession {
+  public abstract java.lang.String fingerprint();
+    descriptor: ()Ljava/lang/String;
+  public abstract java.lang.String open() throws java.lang.Exception;
+    descriptor: ()Ljava/lang/String;
+  public abstract org.json.JSONObject stats() throws org.json.JSONException;
+    descriptor: ()Lorg/json/JSONObject;
+}
+public interface io.github.lengsukq.opaldesk.daemon.plugin.sdk.OfficialPluginExtension {
+  public abstract int apiVersion();
+    descriptor: ()I
+  public abstract io.github.lengsukq.opaldesk.daemon.plugin.sdk.PluginSettings settings();
+    descriptor: ()Lio/github/lengsukq/opaldesk/daemon/plugin/sdk/PluginSettings;
+}
+public final class io.github.lengsukq.opaldesk.daemon.plugin.sdk.PluginSettings {
+  public final java.util.List<io.github.lengsukq.opaldesk.daemon.plugin.sdk.PluginSettings$Option> options;
+    descriptor: Ljava/util/List;
+  public io.github.lengsukq.opaldesk.daemon.plugin.sdk.PluginSettings(java.util.List<io.github.lengsukq.opaldesk.daemon.plugin.sdk.PluginSettings$Option>);
+    descriptor: (Ljava/util/List;)V
+}
+public final class io.github.lengsukq.opaldesk.daemon.plugin.sdk.PluginSettings$Choice {
+  public final java.lang.String value;
+    descriptor: Ljava/lang/String;
+  public final java.lang.String titleZh;
+    descriptor: Ljava/lang/String;
+  public final java.lang.String titleEn;
+    descriptor: Ljava/lang/String;
+  public io.github.lengsukq.opaldesk.daemon.plugin.sdk.PluginSettings$Choice(java.lang.String, java.lang.String, java.lang.String);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+}
+public final class io.github.lengsukq.opaldesk.daemon.plugin.sdk.PluginSettings$Kind extends java.lang.Enum<io.github.lengsukq.opaldesk.daemon.plugin.sdk.PluginSettings$Kind> {
+  public static final io.github.lengsukq.opaldesk.daemon.plugin.sdk.PluginSettings$Kind INFO;
+    descriptor: Lio/github/lengsukq/opaldesk/daemon/plugin/sdk/PluginSettings$Kind;
+  public static final io.github.lengsukq.opaldesk.daemon.plugin.sdk.PluginSettings$Kind SECTION;
+    descriptor: Lio/github/lengsukq/opaldesk/daemon/plugin/sdk/PluginSettings$Kind;
+  public static final io.github.lengsukq.opaldesk.daemon.plugin.sdk.PluginSettings$Kind HOST_PANEL;
+    descriptor: Lio/github/lengsukq/opaldesk/daemon/plugin/sdk/PluginSettings$Kind;
+  public static final io.github.lengsukq.opaldesk.daemon.plugin.sdk.PluginSettings$Kind SWITCH;
+    descriptor: Lio/github/lengsukq/opaldesk/daemon/plugin/sdk/PluginSettings$Kind;
+  public static final io.github.lengsukq.opaldesk.daemon.plugin.sdk.PluginSettings$Kind SELECT;
+    descriptor: Lio/github/lengsukq/opaldesk/daemon/plugin/sdk/PluginSettings$Kind;
+  public static final io.github.lengsukq.opaldesk.daemon.plugin.sdk.PluginSettings$Kind SLIDER;
+    descriptor: Lio/github/lengsukq/opaldesk/daemon/plugin/sdk/PluginSettings$Kind;
+  public static final io.github.lengsukq.opaldesk.daemon.plugin.sdk.PluginSettings$Kind INPUT;
+    descriptor: Lio/github/lengsukq/opaldesk/daemon/plugin/sdk/PluginSettings$Kind;
+  public static final io.github.lengsukq.opaldesk.daemon.plugin.sdk.PluginSettings$Kind ACTION;
+    descriptor: Lio/github/lengsukq/opaldesk/daemon/plugin/sdk/PluginSettings$Kind;
+  public static io.github.lengsukq.opaldesk.daemon.plugin.sdk.PluginSettings$Kind[] values();
+    descriptor: ()[Lio/github/lengsukq/opaldesk/daemon/plugin/sdk/PluginSettings$Kind;
+  public static io.github.lengsukq.opaldesk.daemon.plugin.sdk.PluginSettings$Kind valueOf(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lio/github/lengsukq/opaldesk/daemon/plugin/sdk/PluginSettings$Kind;
+}
+public final class io.github.lengsukq.opaldesk.daemon.plugin.sdk.PluginSettings$Option {
+  public final java.lang.String id;
+    descriptor: Ljava/lang/String;
+  public final java.lang.String titleZh;
+    descriptor: Ljava/lang/String;
+  public final java.lang.String titleEn;
+    descriptor: Ljava/lang/String;
+  public final java.lang.String descriptionZh;
+    descriptor: Ljava/lang/String;
+  public final java.lang.String descriptionEn;
+    descriptor: Ljava/lang/String;
+  public final io.github.lengsukq.opaldesk.daemon.plugin.sdk.PluginSettings$Kind kind;
+    descriptor: Lio/github/lengsukq/opaldesk/daemon/plugin/sdk/PluginSettings$Kind;
+  public final java.lang.String defaultValue;
+    descriptor: Ljava/lang/String;
+  public final java.util.List<io.github.lengsukq.opaldesk.daemon.plugin.sdk.PluginSettings$Choice> choices;
+    descriptor: Ljava/util/List;
+  public final int min;
+    descriptor: I
+  public final int max;
+    descriptor: I
+  public final int step;
+    descriptor: I
+  public io.github.lengsukq.opaldesk.daemon.plugin.sdk.PluginSettings$Option(java.lang.String, io.github.lengsukq.opaldesk.daemon.plugin.sdk.PluginSettings$Kind, java.lang.String, java.lang.String, java.lang.String, java.lang.String);
+    descriptor: (Ljava/lang/String;Lio/github/lengsukq/opaldesk/daemon/plugin/sdk/PluginSettings$Kind;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+  public io.github.lengsukq.opaldesk.daemon.plugin.sdk.PluginSettings$Option(java.lang.String, io.github.lengsukq.opaldesk.daemon.plugin.sdk.PluginSettings$Kind, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.util.List<io.github.lengsukq.opaldesk.daemon.plugin.sdk.PluginSettings$Choice>, int, int, int);
+    descriptor: (Ljava/lang/String;Lio/github/lengsukq/opaldesk/daemon/plugin/sdk/PluginSettings$Kind;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;III)V
+  public boolean isValue();
+    descriptor: ()Z
+  public boolean accepts(java.lang.String);
+    descriptor: (Ljava/lang/String;)Z
+}
+public interface io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionCapabilities {
+  public abstract boolean available();
+    descriptor: ()Z
+  public abstract boolean supports(io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionResources$VideoProfile);
+    descriptor: (Lio/github/lengsukq/opaldesk/daemon/plugin/sdk/projection/ProjectionResources$VideoProfile;)Z
+  public abstract int maxWidth();
+    descriptor: ()I
+  public abstract int maxHeight();
+    descriptor: ()I
+  public abstract int maxFps();
+    descriptor: ()I
+  public abstract int maxBitrateKbps();
+    descriptor: ()I
+  public abstract boolean hevc();
+    descriptor: ()Z
+  public abstract int hevcPixels();
+    descriptor: ()I
+}
+public interface io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionConnector extends java.lang.AutoCloseable {
+  public abstract int apiVersion();
+    descriptor: ()I
+  public abstract void initialize(android.content.Context, io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionConnector$Host, java.util.Map<java.lang.String, java.lang.String>);
+    descriptor: (Landroid/content/Context;Lio/github/lengsukq/opaldesk/daemon/plugin/sdk/projection/ProjectionConnector$Host;Ljava/util/Map;)V
+  public abstract void scan();
+    descriptor: ()V
+  public abstract void select(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+  public abstract void pair(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+  public default boolean remembered(java.lang.String);
+    descriptor: (Ljava/lang/String;)Z
+  public default void forget(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+  public default boolean usesWiredNetwork();
+    descriptor: ()Z
+  public default void wired();
+    descriptor: ()V
+  public abstract boolean accepts(android.hardware.usb.UsbAccessory);
+    descriptor: (Landroid/hardware/usb/UsbAccessory;)Z
+  public abstract void connectUsb(android.hardware.usb.UsbAccessory, android.os.ParcelFileDescriptor);
+    descriptor: (Landroid/hardware/usb/UsbAccessory;Landroid/os/ParcelFileDescriptor;)V
+  public abstract void close();
+    descriptor: ()V
+}
+public interface io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionConnector$Host {
+  public abstract void joinWifi(java.lang.String, java.lang.String, java.lang.String, io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionConnector$NetworkLease);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/github/lengsukq/opaldesk/daemon/plugin/sdk/projection/ProjectionConnector$NetworkLease;)V
+  public abstract void joinDirect(java.lang.String, java.lang.String, java.lang.String, int, io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionConnector$NetworkLease);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILio/github/lengsukq/opaldesk/daemon/plugin/sdk/projection/ProjectionConnector$NetworkLease;)V
+  public abstract void wiredNetwork(java.lang.String, io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionConnector$NetworkLease);
+    descriptor: (Ljava/lang/String;Lio/github/lengsukq/opaldesk/daemon/plugin/sdk/projection/ProjectionConnector$NetworkLease;)V
+  public abstract void device(java.lang.String, java.lang.String);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;)V
+  public abstract void state(io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionConnector$State, java.lang.String);
+    descriptor: (Lio/github/lengsukq/opaldesk/daemon/plugin/sdk/projection/ProjectionConnector$State;Ljava/lang/String;)V
+  public abstract android.os.ParcelFileDescriptor project(int, int, int, android.os.ParcelFileDescriptor);
+    descriptor: (IIILandroid/os/ParcelFileDescriptor;)Landroid/os/ParcelFileDescriptor;
+}
+public interface io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionConnector$NetworkLease {
+  public abstract void connected(io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionTransport);
+    descriptor: (Lio/github/lengsukq/opaldesk/daemon/plugin/sdk/projection/ProjectionTransport;)V
+  public default void connectedOn(android.net.Network, io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionTransport);
+    descriptor: (Landroid/net/Network;Lio/github/lengsukq/opaldesk/daemon/plugin/sdk/projection/ProjectionTransport;)V
+  public abstract void lost();
+    descriptor: ()V
+}
+public final class io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionConnector$State extends java.lang.Enum<io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionConnector$State> {
+  public static final io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionConnector$State SCANNING;
+    descriptor: Lio/github/lengsukq/opaldesk/daemon/plugin/sdk/projection/ProjectionConnector$State;
+  public static final io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionConnector$State PAIRING;
+    descriptor: Lio/github/lengsukq/opaldesk/daemon/plugin/sdk/projection/ProjectionConnector$State;
+  public static final io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionConnector$State JOINING;
+    descriptor: Lio/github/lengsukq/opaldesk/daemon/plugin/sdk/projection/ProjectionConnector$State;
+  public static final io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionConnector$State AUTHENTICATING;
+    descriptor: Lio/github/lengsukq/opaldesk/daemon/plugin/sdk/projection/ProjectionConnector$State;
+  public static final io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionConnector$State NEGOTIATING;
+    descriptor: Lio/github/lengsukq/opaldesk/daemon/plugin/sdk/projection/ProjectionConnector$State;
+  public static final io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionConnector$State STREAMING;
+    descriptor: Lio/github/lengsukq/opaldesk/daemon/plugin/sdk/projection/ProjectionConnector$State;
+  public static final io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionConnector$State PAUSED;
+    descriptor: Lio/github/lengsukq/opaldesk/daemon/plugin/sdk/projection/ProjectionConnector$State;
+  public static final io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionConnector$State FAILED;
+    descriptor: Lio/github/lengsukq/opaldesk/daemon/plugin/sdk/projection/ProjectionConnector$State;
+  public static final io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionConnector$State CLOSED;
+    descriptor: Lio/github/lengsukq/opaldesk/daemon/plugin/sdk/projection/ProjectionConnector$State;
+  public static io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionConnector$State[] values();
+    descriptor: ()[Lio/github/lengsukq/opaldesk/daemon/plugin/sdk/projection/ProjectionConnector$State;
+  public static io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionConnector$State valueOf(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lio/github/lengsukq/opaldesk/daemon/plugin/sdk/projection/ProjectionConnector$State;
+}
+public interface io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionExtension extends io.github.lengsukq.opaldesk.daemon.plugin.sdk.OfficialPluginExtension {
+}
+public interface io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionNetwork extends java.lang.AutoCloseable {
+  public abstract java.net.InetAddress localAddress();
+    descriptor: ()Ljava/net/InetAddress;
+  public abstract boolean isAvailable();
+    descriptor: ()Z
+  public abstract java.net.Socket openTcp() throws java.io.IOException;
+    descriptor: ()Ljava/net/Socket;
+  public abstract java.net.DatagramSocket openUdp() throws java.io.IOException;
+    descriptor: ()Ljava/net/DatagramSocket;
+  public abstract void close();
+    descriptor: ()V
+}
+public final class io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionPairStore {
+  public io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionPairStore(android.content.Context, java.lang.String);
+    descriptor: (Landroid/content/Context;Ljava/lang/String;)V
+  public boolean has(java.lang.String);
+    descriptor: (Ljava/lang/String;)Z
+  public void forget(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+  public synchronized byte[] read(java.lang.String) throws java.lang.Exception;
+    descriptor: (Ljava/lang/String;)[B
+  public synchronized void save(java.lang.String, byte[]) throws java.lang.Exception;
+    descriptor: (Ljava/lang/String;[B)V
+}
+public interface io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionProvider extends io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionExtension {
+  public abstract io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionProvider$Session create(io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionProvider$Resources, io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionResources$VideoProfile, android.os.ParcelFileDescriptor, android.os.ParcelFileDescriptor, java.util.Map<java.lang.String, java.lang.String>, java.util.function.Consumer<io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionSession>);
+    descriptor: (Lio/github/lengsukq/opaldesk/daemon/plugin/sdk/projection/ProjectionProvider$Resources;Lio/github/lengsukq/opaldesk/daemon/plugin/sdk/projection/ProjectionResources$VideoProfile;Landroid/os/ParcelFileDescriptor;Landroid/os/ParcelFileDescriptor;Ljava/util/Map;Ljava/util/function/Consumer;)Lio/github/lengsukq/opaldesk/daemon/plugin/sdk/projection/ProjectionProvider$Session;
+}
+public interface io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionProvider$Resources extends io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionResources {
+  public abstract io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionResources$RoutedPcmCapture createAacCapture(io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionProvider$Resources$Audio);
+    descriptor: (Lio/github/lengsukq/opaldesk/daemon/plugin/sdk/projection/ProjectionProvider$Resources$Audio;)Lio/github/lengsukq/opaldesk/daemon/plugin/sdk/projection/ProjectionResources$RoutedPcmCapture;
+}
+public interface io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionProvider$Resources$Audio {
+  public abstract void frame(byte[], long);
+    descriptor: ([BJ)V
+  public abstract void active(boolean);
+    descriptor: (Z)V
+}
+public interface io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionProvider$Session extends io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionSession {
+  public abstract void start();
+    descriptor: ()V
+}
+public interface io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionResources extends java.lang.AutoCloseable {
+  public abstract boolean prepare(io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionResources$VideoProfile, io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionResources$VideoListener);
+    descriptor: (Lio/github/lengsukq/opaldesk/daemon/plugin/sdk/projection/ProjectionResources$VideoProfile;Lio/github/lengsukq/opaldesk/daemon/plugin/sdk/projection/ProjectionResources$VideoListener;)Z
+  public abstract io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionResources$Geometry geometry();
+    descriptor: ()Lio/github/lengsukq/opaldesk/daemon/plugin/sdk/projection/ProjectionResources$Geometry;
+  public abstract boolean isReady();
+    descriptor: ()Z
+  public abstract int displayId();
+    descriptor: ()I
+  public abstract int width();
+    descriptor: ()I
+  public abstract int height();
+    descriptor: ()I
+  public abstract int currentBitrate();
+    descriptor: ()I
+  public abstract void reduceBitrate();
+    descriptor: ()V
+  public abstract void recoverBitrate();
+    descriptor: ()V
+  public abstract void requestIdr();
+    descriptor: ()V
+  public abstract io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionResources$PcmCapture createPcmCapture(io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionResources$PcmListener);
+    descriptor: (Lio/github/lengsukq/opaldesk/daemon/plugin/sdk/projection/ProjectionResources$PcmListener;)Lio/github/lengsukq/opaldesk/daemon/plugin/sdk/projection/ProjectionResources$PcmCapture;
+  public abstract boolean injectInput(android.view.InputEvent);
+    descriptor: (Landroid/view/InputEvent;)Z
+  public abstract boolean injectMotion(android.view.MotionEvent);
+    descriptor: (Landroid/view/MotionEvent;)Z
+  public abstract boolean injectKey(int, int, int, boolean);
+    descriptor: (IIIZ)Z
+  public abstract boolean injectKey(int, int, int, boolean, int);
+    descriptor: (IIIZI)Z
+  public abstract boolean commitText(java.lang.String);
+    descriptor: (Ljava/lang/String;)Z
+  public abstract void close();
+    descriptor: ()V
+}
+public class io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionResources$Geometry {
+  public final int displayId;
+    descriptor: I
+  public final int width;
+    descriptor: I
+  public final int height;
+    descriptor: I
+  public final int dpi;
+    descriptor: I
+  public final int fps;
+    descriptor: I
+  public io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionResources$Geometry(int, int, int, int, int);
+    descriptor: (IIIII)V
+}
+public interface io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionResources$PcmCapture {
+  public abstract boolean start(boolean, java.util.Collection<java.lang.Integer>);
+    descriptor: (ZLjava/util/Collection;)Z
+  public abstract boolean isActive();
+    descriptor: ()Z
+  public abstract boolean isSplitPolicyActive();
+    descriptor: ()Z
+  public abstract void updateTargetUids(java.util.Collection<java.lang.Integer>);
+    descriptor: (Ljava/util/Collection;)V
+  public abstract void stop();
+    descriptor: ()V
+}
+public interface io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionResources$PcmListener {
+  public abstract void onPcm(byte[], int);
+    descriptor: ([BI)V
+  public abstract void onAudioStateChanged(boolean);
+    descriptor: (Z)V
+  public default void onCaptureTimestamp(long, long);
+    descriptor: (JJ)V
+}
+public interface io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionResources$RoutedPcmCapture extends io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionResources$PcmCapture {
+  public abstract boolean startGranted();
+    descriptor: ()Z
+}
+public final class io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionResources$VideoFormat {
+  public final int codec;
+    descriptor: I
+  public final int width;
+    descriptor: I
+  public final int height;
+    descriptor: I
+  public final int dpi;
+    descriptor: I
+  public final int rotation;
+    descriptor: I
+  public final int fpsX100;
+    descriptor: I
+  public final int displayMode;
+    descriptor: I
+  public final byte[] csdAnnexB;
+    descriptor: [B
+  public io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionResources$VideoFormat(int, int, int, byte[]);
+    descriptor: (III[B)V
+  public io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionResources$VideoFormat(int, int, int, int, int, int, int, byte[]);
+    descriptor: (IIIIIII[B)V
+}
+public interface io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionResources$VideoListener {
+  public abstract void onVideoConfig(io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionResources$VideoFormat, long);
+    descriptor: (Lio/github/lengsukq/opaldesk/daemon/plugin/sdk/projection/ProjectionResources$VideoFormat;J)V
+  public abstract void onVideoFrame(byte[], int, boolean, boolean, long, java.util.function.Consumer<byte[]>);
+    descriptor: ([BIZZJLjava/util/function/Consumer;)V
+  public abstract void onEncoderError(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+  public default void onEncoderRuntimeError(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+  public default void onFirstVideoFrame();
+    descriptor: ()V
+}
+public final class io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionResources$VideoProfile {
+  public static final int H264 = 0;
+    descriptor: I
+  public static final int HEVC = 1;
+    descriptor: I
+  public static final int AV1 = 2;
+    descriptor: I
+  public final int width;
+    descriptor: I
+  public final int height;
+    descriptor: I
+  public final int fps;
+    descriptor: I
+  public final int bitrateKbps;
+    descriptor: I
+  public final int codec;
+    descriptor: I
+  public io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionResources$VideoProfile(int, int, int, int, int);
+    descriptor: (IIIII)V
+}
+public interface io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionSession extends java.lang.AutoCloseable {
+  public abstract boolean isPlaying();
+    descriptor: ()Z
+  public abstract io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionResources$Geometry projectionGeometry();
+    descriptor: ()Lio/github/lengsukq/opaldesk/daemon/plugin/sdk/projection/ProjectionResources$Geometry;
+  public abstract boolean awaitDrained(long);
+    descriptor: (J)Z
+  public abstract void syncAudioUids();
+    descriptor: ()V
+  public abstract void close();
+    descriptor: ()V
+}
+public final class io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionTransport implements java.io.Closeable {
+  public io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionTransport(java.net.InetAddress, java.net.InetAddress, io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionTransport$Factory);
+    descriptor: (Ljava/net/InetAddress;Ljava/net/InetAddress;Lio/github/lengsukq/opaldesk/daemon/plugin/sdk/projection/ProjectionTransport$Factory;)V
+  public java.net.InetAddress local();
+    descriptor: ()Ljava/net/InetAddress;
+  public java.net.InetAddress peer();
+    descriptor: ()Ljava/net/InetAddress;
+  public java.lang.String localAddress();
+    descriptor: ()Ljava/lang/String;
+  public java.net.Socket connect(int) throws java.io.IOException;
+    descriptor: (I)Ljava/net/Socket;
+  public io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionTransport$Listener listen(int) throws java.io.IOException;
+    descriptor: (I)Lio/github/lengsukq/opaldesk/daemon/plugin/sdk/projection/ProjectionTransport$Listener;
+  public synchronized void close();
+    descriptor: ()V
+}
+public interface io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionTransport$Factory {
+  public abstract java.net.Socket create() throws java.io.IOException;
+    descriptor: ()Ljava/net/Socket;
+}
+public interface io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.ProjectionTransport$Listener {
+  public abstract java.net.Socket accept() throws java.io.IOException;
+    descriptor: ()Ljava/net/Socket;
+}

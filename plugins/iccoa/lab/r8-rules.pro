@@ -1,0 +1,6 @@
+-keep class io.github.lengsukq.opaldesk.extensions.iccoa.IccoaExtensionImpl { public *; }
+-keep class io.github.lengsukq.opaldesk.extensions.iccoa.IccoaConnector { public *; }
+-keep class * implements io.github.lengsukq.opaldesk.daemon.plugin.sdk.projection.** { public *; }
+-dontobfuscate
+-dontoptimize
+-keepattributes Exceptions,InnerClasses,EnclosingMethod

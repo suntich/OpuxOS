@@ -1,0 +1,15 @@
+<resources>
+    <string name="cast_desktop_ended">The host ended the desktop. Casting disconnected.</string>
+    <string name="cast_tools_title">Show cast toolbar</string>
+    <string name="cast_tools_hint">Fullscreen exit buttons stay available. For more controls, go to Home, return to the cast from Recents, and tap the temporary handle.</string>
+    <string name="cast_tools_media_active">Microphone or camera is shared</string>
+    <string name="cast_exit_local_fullscreen">Exit local fullscreen</string>
+    <string name="cast_handle_size">Handle size</string>
+    <string name="cast_handle_fill">Idle background transparency</string>
+    <string name="cast_handle_rim">Idle ring transparency</string>
+    <string name="cast_handle_hint">After 3 seconds of inactivity, the handle uses the transparency below. Touch to restore.</string>
+    <string name="cast_handle_reset">Reset appearance</string>
+    <string name="cast_handle_live">Active</string>
+    <string name="cast_handle_idle">Idle</string>
+    <string name="cast_handle_title">Collapsed handle</string>
+</resources>

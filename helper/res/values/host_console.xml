@@ -1,0 +1,17 @@
+<resources>
+    <string name="host_manage_connection">Manage connection</string>
+    <string name="host_update_available">Update available: %1$s</string>
+    <string name="host_version_line">%1$s · v%2$s</string>
+    <string name="host_launch_local_desktop">Open locally</string>
+    <string name="host_launch_external_desktop">Open on monitor</string>
+    <string name="host_launch_tv_desktop">Open on TV</string>
+    <string name="host_mode_launch_selected">Selected: %1$s</string>
+    <string name="host_mode_target_default">Each screen uses its slot default unless you choose a mode.</string>
+    <string name="host_mode_target_override">Your selection applies to the next local, external, or cast desktop.</string>
+    <string name="host_mode_clear_selection">Use slot defaults</string>
+    <string name="host_mode_launch_running">Running: %1$s</string>
+    <string name="host_mode_locked_active">Stop the desktop to change the startup mode, or switch modes within the desktop.</string>
+    <string name="host_mode_locked_starting">Starting the desktop. Mode selection is locked.</string>
+    <string name="host_mode_locked_stopping">Stopping the desktop. You can choose a mode once it stops.</string>
+    <string name="host_mode_locked_recovering">Recovering the desktop. Mode selection is locked.</string>
+</resources>

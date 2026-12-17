@@ -1,0 +1,25 @@
+<resources>
+    <string name="quick_title">Desktop shortcuts</string>
+    <string name="quick_refresh">Refresh</string>
+    <string name="quick_empty">Nothing available in this workspace</string>
+    <string name="quick_windows">Open windows</string>
+    <string name="quick_apps">Open an app</string>
+    <string name="quick_groups">Stage groups</string>
+    <string name="quick_layouts">Saved layouts</string>
+    <string name="quick_restore">Restore layout</string>
+    <string name="quick_cancel">Cancel</string>
+    <string name="quick_restore_message">Restore “%1$s” on this desktop.</string>
+    <string name="quick_mode_dex">DeX desktop</string>
+    <string name="quick_mode_stage">Stage</string>
+    <string name="quick_mode_multitask">Multitask</string>
+    <string name="quick_ok">Desktop updated</string>
+    <string name="quick_partial">Partially completed. Check the desktop.</string>
+    <string name="quick_busy">Desktop is busy. Refresh and try again.</string>
+    <string name="quick_stale">Workspace changed. Refresh and try again.</string>
+    <string name="quick_unsupported">Action unavailable on this desktop</string>
+    <string name="quick_failed">Action not completed. Refresh and check the desktop.</string>
+    <string name="quick_timeout">No response. Check the desktop before retrying.</string>
+    <string name="quick_loading">Waiting for the desktop…</string>
+    <string name="quick_search">Search desktop apps</string>
+    <string name="quick_no_results">No matching apps</string>
+</resources>

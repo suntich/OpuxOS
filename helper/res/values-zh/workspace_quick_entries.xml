@@ -1,0 +1,11 @@
+<resources>
+    <string name="shortcut_workspace_desktop">DeX 桌面</string>
+    <string name="shortcut_workspace_desktop_long">进入 DeX 桌面</string>
+    <string name="tile_workspace_desktop">OpalDesk DeX 桌面</string>
+    <string name="shortcut_workspace_stage">工作台模式</string>
+    <string name="shortcut_workspace_stage_long">进入工作台模式</string>
+    <string name="tile_workspace_stage">OpalDesk 工作台</string>
+    <string name="shortcut_workspace_multitask">多任务模式</string>
+    <string name="shortcut_workspace_multitask_long">进入多任务模式</string>
+    <string name="tile_workspace_multitask">OpalDesk 多任务</string>
+</resources>

@@ -1,0 +1,18 @@
+<resources>
+    <string name="mouse_cross_title">双屏鼠标自动切换 · 实验</string>
+    <string name="mouse_cross_wired">请先开启有线外接桌面，并保持两块屏幕亮起。</string>
+    <string name="mouse_cross_manual">请使用系统原生指针，先退出输入救援或全局外设绑定。</string>
+    <string name="mouse_cross_empty">请连接独立的 USB 或蓝牙鼠标，不支持触控板或组合外设。</string>
+    <string name="mouse_cross_hint">为本次连接选择一只鼠标。在 OpalDesk 窗口内移至绿色边缘稍停即可跨屏，落点由系统决定。手动选择目标将退出。</string>
+    <string name="mouse_cross_failed">无法确认系统鼠标绑定，已退出自动切换。可手动选择目标，或重新连接后再试。</string>
+    <string name="mouse_cross_side">外屏在本机的哪一侧</string>
+    <string name="mouse_cross_left">左侧</string>
+    <string name="mouse_cross_right">右侧</string>
+    <string name="mouse_cross_above">上方</string>
+    <string name="mouse_cross_below">下方</string>
+    <string name="mouse_cross_host">本机</string>
+    <string name="mouse_cross_external">外屏</string>
+    <string name="mouse_cross_device">%1$s · #%2$d</string>
+    <string name="mouse_cross_checking">正在确认系统绑定…</string>
+    <string name="mouse_cross_active">鼠标在%1$s</string>
+</resources>

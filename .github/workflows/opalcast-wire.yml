@@ -1,0 +1,31 @@
+name: OpalCast wire contract
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/opalcast-wire.yml'
+      - 'shared/opalcast/**'
+      - 'scripts/verify-opalcast-wire.py'
+      - 'build.gradle.kts'
+      - 'bridge/build.gradle.kts'
+      - 'receiver/build.gradle.kts'
+      - 'bridge/**/OpalCastProtocol.java'
+      - 'receiver/**/OpalCastWireCodec.kt'
+      - 'macos/OpalDeskMac/Sources/OpalDeskCore/Protocol/**'
+      - 'site/cast/js/protocol.js'
+      - 'site/cast/test/opalcast_wire_contract.test.mjs'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/verify-opalcast-wire.py
+      - run: node --test site/cast/test/opalcast_wire_contract.test.mjs

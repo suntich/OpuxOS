@@ -1,0 +1,18 @@
+# Input (absent or literal) and expected TCP destination
+absent	19878
+	invalid
+0	invalid
+1	1
+00080	80
+19878	19878
+49152	49152
+65535	65535
+65536	invalid
+99999999999999	invalid
+-1	invalid
++80	invalid
+8.5	invalid
+1e3	invalid
+0xff	invalid
+abc	invalid
+１２	invalid

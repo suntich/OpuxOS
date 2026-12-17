@@ -1,0 +1,26 @@
+<resources>
+    <string name="system_home_title">Default home app</string>
+    <string name="system_home_held">Default</string>
+    <string name="system_home_not_held">Not default</string>
+    <string name="system_home_explain">Choose OpalDesk in Android to use it when you go Home. You can switch back to your previous launcher at any time.</string>
+    <string name="system_home_request">Set OpalDesk as home</string>
+    <string name="system_home_change">Change home app</string>
+    <string name="system_home_settings">Android home app settings</string>
+    <string name="system_home_manual">In Settings, open Apps → Default apps → Home app to choose a launcher.</string>
+    <string name="system_home_auto">Enter a workspace on Home</string>
+    <string name="system_home_auto_hint">Only when OpalDesk is the default. If the engine is unavailable or a cast is active, Home still shows your apps.</string>
+    <string name="system_home_slot">Follow the current slot</string>
+    <string name="system_home_mode_hint">Pick a mode to override the slot for Home only. Returning to an open desktop never switches its mode.</string>
+    <string name="system_home_apps">Show the app grid</string>
+    <string name="system_home_all_apps">Apps on this device</string>
+    <string name="system_home_console">Open console</string>
+    <string name="system_home_configure">Home preferences</string>
+    <string name="system_home_enter">Open workspace</string>
+    <string name="system_home_activate">Activate engine</string>
+    <string name="system_home_checking">Checking the desktop engine…</string>
+    <string name="system_home_inactive">The desktop engine is not ready. You can still open apps here.</string>
+    <string name="system_home_busy">A session is active or changing. Open the console to manage it.</string>
+    <string name="system_home_error">Could not start the desktop. Check the engine in the console or choose another home app.</string>
+    <string name="system_home_app_error">Unable to open this app. It may have been removed or disabled.</string>
+    <string name="system_home_list_error">Could not load your apps. Try again or change your home app.</string>
+</resources>

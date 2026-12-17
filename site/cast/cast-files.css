@@ -1,0 +1,532 @@
+/* File Manager, 3-Tab Storage Analyzer & APK Installer Modal */
+.fm-device-workspace {
+  position: fixed;
+  width: min(860px, calc(100vw - 16px));
+  max-height: calc(100vh - 60px);
+  z-index: 42;
+}
+.fm-device-workspace.fm-workspace-front { z-index: 43; }
+.fm-device-workspace:has([data-file-control="fileManagerOverlay"][hidden]) { display: none; }
+.fm-device-workspace > .stage-overlay {
+  position: relative;
+  inset: auto;
+  background: transparent;
+  backdrop-filter: none;
+  display: block;
+}
+.fm-device-workspace .fm-modal-card {
+  width: 100%;
+  max-width: none;
+  max-height: calc(100vh - 96px);
+  box-sizing: border-box;
+  box-shadow: 0 10px 48px rgba(0,0,0,.35);
+}
+.fm-device-workspace .fm-modal-card > .pop-head { cursor: move; touch-action: none; }
+.fm-device-workspace > [data-file-control="fmPreviewOverlay"] {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(0,0,0,.55);
+  z-index: 1;
+}
+.fm-device-workspace > .stage-overlay[hidden] { display: none; }
+.fm-modal-card {
+  width: min(860px, 94vw);
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+  padding: 18px 20px;
+}
+.fm-status-banner {
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.fm-status-banner.tone-ok { background: var(--emerald-soft); color: var(--emerald); }
+.fm-status-banner.tone-warn { background: var(--amber-soft); color: var(--amber); }
+.fm-status-banner.tone-error { background: var(--danger-soft); color: var(--danger); }
+.fm-transfer-dialog {
+  width: min(620px, 92vw);
+  max-height: 85vh;
+  box-sizing: border-box;
+  border-radius: 18px;
+  padding: 18px;
+  color: var(--text-primary);
+  border: 1px solid var(--glass-rim);
+}
+.fm-transfer-dialog::backdrop { background: rgba(0,0,0,.5); }
+.fm-transfer-list { display: grid; gap: 8px; max-height: 62vh; overflow: auto; }
+.fm-transfer-row { display: grid; gap: 6px; padding: 10px; border: 1px solid var(--glass-rim); border-radius: 12px; overflow-wrap: anywhere; }
+.fm-transfer-row progress { width: 100%; accent-color: var(--accent); }
+.fm-transfer-row small { color: var(--text-secondary); }
+.fm-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  flex: 1;
+}
+.fm-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.fm-quick-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.fm-quick-nav-btn {
+  border: 1px solid var(--glass-rim);
+  background: var(--surface-sub);
+  color: var(--text-secondary);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.fm-quick-nav-btn.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.fm-path-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.fm-breadcrumbs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  font-size: 12.5px;
+}
+.fm-crumb-btn {
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 6px;
+}
+.fm-crumb-btn:disabled { color: var(--text-primary); cursor: default; }
+.fm-crumb-sep { color: var(--text-muted); }
+.fm-controls-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.fm-search-input {
+  flex: 1;
+  min-width: 150px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--glass-rim);
+  background: var(--input-bg);
+  color: var(--text-primary);
+  font-size: 12.5px;
+}
+.fm-sort-select {
+  padding: 6px 8px;
+  border-radius: 10px;
+  border: 1px solid var(--glass-rim);
+  background: var(--input-bg);
+  color: var(--text-primary);
+  font-size: 12px;
+}
+.fm-batch-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+}
+.fm-entries-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 46vh;
+  overflow-y: auto;
+  padding: 4px;
+  border-radius: 12px;
+  border: 1px dashed transparent;
+}
+.fm-entries-wrap.drag-over,
+.fm-apk-dropzone.drag-over {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.fm-entries-wrap.is-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 10px;
+}
+.fm-entry-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 11px;
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-rim);
+}
+.fm-entries-wrap.is-grid .fm-entry-item {
+  flex-direction: column;
+  align-items: stretch;
+  text-align: center;
+}
+.fm-entry-item.selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.fm-entry-icon {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--surface-sub);
+}
+.fm-entries-wrap.is-grid .fm-entry-icon {
+  width: 100%;
+  height: 92px;
+  font-size: 32px;
+}
+.fm-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.fm-entry-info {
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+.fm-entry-name {
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fm-entry-meta {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.fm-entry-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.fm-empty {
+  text-align: center;
+  padding: 28px 12px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.fm-storage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.fm-storage-overview {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.fm-storage-stats {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+}
+.fm-storage-bar-track {
+  height: 9px;
+  border-radius: 999px;
+  background: var(--surface-sub);
+  overflow: hidden;
+}
+.fm-storage-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), #6366f1);
+  transition: width 0.25s ease;
+}
+.fm-storage-body {
+  max-height: 48vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.fm-cat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 10px;
+}
+.fm-cat-card {
+  padding: 12px;
+  border-radius: 13px;
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-rim);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.fm-cat-top {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+}
+.fm-cat-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.fm-cat-val {
+  font-size: 16px;
+  font-weight: 800;
+}
+.fm-cat-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.fm-sub-heading {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.fm-rank-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.fm-rank-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-rim);
+}
+.fm-rank-row.clickable { cursor: pointer; }
+.fm-rank-row.clickable:hover { border-color: var(--accent); }
+.fm-rank-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.fm-rank-title {
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fm-rank-path {
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fm-rank-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.fm-rank-size {
+  font-size: 12px;
+  font-weight: 700;
+}
+.fm-mini-bar {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--surface-sub);
+  overflow: hidden;
+  margin-top: 2px;
+}
+.fm-mini-bar-fill {
+  height: 100%;
+  background: var(--accent);
+}
+.fm-mini-bar-fill.accent {
+  background: linear-gradient(90deg, #0071e3, #8b5cf6);
+}
+.fm-apk-dropzone {
+  padding: 28px 20px;
+  border-radius: 16px;
+  border: 1.5px dashed var(--glass-rim);
+  background: var(--surface-sub);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+}
+.fm-apk-icon { font-size: 34px; }
+.fm-apk-options {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.fm-apk-progress-card {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-rim);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.fm-apk-progress-card.tone-ok { border-color: var(--emerald); }
+.fm-apk-progress-card.tone-error { border-color: var(--danger); }
+.fm-apk-stage { font-weight: 700; font-size: 13.5px; }
+.fm-preview-card {
+  width: min(640px, 92vw);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.fm-preview-img {
+  max-width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+/* T9 Quick Dialer (iOS Circular Keypad Polish) */
+.dialer-card {
+  width: min(332px, 92vw);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.dialer-input-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.dialer-input {
+  flex: 1;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: center;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--glass-rim);
+  background: var(--input-bg);
+  color: var(--text-primary);
+  outline: none;
+}
+.dialer-keypad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  justify-items: center;
+}
+.dialer-key-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-rim);
+  background: linear-gradient(180deg, var(--card-top), var(--card-bottom));
+  box-shadow: var(--shadow-card);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease, transform 0.12s var(--ease-spring);
+}
+.dialer-key-btn:hover { background: var(--card-hover); border-color: var(--accent); transform: scale(1.04); }
+.dialer-key-btn:active { transform: scale(0.94); }
+.dialer-key-digit { font-size: 20px; font-weight: 650; line-height: 1.05; }
+.dialer-key-letters { font-size: 9px; font-weight: 600; color: var(--text-muted); letter-spacing: 0.14em; margin-top: 2px; }
+#dialerCallBtn {
+  background: linear-gradient(180deg, #36dc60, #25be4a);
+  box-shadow: 0 8px 20px -6px rgba(48, 209, 88, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.30);
+  border-radius: 999px;
+}
+
+/* Web Fallback Call HUD (iOS Dynamic Island Pill) */
+.web-call-hud {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  width: 368px;
+  z-index: 1200;
+  padding: 14px 16px;
+  border-radius: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 18px 42px -10px rgba(15, 28, 52, 0.28), 0 0 0 1px var(--glass-rim), inset 0 1px 0 var(--glass-spec);
+}
+.web-call-hud-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.web-call-hud-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Modal & Popover Fluid Entrance */
+@keyframes opalModalIn {
+  from { opacity: 0; transform: scale(0.96) translateY(6px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.stage-overlay:not([hidden]) .overlay-card,
+.stage-popover:not([hidden]) {
+  animation: opalModalIn 0.2s var(--ease-spring);
+}
+
+/* Windows Desktop Mica/Acrylic translucency hint */
+body.desktop-mica-ready {
+  background: transparent;
+}
+body.desktop-mica-ready .ambient-backdrop {
+  opacity: 0.36;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+[hidden] { display: none !important; }

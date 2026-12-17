@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+root=$(git rev-parse --show-toplevel)
+script="$root/scripts/clean-code-gate.py"
+if command -v python3 >/dev/null 2>&1 && python3 -c 'import sys; sys.exit(sys.version_info < (3, 9))' </dev/null; then
+    exec python3 "$script" "$@"
+elif command -v python >/dev/null 2>&1 && python -c 'import sys; sys.exit(sys.version_info < (3, 9))' </dev/null; then
+    exec python "$script" "$@"
+elif command -v py >/dev/null 2>&1 && py -3 -c 'import sys; sys.exit(sys.version_info < (3, 9))' </dev/null; then
+    exec py -3 "$script" "$@"
+fi
+echo "Clean Code Gate requires Python 3.9+; install Python before committing or pushing." >&2
+exit 1

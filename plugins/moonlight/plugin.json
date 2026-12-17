@@ -1,0 +1,9 @@
+{
+  "id": "moonlight",
+  "hostApi": 4,
+  "stageTask": "stageMoonlightPluginPayload",
+  "abi": "arm64-v8a",
+  "native": "libopal_enet.so",
+  "maxDownloadBytes": 6293516,
+  "verifyTasks": ["testGameStreamEnetNative"]
+}

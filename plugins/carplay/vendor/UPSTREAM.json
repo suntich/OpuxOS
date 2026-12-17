@@ -1,0 +1,1026 @@
+{
+  "repo": "https://github.com/wangxso/mcarplay",
+  "commit": "a9faadf9c3f0745e0c98c271006878ad3456df0d",
+  "files": [
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/iap2/EaSessionStop.kt",
+      "local": "vendor/core/com/mcarplay/app/iap2/EaSessionStop.kt",
+      "sha256": "9eed15b968f44927215b59dbbdc1247ad5da625d358ce2bc9c6f36fc8053dc03",
+      "local_sha256": "9eed15b968f44927215b59dbbdc1247ad5da625d358ce2bc9c6f36fc8053dc03"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/iap2/Iap2ControlStream.kt",
+      "local": "vendor/core/com/mcarplay/app/iap2/Iap2ControlStream.kt",
+      "sha256": "0a8373a99b558c61437ecd38db4534bcb88fb6a0eb76044f37017b521163fc9f",
+      "local_sha256": "0a8373a99b558c61437ecd38db4534bcb88fb6a0eb76044f37017b521163fc9f"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/iap2/Iap2Csm.kt",
+      "local": "vendor/core/com/mcarplay/app/iap2/Iap2Csm.kt",
+      "sha256": "e03814d5e10f9080671468f5e2b6ebf214120c24a93b3805804f2c6e44beffb0",
+      "local_sha256": "e03814d5e10f9080671468f5e2b6ebf214120c24a93b3805804f2c6e44beffb0"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/iap2/Iap2LinkEngine.kt",
+      "local": "vendor/core/com/mcarplay/app/iap2/Iap2LinkEngine.kt",
+      "sha256": "ece8e76a75e53cbe24b9634bce055d9949188619a4b316eda62b0b984320cb46",
+      "local_sha256": "50c85367ff0ba68ff969bc4aea8618d00b226633d4c39a7ccf8610df792b3e46"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/iap2/Iap2LinkPacket.kt",
+      "local": "vendor/core/com/mcarplay/app/iap2/Iap2LinkPacket.kt",
+      "sha256": "a9dbfb1b283b64c7c84424473592a26e30bead68340f776f8c5bb4a2ad9c793d",
+      "local_sha256": "a9dbfb1b283b64c7c84424473592a26e30bead68340f776f8c5bb4a2ad9c793d"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/iap2/Iap2MessageIds.kt",
+      "local": "vendor/core/com/mcarplay/app/iap2/Iap2MessageIds.kt",
+      "sha256": "1984e6954f19885d390f20d069a132413ce326a4899c6d535920b28e0fcc00c3",
+      "local_sha256": "6305fadebd050bcdcd429e507436d747dfddcc4bdc010eb1471e58b7aada5978"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/iap2/Iap2Notifications.kt",
+      "local": "vendor/core/com/mcarplay/app/iap2/Iap2Notifications.kt",
+      "sha256": "b07ca791eb472c33a412597bc5e2f18d3229305736ac7f0f7e27c184ef8f84b5",
+      "local_sha256": "b07ca791eb472c33a412597bc5e2f18d3229305736ac7f0f7e27c184ef8f84b5"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/iap2/Iap2SenderSession.kt",
+      "local": "vendor/core/com/mcarplay/app/iap2/Iap2SenderSession.kt",
+      "sha256": "78188e8c64ace5fb7a9e0994ccea36baef3e25c08ea4d4677a2db8d1b831708c",
+      "local_sha256": "87e3e5647d4a899f80a39ac4bc916e580883aef7b1503a0261eb48f34d7a6a61"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/iap2/IdentificationRejection.kt",
+      "local": "vendor/core/com/mcarplay/app/iap2/IdentificationRejection.kt",
+      "sha256": "74c99d3698ef987daf24ec07eec18a65a5dd7d4eb0e877791d44075442d64ae3",
+      "local_sha256": "74c99d3698ef987daf24ec07eec18a65a5dd7d4eb0e877791d44075442d64ae3"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/iap2/MfiLengthMemory.kt",
+      "local": "vendor/core/com/mcarplay/app/iap2/MfiLengthMemory.kt",
+      "sha256": "6f5f658e116af8bb709f48c79ae7eb03d115225155fe2d38504ba4d6727c77e6",
+      "local_sha256": "6f5f658e116af8bb709f48c79ae7eb03d115225155fe2d38504ba4d6727c77e6"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/iap2/ReceiverProfile.kt",
+      "local": "vendor/core/com/mcarplay/app/iap2/ReceiverProfile.kt",
+      "sha256": "7d2f638017d731dd72aea49c370b9350a002a2ede25feb9ce220eee04d8145db",
+      "local_sha256": "7d2f638017d731dd72aea49c370b9350a002a2ede25feb9ce220eee04d8145db"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/iap2/WifiCredentialCache.kt",
+      "local": "vendor/core/com/mcarplay/app/iap2/WifiCredentialCache.kt",
+      "sha256": "2448587ea272f929a493e9eb430e8edf0715c1d308e34e34e342da4f5d59d051",
+      "local_sha256": "2448587ea272f929a493e9eb430e8edf0715c1d308e34e34e342da4f5d59d051"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/iap2/WifiHandoffPolicy.kt",
+      "local": "vendor/core/com/mcarplay/app/iap2/WifiHandoffPolicy.kt",
+      "sha256": "3a14521db66c8ad9cfe590f42fa14d03868912897e02a89ee1c3fc0735c251cf",
+      "local_sha256": "3a14521db66c8ad9cfe590f42fa14d03868912897e02a89ee1c3fc0735c251cf"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/airplay/AirPlayClient.kt",
+      "local": "vendor/pending/com/mcarplay/app/airplay/AirPlayClient.kt",
+      "sha256": "9f1f4740184a204d301e30d31f2dacd8ba05fd08382c957cde0dc38948906fb2",
+      "local_sha256": "9f1f4740184a204d301e30d31f2dacd8ba05fd08382c957cde0dc38948906fb2"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/airplay/AirPlayCrypto.kt",
+      "local": "vendor/core/com/mcarplay/app/airplay/AirPlayCrypto.kt",
+      "sha256": "3fe6f34f8ed3d0982b21ed4edf45ed35ae82baf5d2a76bec09b4cfc088757b96",
+      "local_sha256": "3fe6f34f8ed3d0982b21ed4edf45ed35ae82baf5d2a76bec09b4cfc088757b96"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/airplay/AirPlayLivenessMonitor.kt",
+      "local": "vendor/pending/com/mcarplay/app/airplay/AirPlayLivenessMonitor.kt",
+      "sha256": "92bc8b7364e61d38e478d0a48b6d4a884b07ceee40cf52b95746a7c5e6fdfa6d",
+      "local_sha256": "92bc8b7364e61d38e478d0a48b6d4a884b07ceee40cf52b95746a7c5e6fdfa6d"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/airplay/AirPlayNightMode.kt",
+      "local": "vendor/pending/com/mcarplay/app/airplay/AirPlayNightMode.kt",
+      "sha256": "f475bfb6cfafd81e982f5fe50e433fef48a2a2953ba712081430ff78f206a522",
+      "local_sha256": "f475bfb6cfafd81e982f5fe50e433fef48a2a2953ba712081430ff78f206a522"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/airplay/BinaryPlist.kt",
+      "local": "vendor/core/com/mcarplay/app/airplay/BinaryPlist.kt",
+      "sha256": "5062a08e5826fa1cd75f8d05f4cf5a700800cb7bdf0180312fa87b74c46bfb9f",
+      "local_sha256": "bd6f6fc4ea26afedc2a99f315860314c493fd70ee945bde8acafe451226b68d1"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/airplay/ControlCipher.kt",
+      "local": "vendor/pending/com/mcarplay/app/airplay/ControlCipher.kt",
+      "sha256": "8c050e6feff1cf9c9118d69187575592cb39cadd5b7a89b400105bc2a6981796",
+      "local_sha256": "8c050e6feff1cf9c9118d69187575592cb39cadd5b7a89b400105bc2a6981796"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/airplay/DisplayGeometry.kt",
+      "local": "vendor/core/com/mcarplay/app/airplay/DisplayGeometry.kt",
+      "sha256": "e0358edf380fe0ab45090c6ec3f1a4b7961d501427cde632f55ccff962d83b50",
+      "local_sha256": "e0358edf380fe0ab45090c6ec3f1a4b7961d501427cde632f55ccff962d83b50"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/airplay/DisplaySurfaceReport.kt",
+      "local": "vendor/pending/com/mcarplay/app/airplay/DisplaySurfaceReport.kt",
+      "sha256": "b68bd7ffaf0c8778911687786982adee651e4c692879278e9a7ac2791852c691",
+      "local_sha256": "b68bd7ffaf0c8778911687786982adee651e4c692879278e9a7ac2791852c691"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/airplay/ExplicitStartScreenClaim.kt",
+      "local": "vendor/pending/com/mcarplay/app/airplay/ExplicitStartScreenClaim.kt",
+      "sha256": "90ba05ef17de42da03bba08893e893b729e0ef1be8dbba5c9640a8a1796c4b64",
+      "local_sha256": "90ba05ef17de42da03bba08893e893b729e0ef1be8dbba5c9640a8a1796c4b64"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/airplay/Mib3SubscriptionWatchdog.kt",
+      "local": "vendor/pending/com/mcarplay/app/airplay/Mib3SubscriptionWatchdog.kt",
+      "sha256": "bc0a5d4bfc5d5f89bb5a376df15cfc995ba0361fbb65fb0d46daa9b175009556",
+      "local_sha256": "bc0a5d4bfc5d5f89bb5a376df15cfc995ba0361fbb65fb0d46daa9b175009556"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/airplay/ModeArbiter.kt",
+      "local": "vendor/pending/com/mcarplay/app/airplay/ModeArbiter.kt",
+      "sha256": "d3aee8616dea7922674e5d71fa7556fe2d2251fd1a4f26f1bc1069af23ea6700",
+      "local_sha256": "d3aee8616dea7922674e5d71fa7556fe2d2251fd1a4f26f1bc1069af23ea6700"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/airplay/ModesAckClassifier.kt",
+      "local": "vendor/pending/com/mcarplay/app/airplay/ModesAckClassifier.kt",
+      "sha256": "c35d59006d79beec65f97e96c6bd372e2e096f916dcca90122008e5cc3efc903",
+      "local_sha256": "c35d59006d79beec65f97e96c6bd372e2e096f916dcca90122008e5cc3efc903"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/airplay/PairingClients.kt",
+      "local": "vendor/pending/com/mcarplay/app/airplay/PairingClients.kt",
+      "sha256": "b5487a21d959d416c7860822c559a39c683ee09b25dbd668f6bee6f36e832ed8",
+      "local_sha256": "b5487a21d959d416c7860822c559a39c683ee09b25dbd668f6bee6f36e832ed8"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/airplay/PairingHandshake.kt",
+      "local": "vendor/pending/com/mcarplay/app/airplay/PairingHandshake.kt",
+      "sha256": "ebd7659c9f329f47d92e71a42f6e8d1358a9de0eae6db8635ad8ac42bf2fcb55",
+      "local_sha256": "ebd7659c9f329f47d92e71a42f6e8d1358a9de0eae6db8635ad8ac42bf2fcb55"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/airplay/PairingRejection.kt",
+      "local": "vendor/pending/com/mcarplay/app/airplay/PairingRejection.kt",
+      "sha256": "5f250c8bc9062e4bcf87c94a97b559a3248b74361749ba8aefa692237bd549fb",
+      "local_sha256": "5f250c8bc9062e4bcf87c94a97b559a3248b74361749ba8aefa692237bd549fb"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/airplay/PlistShape.kt",
+      "local": "vendor/core/com/mcarplay/app/airplay/PlistShape.kt",
+      "sha256": "2a174fcad0ccad753c07312568d8b2a98166cf88c5bef3ca9308e1a4c31464f6",
+      "local_sha256": "2a174fcad0ccad753c07312568d8b2a98166cf88c5bef3ca9308e1a4c31464f6"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/airplay/ReceiverPairingStore.kt",
+      "local": "vendor/pending/com/mcarplay/app/airplay/ReceiverPairingStore.kt",
+      "sha256": "db53d2e992669f4d63301be0a414937a70910ce3f1cf308d16f42abf06bd8998",
+      "local_sha256": "db53d2e992669f4d63301be0a414937a70910ce3f1cf308d16f42abf06bd8998"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/airplay/RtspFramer.kt",
+      "local": "vendor/core/com/mcarplay/app/airplay/RtspFramer.kt",
+      "sha256": "784843d9df5c1c1d75b4cc90cac65426ef6cb066264bde7ba7c13849973f28bd",
+      "local_sha256": "784843d9df5c1c1d75b4cc90cac65426ef6cb066264bde7ba7c13849973f28bd"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/airplay/ScreenOwnership.kt",
+      "local": "vendor/pending/com/mcarplay/app/airplay/ScreenOwnership.kt",
+      "sha256": "df3243ea07da6ccd34904309894b4cbc820f457eb927ad95a3953f18876f49a2",
+      "local_sha256": "df3243ea07da6ccd34904309894b4cbc820f457eb927ad95a3953f18876f49a2"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/airplay/Srp6aClient.kt",
+      "local": "vendor/pending/com/mcarplay/app/airplay/Srp6aClient.kt",
+      "sha256": "d8007be26d80ef2ba338113665a12727c9ec658b216ba0a543acdce04a7e800a",
+      "local_sha256": "d8007be26d80ef2ba338113665a12727c9ec658b216ba0a543acdce04a7e800a"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/airplay/StreamFrameCipher.kt",
+      "local": "vendor/core/com/mcarplay/app/airplay/StreamFrameCipher.kt",
+      "sha256": "92a5af9be6f30e77f429a1f0f1cb1b65be22663ed78798adb7adc291b53a5ef7",
+      "local_sha256": "92a5af9be6f30e77f429a1f0f1cb1b65be22663ed78798adb7adc291b53a5ef7"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/airplay/TimingServer.kt",
+      "local": "vendor/core/com/mcarplay/app/airplay/TimingServer.kt",
+      "sha256": "96926034efa487cbef83cc913e79a1d63d09e756c753e46653ca54c0ae77a5a4",
+      "local_sha256": "96926034efa487cbef83cc913e79a1d63d09e756c753e46653ca54c0ae77a5a4"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/airplay/Tlv8.kt",
+      "local": "vendor/pending/com/mcarplay/app/airplay/Tlv8.kt",
+      "sha256": "cc55d767e852420d7d293b92f84d6ce2925dddd45269b6519794bf3bd12e78c2",
+      "local_sha256": "cc55d767e852420d7d293b92f84d6ce2925dddd45269b6519794bf3bd12e78c2"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/airplay/VirtualIap2Link.kt",
+      "local": "vendor/pending/com/mcarplay/app/airplay/VirtualIap2Link.kt",
+      "sha256": "6dcb1e474600b49cddbe33f64ed9d5e2224382d68eeef52eeba521e0e62529e2",
+      "local_sha256": "6dcb1e474600b49cddbe33f64ed9d5e2224382d68eeef52eeba521e0e62529e2"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/transport/DuplexStream.kt",
+      "local": "vendor/core/com/mcarplay/app/transport/DuplexStream.kt",
+      "sha256": "7931905f57a29c7f4935d4e2f73b062d4e4efb541f7bdbc350dc057101ca6e13",
+      "local_sha256": "7931905f57a29c7f4935d4e2f73b062d4e4efb541f7bdbc350dc057101ca6e13"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/transport/Iap2LinkChannel.kt",
+      "local": "vendor/core/com/mcarplay/app/transport/Iap2LinkChannel.kt",
+      "sha256": "324be42de51dc0a620c4f11b11280863cbd14c219315efa78f1ee4bedbde0992",
+      "local_sha256": "2c3aa86e206c40894a8757f9f51b3c4e1ff41201c7882f07175bfd6b0d8deaca"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/bt/AutoConnectPrefs.kt",
+      "local": "vendor/pending/com/mcarplay/app/bt/AutoConnectPrefs.kt",
+      "sha256": "d5b4ffd28c35aea8a77e9d48a1a2ee074a6c3aa68ce9a12e5b11027cd096d724",
+      "local_sha256": "d5b4ffd28c35aea8a77e9d48a1a2ee074a6c3aa68ce9a12e5b11027cd096d724"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/bt/AutoConnectRequests.kt",
+      "local": "vendor/pending/com/mcarplay/app/bt/AutoConnectRequests.kt",
+      "sha256": "50a1dfbaab878a968b814ff40907857d2ffd76cbbc307b6379afe7b791fa4081",
+      "local_sha256": "50a1dfbaab878a968b814ff40907857d2ffd76cbbc307b6379afe7b791fa4081"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/bt/AutoReconnectGuard.kt",
+      "local": "vendor/pending/com/mcarplay/app/bt/AutoReconnectGuard.kt",
+      "sha256": "e555cf58f50432fcd886881ad2b25f6c6f0036fa5bafa264de0e11e6b10477f7",
+      "local_sha256": "e555cf58f50432fcd886881ad2b25f6c6f0036fa5bafa264de0e11e6b10477f7"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/bt/BluetoothDiagnostics.kt",
+      "local": "vendor/pending/com/mcarplay/app/bt/BluetoothDiagnostics.kt",
+      "sha256": "f316709c56c0846b8dd56ee36c940953a7e7ed0dbe6dce71dad5d5014cd54da6",
+      "local_sha256": "f316709c56c0846b8dd56ee36c940953a7e7ed0dbe6dce71dad5d5014cd54da6"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/bt/BluetoothFailure.kt",
+      "local": "vendor/pending/com/mcarplay/app/bt/BluetoothFailure.kt",
+      "sha256": "c25b3d5e69660bf6e1e26edb18e454952a1e04775e8da2c9ffc08d4be332057c",
+      "local_sha256": "c25b3d5e69660bf6e1e26edb18e454952a1e04775e8da2c9ffc08d4be332057c"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/bt/BluetoothListenerLease.kt",
+      "local": "vendor/pending/com/mcarplay/app/bt/BluetoothListenerLease.kt",
+      "sha256": "8e7add316d88d769b15e469839e250b44fc5f6fe413efdc98346d14c33495295",
+      "local_sha256": "8e7add316d88d769b15e469839e250b44fc5f6fe413efdc98346d14c33495295"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/bt/BluetoothListenerLifecycle.kt",
+      "local": "vendor/pending/com/mcarplay/app/bt/BluetoothListenerLifecycle.kt",
+      "sha256": "529debe25e8bde89620e6ac7f5800c89c67280e4c0e82eda08b5472c381bf5ec",
+      "local_sha256": "529debe25e8bde89620e6ac7f5800c89c67280e4c0e82eda08b5472c381bf5ec"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/bt/BluetoothListenerRecoveryPolicy.kt",
+      "local": "vendor/pending/com/mcarplay/app/bt/BluetoothListenerRecoveryPolicy.kt",
+      "sha256": "3fb1770fd8a3373ffe85840cd96c6e0e1692cbbe18dd235106530d147d18543e",
+      "local_sha256": "3fb1770fd8a3373ffe85840cd96c6e0e1692cbbe18dd235106530d147d18543e"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/bt/BluetoothListenerResumePolicy.kt",
+      "local": "vendor/pending/com/mcarplay/app/bt/BluetoothListenerResumePolicy.kt",
+      "sha256": "119ae2104f6f89fbfcd7ddfac61e188cb8bd779f13edd83caab1d162fca464e8",
+      "local_sha256": "119ae2104f6f89fbfcd7ddfac61e188cb8bd779f13edd83caab1d162fca464e8"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/bt/BluetoothListenerStartPolicy.kt",
+      "local": "vendor/pending/com/mcarplay/app/bt/BluetoothListenerStartPolicy.kt",
+      "sha256": "2cf92824de7b9da0f00866856c7261d26ff70e010378ad7279e226581bc9099d",
+      "local_sha256": "2cf92824de7b9da0f00866856c7261d26ff70e010378ad7279e226581bc9099d"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/bt/BluetoothStateMonitor.kt",
+      "local": "vendor/pending/com/mcarplay/app/bt/BluetoothStateMonitor.kt",
+      "sha256": "676920de60921a3e6d2823e0c6e8c22eca79623aeb7b61dbcad15d6186689041",
+      "local_sha256": "676920de60921a3e6d2823e0c6e8c22eca79623aeb7b61dbcad15d6186689041"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/bt/BtProfiles.kt",
+      "local": "vendor/pending/com/mcarplay/app/bt/BtProfiles.kt",
+      "sha256": "7aa5d96f408d29dff22a37b64b668d2746acd32fb53b36cb5db894efe6c7b103",
+      "local_sha256": "7aa5d96f408d29dff22a37b64b668d2746acd32fb53b36cb5db894efe6c7b103"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/bt/BtSession.kt",
+      "local": "vendor/pending/com/mcarplay/app/bt/BtSession.kt",
+      "sha256": "a2ce539320cb0128ef6963eaae7b856de5cb1b1b2a6c634a19d7aa0c6b41d67d",
+      "local_sha256": "a2ce539320cb0128ef6963eaae7b856de5cb1b1b2a6c634a19d7aa0c6b41d67d"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/bt/CarBluetoothReceiver.kt",
+      "local": "vendor/pending/com/mcarplay/app/bt/CarBluetoothReceiver.kt",
+      "sha256": "7ad9e25f09172e0e89515d247bbc1ed0b48b242d040e29d96ad4afb12b4d6a42",
+      "local_sha256": "7ad9e25f09172e0e89515d247bbc1ed0b48b242d040e29d96ad4afb12b4d6a42"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/bt/CarDeviceClassifier.kt",
+      "local": "vendor/pending/com/mcarplay/app/bt/CarDeviceClassifier.kt",
+      "sha256": "7bbd49e85ce8a1f7e8ed9c78bc8cdc6292ea25fe8c7f952e1279ae63f15d9833",
+      "local_sha256": "7bbd49e85ce8a1f7e8ed9c78bc8cdc6292ea25fe8c7f952e1279ae63f15d9833"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/bt/DashboardA2dpGuard.kt",
+      "local": "vendor/pending/com/mcarplay/app/bt/DashboardA2dpGuard.kt",
+      "sha256": "1b28fdbdd98eb907ba5b66f0b3f1723248cd69ced72765a1ed3f96520cf0521f",
+      "local_sha256": "1b28fdbdd98eb907ba5b66f0b3f1723248cd69ced72765a1ed3f96520cf0521f"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/bt/EaTimingShutdown.kt",
+      "local": "vendor/pending/com/mcarplay/app/bt/EaTimingShutdown.kt",
+      "sha256": "5b2034ce3c983c553039147583e7ed30c97dc7bdfb43d0e56b5d61b99ee5183b",
+      "local_sha256": "5b2034ce3c983c553039147583e7ed30c97dc7bdfb43d0e56b5d61b99ee5183b"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/bt/Iap2BluetoothClient.kt",
+      "local": "vendor/pending/com/mcarplay/app/bt/Iap2BluetoothClient.kt",
+      "sha256": "338cfc13e97b0813be62e54825911358dd4f7b0bd12d3ff86f2f32f26ffb6df9",
+      "local_sha256": "338cfc13e97b0813be62e54825911358dd4f7b0bd12d3ff86f2f32f26ffb6df9"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/bt/Iap2BluetoothServer.kt",
+      "local": "vendor/pending/com/mcarplay/app/bt/Iap2BluetoothServer.kt",
+      "sha256": "3fa206f83ffe4acdcb61c8414bdd6741f5b69f88c038d33b07a452676459a1ca",
+      "local_sha256": "3fa206f83ffe4acdcb61c8414bdd6741f5b69f88c038d33b07a452676459a1ca"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/bt/Iap2Pairings.kt",
+      "local": "vendor/pending/com/mcarplay/app/bt/Iap2Pairings.kt",
+      "sha256": "031ccef79cf95b3165911cc08b490f84e09e4cc0212c2a6e6019dd324fcb7861",
+      "local_sha256": "031ccef79cf95b3165911cc08b490f84e09e4cc0212c2a6e6019dd324fcb7861"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/bt/Iap2ReceiverMemory.kt",
+      "local": "vendor/pending/com/mcarplay/app/bt/Iap2ReceiverMemory.kt",
+      "sha256": "25f4749786904d0757f907fa00bee8f5b3ac2dce2153de3bf818f8266264e395",
+      "local_sha256": "25f4749786904d0757f907fa00bee8f5b3ac2dce2153de3bf818f8266264e395"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/bt/InboundWaitPolicy.kt",
+      "local": "vendor/pending/com/mcarplay/app/bt/InboundWaitPolicy.kt",
+      "sha256": "9ae7e1bb335fe2f4a8191d4df60f085c5d50541badcddd322cb1872c3ec2af5b",
+      "local_sha256": "9ae7e1bb335fe2f4a8191d4df60f085c5d50541badcddd322cb1872c3ec2af5b"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/bt/ManualDisconnectCooldown.kt",
+      "local": "vendor/pending/com/mcarplay/app/bt/ManualDisconnectCooldown.kt",
+      "sha256": "45a4cd79329dd89e4807265d7456d384d6dfa4964490548f69da720f09e97334",
+      "local_sha256": "45a4cd79329dd89e4807265d7456d384d6dfa4964490548f69da720f09e97334"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/bt/OutboundProbePolicy.kt",
+      "local": "vendor/pending/com/mcarplay/app/bt/OutboundProbePolicy.kt",
+      "sha256": "9cc427d13b9e861a7d73b88a1de1860518621aaa7f53f8b3d2f7b94f6e3c286a",
+      "local_sha256": "9cc427d13b9e861a7d73b88a1de1860518621aaa7f53f8b3d2f7b94f6e3c286a"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/bt/PhoneSdpListener.kt",
+      "local": "vendor/pending/com/mcarplay/app/bt/PhoneSdpListener.kt",
+      "sha256": "fe46d72a68ac18060ab2347c33ece6232d2e3007e3a67acc37e0e7c84496b6e7",
+      "local_sha256": "fe46d72a68ac18060ab2347c33ece6232d2e3007e3a67acc37e0e7c84496b6e7"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/bt/PhoneSdpRecords.kt",
+      "local": "vendor/pending/com/mcarplay/app/bt/PhoneSdpRecords.kt",
+      "sha256": "297aba36352484d23c2b9905b1b38ccd926fddf38c3bc9f16c4604cb5f91113d",
+      "local_sha256": "297aba36352484d23c2b9905b1b38ccd926fddf38c3bc9f16c4604cb5f91113d"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/bt/TargetDevicePrefs.kt",
+      "local": "vendor/pending/com/mcarplay/app/bt/TargetDevicePrefs.kt",
+      "sha256": "a2bc91a7de9fd8cb66876e73f9047dc5b98b980419b7bc2b1c1da8974b23e637",
+      "local_sha256": "a2bc91a7de9fd8cb66876e73f9047dc5b98b980419b7bc2b1c1da8974b23e637"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/net/AirPlayFeatures.kt",
+      "local": "vendor/core/com/mcarplay/app/net/AirPlayFeatures.kt",
+      "sha256": "852d1a7e9a5539e5935857f0cba79d072196275ac79d50b03f93630ee4e7bcea",
+      "local_sha256": "852d1a7e9a5539e5935857f0cba79d072196275ac79d50b03f93630ee4e7bcea"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/net/CarPlayCtrlAdvertiser.kt",
+      "local": "vendor/pending/com/mcarplay/app/net/CarPlayCtrlAdvertiser.kt",
+      "sha256": "6444acd8603171fe5d9d6e1474e35a4af0a8c3737c9823d8b35225e9b8a6b80c",
+      "local_sha256": "6444acd8603171fe5d9d6e1474e35a4af0a8c3737c9823d8b35225e9b8a6b80c"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/net/CarPlayServiceBrowser.kt",
+      "local": "vendor/pending/com/mcarplay/app/net/CarPlayServiceBrowser.kt",
+      "sha256": "6cf8584ef512026754e1b7b61325e94d46ed0b13a075409f2d236d008f395a39",
+      "local_sha256": "6cf8584ef512026754e1b7b61325e94d46ed0b13a075409f2d236d008f395a39"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/net/CarWifiJoiner.kt",
+      "local": "vendor/pending/com/mcarplay/app/net/CarWifiJoiner.kt",
+      "sha256": "c16fd872957257314a62d6f6588984c3f7d4a89164774d034bceed9857c0b349",
+      "local_sha256": "c16fd872957257314a62d6f6588984c3f7d4a89164774d034bceed9857c0b349"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/net/CarWifiLink.kt",
+      "local": "vendor/pending/com/mcarplay/app/net/CarWifiLink.kt",
+      "sha256": "0aa4245113e0364eb70b2a14eaaa567005b3e96a4f252079d45d045494c4f0eb",
+      "local_sha256": "0aa4245113e0364eb70b2a14eaaa567005b3e96a4f252079d45d045494c4f0eb"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/net/CarWifiState.kt",
+      "local": "vendor/pending/com/mcarplay/app/net/CarWifiState.kt",
+      "sha256": "4c58d86385a094d9b6626b733d83a09dbd5bcd581e20881d8dc6cb48e03d5937",
+      "local_sha256": "4c58d86385a094d9b6626b733d83a09dbd5bcd581e20881d8dc6cb48e03d5937"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/net/CtrlInviteGate.kt",
+      "local": "vendor/pending/com/mcarplay/app/net/CtrlInviteGate.kt",
+      "sha256": "1f9be1c3cdee7c280a5f450fe0ffdfb63afec4874c60659091ffabdaa496d67d",
+      "local_sha256": "1f9be1c3cdee7c280a5f450fe0ffdfb63afec4874c60659091ffabdaa496d67d"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/net/EndpointHosts.kt",
+      "local": "vendor/pending/com/mcarplay/app/net/EndpointHosts.kt",
+      "sha256": "5782e0e86a7fe7efc177d85cb82021bc529afcfca6bc749f62c8910270aca0a9",
+      "local_sha256": "5782e0e86a7fe7efc177d85cb82021bc529afcfca6bc749f62c8910270aca0a9"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/net/EndpointResolver.kt",
+      "local": "vendor/pending/com/mcarplay/app/net/EndpointResolver.kt",
+      "sha256": "90c61b98d88d0079ec3706d133069c06f875ffe070640d2321c7abc5ec281e39",
+      "local_sha256": "90c61b98d88d0079ec3706d133069c06f875ffe070640d2321c7abc5ec281e39"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/net/NetworkBinding.kt",
+      "local": "vendor/pending/com/mcarplay/app/net/NetworkBinding.kt",
+      "sha256": "9263c7e09a2ecca62b0fbbde1ef3be759b99f79acb9e6a1a37f30508a8168695",
+      "local_sha256": "9263c7e09a2ecca62b0fbbde1ef3be759b99f79acb9e6a1a37f30508a8168695"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/net/StreamingInviteReconnect.kt",
+      "local": "vendor/pending/com/mcarplay/app/net/StreamingInviteReconnect.kt",
+      "sha256": "79cd1731e31aabe1d2c09c80458f51e43f2438f48a98009fd56bef0bc2386c99",
+      "local_sha256": "79cd1731e31aabe1d2c09c80458f51e43f2438f48a98009fd56bef0bc2386c99"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/net/TcpLiveness.kt",
+      "local": "vendor/core/com/mcarplay/app/net/TcpLiveness.kt",
+      "sha256": "36332f078419fdb12f2a0b96d2aaafe8e3c0b8c278d5823e9bf04773c7ceb52a",
+      "local_sha256": "36332f078419fdb12f2a0b96d2aaafe8e3c0b8c278d5823e9bf04773c7ceb52a"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/net/WifiCarPlayConnector.kt",
+      "local": "vendor/pending/com/mcarplay/app/net/WifiCarPlayConnector.kt",
+      "sha256": "e4c64ce1f7be2767ac9096b68cfb576844f6922ec8dd8dda35f12bf4a0787df1",
+      "local_sha256": "e4c64ce1f7be2767ac9096b68cfb576844f6922ec8dd8dda35f12bf4a0787df1"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/net/WifiConnectCommand.kt",
+      "local": "vendor/pending/com/mcarplay/app/net/WifiConnectCommand.kt",
+      "sha256": "f53f58e92c47e583a879845fe8c3526068f4eca8c201beb8b66eed148891b168",
+      "local_sha256": "f53f58e92c47e583a879845fe8c3526068f4eca8c201beb8b66eed148891b168"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/net/WifiMacResolver.kt",
+      "local": "vendor/pending/com/mcarplay/app/net/WifiMacResolver.kt",
+      "sha256": "964a7888fc551ffcc044100214f89226eeb7238fc0e166f87602d2ee7c0f74cd",
+      "local_sha256": "964a7888fc551ffcc044100214f89226eeb7238fc0e166f87602d2ee7c0f74cd"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/net/WifiSavedNetworks.kt",
+      "local": "vendor/pending/com/mcarplay/app/net/WifiSavedNetworks.kt",
+      "sha256": "0b5724f7de0ca39eb77cfd4d7ea148b9b5b4dde5c12f2c93bfa551f584bd100c",
+      "local_sha256": "0b5724f7de0ca39eb77cfd4d7ea148b9b5b4dde5c12f2c93bfa551f584bd100c"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/compat/CompatibilityPrefs.kt",
+      "local": "vendor/core/com/mcarplay/app/compat/CompatibilityPrefs.kt",
+      "sha256": "fef3200f27c7b36dce453035d867902f73da52cd0d4438ebce5cb56d2d7bbcf8",
+      "local_sha256": "fef3200f27c7b36dce453035d867902f73da52cd0d4438ebce5cb56d2d7bbcf8"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/compat/ReceiverCapabilities.kt",
+      "local": "vendor/core/com/mcarplay/app/compat/ReceiverCapabilities.kt",
+      "sha256": "08d1979a09e675d777584643f4a430df692691d7e9b76caf74f469deda1d0471",
+      "local_sha256": "08d1979a09e675d777584643f4a430df692691d7e9b76caf74f469deda1d0471"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/compat/ReceiverCompatibility.kt",
+      "local": "vendor/core/com/mcarplay/app/compat/ReceiverCompatibility.kt",
+      "sha256": "fdc51b2e07ec969b7bd746724374ec7b0040e87650eb4fa5b5b0a3f7367b025f",
+      "local_sha256": "fdc51b2e07ec969b7bd746724374ec7b0040e87650eb4fa5b5b0a3f7367b025f"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/compat/ReceiverConfigurationStore.kt",
+      "local": "vendor/pending/com/mcarplay/app/compat/ReceiverConfigurationStore.kt",
+      "sha256": "6a7813bced68ba5c65305eeea709096c6dff8ad26e08cbcaf93915309ee7cbb2",
+      "local_sha256": "6a7813bced68ba5c65305eeea709096c6dff8ad26e08cbcaf93915309ee7cbb2"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/compat/ReceiverDetection.kt",
+      "local": "vendor/core/com/mcarplay/app/compat/ReceiverDetection.kt",
+      "sha256": "b205910f8aed8882f67ef3c28ef440277f244b07fa2595bb627ae2692cfa97ed",
+      "local_sha256": "b205910f8aed8882f67ef3c28ef440277f244b07fa2595bb627ae2692cfa97ed"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/compat/ReceiverDetectionRuntime.kt",
+      "local": "vendor/pending/com/mcarplay/app/compat/ReceiverDetectionRuntime.kt",
+      "sha256": "69d3b2b6b06946877f1080555ac09e8fd0eac2fc43c90e9ed2388200ed5536bc",
+      "local_sha256": "69d3b2b6b06946877f1080555ac09e8fd0eac2fc43c90e9ed2388200ed5536bc"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/compat/ReceiverProbePlan.kt",
+      "local": "vendor/pending/com/mcarplay/app/compat/ReceiverProbePlan.kt",
+      "sha256": "8a5b2a2e01c58bc15f26eb3740abe4829fe552f6059e07b0ac679c4f577dd663",
+      "local_sha256": "8a5b2a2e01c58bc15f26eb3740abe4829fe552f6059e07b0ac679c4f577dd663"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/compat/ScreenReturnStrategy.kt",
+      "local": "vendor/core/com/mcarplay/app/compat/ScreenReturnStrategy.kt",
+      "sha256": "09253fc044ecba8f49760397cac2d7c860d8ff5cfc83355d438ad5576ad4ad70",
+      "local_sha256": "09253fc044ecba8f49760397cac2d7c860d8ff5cfc83355d438ad5576ad4ad70"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/compat/VehiclePreset.kt",
+      "local": "vendor/core/com/mcarplay/app/compat/VehiclePreset.kt",
+      "sha256": "db7e806f13b7a2fafe1018c98ea8a5b7d0d35baf4184438d47311c8c22e2c337",
+      "local_sha256": "db7e806f13b7a2fafe1018c98ea8a5b7d0d35baf4184438d47311c8c22e2c337"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/audio/AacLcEncoder.kt",
+      "local": "vendor/pending/com/mcarplay/app/audio/AacLcEncoder.kt",
+      "sha256": "2f88e009b0e400551cc70e77241475152d96f230deab1a7081df1c928e343cee",
+      "local_sha256": "2f88e009b0e400551cc70e77241475152d96f230deab1a7081df1c928e343cee"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/audio/AudioChannelStarter.kt",
+      "local": "vendor/pending/com/mcarplay/app/audio/AudioChannelStarter.kt",
+      "sha256": "b00d895ddec33a5958825fe9e4fd9d5fdb574749efabd118e34221e1b9853db4",
+      "local_sha256": "b00d895ddec33a5958825fe9e4fd9d5fdb574749efabd118e34221e1b9853db4"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/audio/AudioChannelState.kt",
+      "local": "vendor/pending/com/mcarplay/app/audio/AudioChannelState.kt",
+      "sha256": "eb22eafa5bff7ffa3952eac6de9726123599c5eea29b222c831dd56c234a8aac",
+      "local_sha256": "eb22eafa5bff7ffa3952eac6de9726123599c5eea29b222c831dd56c234a8aac"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/audio/AudioDuckingMixer.kt",
+      "local": "vendor/pending/com/mcarplay/app/audio/AudioDuckingMixer.kt",
+      "sha256": "b61b865cff15c9fd9387d7c83eb42624d01c4988d09eb0cb2e034ae8e42cc7bd",
+      "local_sha256": "b61b865cff15c9fd9387d7c83eb42624d01c4988d09eb0cb2e034ae8e42cc7bd"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/audio/AudioDuckingPrefs.kt",
+      "local": "vendor/pending/com/mcarplay/app/audio/AudioDuckingPrefs.kt",
+      "sha256": "199051813fc03b3b33aac3610cf48d1c5c06fb2f1e6d8fc9d8ada4e4839a0a83",
+      "local_sha256": "199051813fc03b3b33aac3610cf48d1c5c06fb2f1e6d8fc9d8ada4e4839a0a83"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/audio/AudioProfile.kt",
+      "local": "vendor/core/com/mcarplay/app/audio/AudioProfile.kt",
+      "sha256": "655dfa19202bf7400fccdcc1d29b5a463d570056426df7b227890dbc42fed3ac",
+      "local_sha256": "655dfa19202bf7400fccdcc1d29b5a463d570056426df7b227890dbc42fed3ac"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/audio/AudioProfileMemory.kt",
+      "local": "vendor/pending/com/mcarplay/app/audio/AudioProfileMemory.kt",
+      "sha256": "e03f1c619d7ea6dffe11fbe8e9aae15119e04c6433c81765e03bd965a73e1e82",
+      "local_sha256": "e03f1c619d7ea6dffe11fbe8e9aae15119e04c6433c81765e03bd965a73e1e82"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/audio/AudioSender.kt",
+      "local": "vendor/pending/com/mcarplay/app/audio/AudioSender.kt",
+      "sha256": "560cd2389d56db81794730e3a9f08e403fcefee6dcfc3d04597167adca36eada",
+      "local_sha256": "4f991525c04a661befcb4f39888a3bf4cea068bbd616e6c03fc6b410800e995d"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/audio/AudioSyncPacket.kt",
+      "local": "vendor/core/com/mcarplay/app/audio/AudioSyncPacket.kt",
+      "sha256": "a084a5b546165d8808bb772f695885fe2bf668a4578a976742f8422cb6cf9093",
+      "local_sha256": "a084a5b546165d8808bb772f695885fe2bf668a4578a976742f8422cb6cf9093"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/audio/AudioTeardown.kt",
+      "local": "vendor/pending/com/mcarplay/app/audio/AudioTeardown.kt",
+      "sha256": "c6d61e3ef8cd728ba8b502401e26f3a57193b159d72bc9335f1cca644d721020",
+      "local_sha256": "c6d61e3ef8cd728ba8b502401e26f3a57193b159d72bc9335f1cca644d721020"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/audio/AudioTuning.kt",
+      "local": "vendor/pending/com/mcarplay/app/audio/AudioTuning.kt",
+      "sha256": "fd15bdaf80b28f1e229956af83a2d64f2f217b1466951b5d2555a3a742ef428a",
+      "local_sha256": "fd15bdaf80b28f1e229956af83a2d64f2f217b1466951b5d2555a3a742ef428a"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/audio/CarLifeAudioBridge.kt",
+      "local": "vendor/pending/com/mcarplay/app/audio/CarLifeAudioBridge.kt",
+      "sha256": "1f7a0b858915fb13a0255c8522f8ef23e536200978a1495b62f9dbc533e7b0b5",
+      "local_sha256": "1f7a0b858915fb13a0255c8522f8ef23e536200978a1495b62f9dbc533e7b0b5"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/audio/ExternalAudioPacer.kt",
+      "local": "vendor/core/com/mcarplay/app/audio/ExternalAudioPacer.kt",
+      "sha256": "a652f997340ae6b94cd98681aac42b6a8b7d53dbcdedadc12f9aad8b33cbd6c7",
+      "local_sha256": "a652f997340ae6b94cd98681aac42b6a8b7d53dbcdedadc12f9aad8b33cbd6c7"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/audio/NavigationAudioMixer.kt",
+      "local": "vendor/pending/com/mcarplay/app/audio/NavigationAudioMixer.kt",
+      "sha256": "e95eee04032e1e359cd8cdc02a8c03fccb8a9a219373bfcba8a5e0b05ce81936",
+      "local_sha256": "e95eee04032e1e359cd8cdc02a8c03fccb8a9a219373bfcba8a5e0b05ce81936"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/audio/NavigationAudioPipe.kt",
+      "local": "vendor/pending/com/mcarplay/app/audio/NavigationAudioPipe.kt",
+      "sha256": "de1787eef31655fa1db956b60b469f8d190da1d4c620d18db940de3d7078750a",
+      "local_sha256": "de1787eef31655fa1db956b60b469f8d190da1d4c620d18db940de3d7078750a"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/audio/NavigationCaptureHealth.kt",
+      "local": "vendor/pending/com/mcarplay/app/audio/NavigationCaptureHealth.kt",
+      "sha256": "fe08c2079887ba6f5f80d6e1df02284d1c11ed62a04120b5351f5b0982229668",
+      "local_sha256": "fe08c2079887ba6f5f80d6e1df02284d1c11ed62a04120b5351f5b0982229668"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/audio/PcmResampler.kt",
+      "local": "vendor/pending/com/mcarplay/app/audio/PcmResampler.kt",
+      "sha256": "ab4e8037afbede210f3fdbd3a48bd085b285b025e75ba47d54d06f5968d953dd",
+      "local_sha256": "ab4e8037afbede210f3fdbd3a48bd085b285b025e75ba47d54d06f5968d953dd"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/audio/UdpSendGate.kt",
+      "local": "vendor/core/com/mcarplay/app/audio/UdpSendGate.kt",
+      "sha256": "f72a097539123128b22562134f0f7f9579e201fd332b26165f392ff94e4ff883",
+      "local_sha256": "f72a097539123128b22562134f0f7f9579e201fd332b26165f392ff94e4ff883"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/video/CarWithTranscoder.kt",
+      "local": "vendor/core/com/mcarplay/app/video/CarWithTranscoder.kt",
+      "sha256": "e1eda20b50aadb0918a780475fece7cc311fbb13f70aa018edffa6eb588304b9",
+      "local_sha256": "e1eda20b50aadb0918a780475fece7cc311fbb13f70aa018edffa6eb588304b9"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/video/EncoderCapability.kt",
+      "local": "vendor/core/com/mcarplay/app/video/EncoderCapability.kt",
+      "sha256": "45a2a6a5f586de4671c8b964c727ed3fb82233e6a01633cbfdb8c3368d908fd4",
+      "local_sha256": "50b00f600e213270e8f938183cfdb3b25dc0b268e8f97ff47eb89ddf751a4eca"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/video/EncoderFormatPlan.kt",
+      "local": "vendor/core/com/mcarplay/app/video/EncoderFormatPlan.kt",
+      "sha256": "993f419c11cd49837ed5db450b38811f711782c4799e562f6800c176590b68f8",
+      "local_sha256": "993f419c11cd49837ed5db450b38811f711782c4799e562f6800c176590b68f8"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/video/EncoderFormatPolicy.kt",
+      "local": "vendor/core/com/mcarplay/app/video/EncoderFormatPolicy.kt",
+      "sha256": "23a42d637da62e69c53a1a47a173b5192ece598805c293e9b1f8c7f1d0ed2b7b",
+      "local_sha256": "23a42d637da62e69c53a1a47a173b5192ece598805c293e9b1f8c7f1d0ed2b7b"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/video/ExternalVideoSource.kt",
+      "local": "vendor/core/com/mcarplay/app/video/ExternalVideoSource.kt",
+      "sha256": "aea2a79b450a532aa9c73f0b3abbf7bdbcb29e9d2da6994ee2ed98b532fa4b64",
+      "local_sha256": "aea2a79b450a532aa9c73f0b3abbf7bdbcb29e9d2da6994ee2ed98b532fa4b64"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/video/OverflowKeyFrameRecovery.kt",
+      "local": "vendor/core/com/mcarplay/app/video/OverflowKeyFrameRecovery.kt",
+      "sha256": "a609168d5e2165e87f9547dbac2fd4edc6f5a5ed133220f91905ce7a844464a3",
+      "local_sha256": "a609168d5e2165e87f9547dbac2fd4edc6f5a5ed133220f91905ce7a844464a3"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/video/PassthroughFrameQueue.kt",
+      "local": "vendor/core/com/mcarplay/app/video/PassthroughFrameQueue.kt",
+      "sha256": "07abc30bd61f44c5218a54eba6dd9143600e338c7b048136e6dfb1ce2c1cc4f0",
+      "local_sha256": "07abc30bd61f44c5218a54eba6dd9143600e338c7b048136e6dfb1ce2c1cc4f0"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/video/PassthroughStreamStats.kt",
+      "local": "vendor/core/com/mcarplay/app/video/PassthroughStreamStats.kt",
+      "sha256": "d8cb9eac4e0a874cdf92f03b5db7d345ce4b9dbb16134f2ad204d76d189c94a1",
+      "local_sha256": "d8cb9eac4e0a874cdf92f03b5db7d345ce4b9dbb16134f2ad204d76d189c94a1"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/video/ScreenOutputGate.kt",
+      "local": "vendor/core/com/mcarplay/app/video/ScreenOutputGate.kt",
+      "sha256": "ab8b7844c957f2d5ac6336eea746636b89b1f15aef90feef2ca90dc3b91fbd0a",
+      "local_sha256": "ab8b7844c957f2d5ac6336eea746636b89b1f15aef90feef2ca90dc3b91fbd0a"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/video/TranscodePolicy.kt",
+      "local": "vendor/core/com/mcarplay/app/video/TranscodePolicy.kt",
+      "sha256": "20a809c98c3a7ad6b154342fc9b0ec54896672256ddf3e3229d2af13eb7e841f",
+      "local_sha256": "20a809c98c3a7ad6b154342fc9b0ec54896672256ddf3e3229d2af13eb7e841f"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/video/VideoCanvasState.kt",
+      "local": "vendor/core/com/mcarplay/app/video/VideoCanvasState.kt",
+      "sha256": "640ace099e992bd58c5f6d7d1e35722c0d24680b418aaf28dcf197e989bb0edd",
+      "local_sha256": "640ace099e992bd58c5f6d7d1e35722c0d24680b418aaf28dcf197e989bb0edd"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/video/VideoEndNotification.kt",
+      "local": "vendor/core/com/mcarplay/app/video/VideoEndNotification.kt",
+      "sha256": "6b853b57d07b7ea669e2863542ab9a3e43a8aad55c1b9e2424c1b08208b5aeaf",
+      "local_sha256": "6b853b57d07b7ea669e2863542ab9a3e43a8aad55c1b9e2424c1b08208b5aeaf"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/video/VideoOutputHealth.kt",
+      "local": "vendor/core/com/mcarplay/app/video/VideoOutputHealth.kt",
+      "sha256": "181de894ef80b4013b993b592c4e5442676cdb701d4920f4391e4ab5fcf88ed4",
+      "local_sha256": "181de894ef80b4013b993b592c4e5442676cdb701d4920f4391e4ab5fcf88ed4"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/video/VideoSender.kt",
+      "local": "vendor/core/com/mcarplay/app/video/VideoSender.kt",
+      "sha256": "54c801c1fabfa030995add0f81bc69df104f47a05d5b9c1c9a7bc7f7ecba6680",
+      "local_sha256": "3c4a1391d19f90aa337caf703f494f7f37cc7bda7f7cafb8b2d77677c0eeded4"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/input/ConsumerKeys.kt",
+      "local": "vendor/core/com/mcarplay/app/input/ConsumerKeys.kt",
+      "sha256": "aa2654e13d58353e05fc121bc48052008d599d242e7e4c20786b8499059c24ee",
+      "local_sha256": "aa2654e13d58353e05fc121bc48052008d599d242e7e4c20786b8499059c24ee"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/input/HidNavigation.kt",
+      "local": "vendor/core/com/mcarplay/app/input/HidNavigation.kt",
+      "sha256": "c865a4dfd2638f26f9dbbbaca80b59938f847af227c8da53c5c7472fc46d259c",
+      "local_sha256": "c865a4dfd2638f26f9dbbbaca80b59938f847af227c8da53c5c7472fc46d259c"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/input/MediaKeyEdge.kt",
+      "local": "vendor/core/com/mcarplay/app/input/MediaKeyEdge.kt",
+      "sha256": "8b4c4e77c46b73204bb93fbf32ca3c9a1481873476e1dd173c6d42e019edf624",
+      "local_sha256": "8b4c4e77c46b73204bb93fbf32ca3c9a1481873476e1dd173c6d42e019edf624"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/input/SiriButtonEdge.kt",
+      "local": "vendor/core/com/mcarplay/app/input/SiriButtonEdge.kt",
+      "sha256": "f6b1d7f5a7a0df41e9aaec90cc0fc1a0e42b7672828de5c3c0dbf73dd06dede8",
+      "local_sha256": "f6b1d7f5a7a0df41e9aaec90cc0fc1a0e42b7672828de5c3c0dbf73dd06dede8"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/input/TouchReports.kt",
+      "local": "vendor/core/com/mcarplay/app/input/TouchReports.kt",
+      "sha256": "2903a6d9286a341b8a302d06f819ff5e1faf062155a5f03a66d7843c133bfd6b",
+      "local_sha256": "2903a6d9286a341b8a302d06f819ff5e1faf062155a5f03a66d7843c133bfd6b"
+    },
+    {
+      "upstream": "app/src/test/java/com/mcarplay/app/airplay/BinaryPlistTest.kt",
+      "local": "vendor/test/com/mcarplay/app/airplay/BinaryPlistTest.kt",
+      "sha256": "f1a9c1cbe99c4c9ec36f21a157912aea8dd1676f638def74ef41268efa1a3a3a",
+      "local_sha256": "f1a9c1cbe99c4c9ec36f21a157912aea8dd1676f638def74ef41268efa1a3a3a"
+    },
+    {
+      "upstream": "app/src/test/java/com/mcarplay/app/airplay/BplistExtendedLengthTest.kt",
+      "local": "vendor/test/com/mcarplay/app/airplay/BplistExtendedLengthTest.kt",
+      "sha256": "d9dce27bc17531f7ff76f67e7cb0ae01af9c567b00d9fce9759f78f6c0a234af",
+      "local_sha256": "d9dce27bc17531f7ff76f67e7cb0ae01af9c567b00d9fce9759f78f6c0a234af"
+    },
+    {
+      "upstream": "app/src/test/java/com/mcarplay/app/airplay/ControlCipherTest.kt",
+      "local": "vendor/pending-test/com/mcarplay/app/airplay/ControlCipherTest.kt",
+      "sha256": "a24ac43d794a7065d7b3bf9c62fe5d7567829fee4aced854f2ec34b2b074027a",
+      "local_sha256": "a24ac43d794a7065d7b3bf9c62fe5d7567829fee4aced854f2ec34b2b074027a"
+    },
+    {
+      "upstream": "app/src/test/java/com/mcarplay/app/airplay/PairingRejectionTest.kt",
+      "local": "vendor/pending-test/com/mcarplay/app/airplay/PairingRejectionTest.kt",
+      "sha256": "a9d1d4c2217fbfb9d1e29391cc05d3087323d54d96a52d6a62467d1a801bd637",
+      "local_sha256": "a9d1d4c2217fbfb9d1e29391cc05d3087323d54d96a52d6a62467d1a801bd637"
+    },
+    {
+      "upstream": "app/src/test/java/com/mcarplay/app/airplay/PlistShapeTest.kt",
+      "local": "vendor/test/com/mcarplay/app/airplay/PlistShapeTest.kt",
+      "sha256": "30a3310c8f166ebdc40cfde4772767e21fdd9fbd63553bf9dbb92477da0b70d4",
+      "local_sha256": "30a3310c8f166ebdc40cfde4772767e21fdd9fbd63553bf9dbb92477da0b70d4"
+    },
+    {
+      "upstream": "app/src/test/java/com/mcarplay/app/airplay/RtspFramerTest.kt",
+      "local": "vendor/pending-test/com/mcarplay/app/airplay/RtspFramerTest.kt",
+      "sha256": "d2588e5bf2ad2f79cd1522544bcec506ae788503b59ce886e141b632362fd99a",
+      "local_sha256": "d2588e5bf2ad2f79cd1522544bcec506ae788503b59ce886e141b632362fd99a"
+    },
+    {
+      "upstream": "app/src/test/java/com/mcarplay/app/airplay/StreamFrameCipherTest.kt",
+      "local": "vendor/pending-test/com/mcarplay/app/airplay/StreamFrameCipherTest.kt",
+      "sha256": "0b4bf32463b705a682957b882364a1b7ee6f0fd5d45db6173a05cd8d02e98690",
+      "local_sha256": "0b4bf32463b705a682957b882364a1b7ee6f0fd5d45db6173a05cd8d02e98690"
+    },
+    {
+      "upstream": "app/src/test/java/com/mcarplay/app/iap2/Iap2CodecsTest.kt",
+      "local": "vendor/test/com/mcarplay/app/iap2/Iap2CodecsTest.kt",
+      "sha256": "74ad8764e2ebbedeb22a8416b34172feec4149f1701c371a6c88e7b9d3dc420b",
+      "local_sha256": "74ad8764e2ebbedeb22a8416b34172feec4149f1701c371a6c88e7b9d3dc420b"
+    },
+    {
+      "upstream": "app/src/test/java/com/mcarplay/app/iap2/Iap2LinkEngineTest.kt",
+      "local": "vendor/test/com/mcarplay/app/iap2/Iap2LinkEngineTest.kt",
+      "sha256": "f1de1aca9660d14f4bf83968fa6053dfb4fcebe1d939f3f057ffb474e4222b77",
+      "local_sha256": "f1de1aca9660d14f4bf83968fa6053dfb4fcebe1d939f3f057ffb474e4222b77"
+    },
+    {
+      "upstream": "app/src/test/java/com/mcarplay/app/iap2/Iap2MessageIdsTest.kt",
+      "local": "vendor/test/com/mcarplay/app/iap2/Iap2MessageIdsTest.kt",
+      "sha256": "bd9458b77ea3aef9d3a37d18d1007203b9e5a6ded8646ed3a8f5f03da1f11e9e",
+      "local_sha256": "7caac586a6359f458486073751ce0bd1561c22775e1d80f66432ff5afd894ed5"
+    },
+    {
+      "upstream": "LICENSE",
+      "local": "vendor/LICENSE",
+      "sha256": "fc67281fb677904111076ed4f5017ab77dd90228b15960b0a347c551fd4ea311",
+      "local_sha256": "fc67281fb677904111076ed4f5017ab77dd90228b15960b0a347c551fd4ea311"
+    },
+    {
+      "upstream": "NOTICE",
+      "local": "vendor/NOTICE",
+      "sha256": "380baa24c888d678c887626f4159873c483a8db3e8058a78d68cd5b3e3cc204b",
+      "local_sha256": "380baa24c888d678c887626f4159873c483a8db3e8058a78d68cd5b3e3cc204b"
+    },
+    {
+      "upstream": "THIRD_PARTY_NOTICES.md",
+      "local": "vendor/THIRD_PARTY_NOTICES.md",
+      "sha256": "a04d333094cf1de7dfc6639d4be75761f08b2ee2116856e2d5ca9bbd88f9b35d",
+      "local_sha256": "a04d333094cf1de7dfc6639d4be75761f08b2ee2116856e2d5ca9bbd88f9b35d"
+    },
+    {
+      "upstream": "docs/licenses/Apache-2.0.txt",
+      "local": "vendor/docs/licenses/Apache-2.0.txt",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "local_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "upstream": "docs/licenses/Bouncy-Castle.txt",
+      "local": "vendor/docs/licenses/Bouncy-Castle.txt",
+      "sha256": "5ec67b8958609634669eb2936ae063910d74856fa067ae22396b2724b34e7634",
+      "local_sha256": "5ec67b8958609634669eb2936ae063910d74856fa067ae22396b2724b34e7634"
+    },
+    {
+      "upstream": "docs/licenses/CarDeck-MIT.txt",
+      "local": "vendor/docs/licenses/CarDeck-MIT.txt",
+      "sha256": "fc67281fb677904111076ed4f5017ab77dd90228b15960b0a347c551fd4ea311",
+      "local_sha256": "fc67281fb677904111076ed4f5017ab77dd90228b15960b0a347c551fd4ea311"
+    },
+    {
+      "upstream": "docs/licenses/JSON-java-Public-Domain.txt",
+      "local": "vendor/docs/licenses/JSON-java-Public-Domain.txt",
+      "sha256": "86cc84f1773e3318ba26fd61b3ae508a167df38b361695e105f6e499e7a2736f",
+      "local_sha256": "86cc84f1773e3318ba26fd61b3ae508a167df38b361695e105f6e499e7a2736f"
+    },
+    {
+      "upstream": "docs/licenses/JUnit-EPL-1.0.txt",
+      "local": "vendor/docs/licenses/JUnit-EPL-1.0.txt",
+      "sha256": "9648bb2891b9813970bddb68d4be8a5e6ec8280d0180a53dfb29236b579c55bb",
+      "local_sha256": "9648bb2891b9813970bddb68d4be8a5e6ec8280d0180a53dfb29236b579c55bb"
+    },
+    {
+      "upstream": "docs/licenses/SLF4J-MIT.txt",
+      "local": "vendor/docs/licenses/SLF4J-MIT.txt",
+      "sha256": "226597f6ed1ff28910719f4c03264ec30d9c7e8636094649763c0166f6a02dcc",
+      "local_sha256": "226597f6ed1ff28910719f4c03264ec30d9c7e8636094649763c0166f6a02dcc"
+    },
+    {
+      "upstream": "docs/licenses/Shizuku-API-MIT.txt",
+      "local": "vendor/docs/licenses/Shizuku-API-MIT.txt",
+      "sha256": "64870037f294b6f2b75c8ebe77cc0702acb3b64f86b4b0e58bf8558525303686",
+      "local_sha256": "64870037f294b6f2b75c8ebe77cc0702acb3b64f86b4b0e58bf8558525303686"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/diagnostics/ConnectionMilestone.kt",
+      "local": "vendor/core/com/mcarplay/app/diagnostics/ConnectionMilestone.kt",
+      "sha256": "3aa626f6063306370a09427e3393e3ab7f81138c6dbfd11002065b9cc96a7d58",
+      "local_sha256": "3aa626f6063306370a09427e3393e3ab7f81138c6dbfd11002065b9cc96a7d58"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/diagnostics/ConnectionTimeline.kt",
+      "local": "vendor/core/com/mcarplay/app/diagnostics/ConnectionTimeline.kt",
+      "sha256": "64359c04c01112a689c0c4dec6ffa51d74c9276048b2bf0ccb37c5243b6690eb",
+      "local_sha256": "64359c04c01112a689c0c4dec6ffa51d74c9276048b2bf0ccb37c5243b6690eb"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/diagnostics/DiagnosticRedactor.kt",
+      "local": "vendor/core/com/mcarplay/app/diagnostics/DiagnosticRedactor.kt",
+      "sha256": "af8db12377c24fe14ab66ce6287e181464a7f88ecaee0fdfea546e57c0d2eca7",
+      "local_sha256": "af8db12377c24fe14ab66ce6287e181464a7f88ecaee0fdfea546e57c0d2eca7"
+    },
+    {
+      "upstream": "app/src/main/java/com/mcarplay/app/carlife/CarLifeVideoParser.kt",
+      "local": "vendor/core/com/mcarplay/app/carlife/CarLifeVideoParser.kt",
+      "sha256": "651d3d87280877faa73f652e877d9700cd3fb156c5d87a7147de93b525e39fc9",
+      "local_sha256": "651d3d87280877faa73f652e877d9700cd3fb156c5d87a7147de93b525e39fc9"
+    },
+    {
+      "upstream": "app/src/test/java/com/mcarplay/app/video/VideoKeepAliveFrameTest.kt",
+      "local": "vendor/test/com/mcarplay/app/video/VideoKeepAliveFrameTest.kt",
+      "sha256": "c0d1836ae17ecfbae1f914bd70868224498910c87d5580bd4446db7385680f2c",
+      "local_sha256": "c0d1836ae17ecfbae1f914bd70868224498910c87d5580bd4446db7385680f2c"
+    },
+    {
+      "upstream": "app/src/test/java/com/mcarplay/app/video/VideoPassthroughQueueTest.kt",
+      "local": "vendor/test/com/mcarplay/app/video/VideoPassthroughQueueTest.kt",
+      "sha256": "a4bbf193388a7d799991ea442f35af16f100ecbfa0ca792de1f348c5f33e490a",
+      "local_sha256": "a4bbf193388a7d799991ea442f35af16f100ecbfa0ca792de1f348c5f33e490a"
+    },
+    {
+      "upstream": "app/src/test/java/com/mcarplay/app/video/PassthroughFrameQueueTest.kt",
+      "local": "vendor/test/com/mcarplay/app/video/PassthroughFrameQueueTest.kt",
+      "sha256": "5c516cf23caaf1e09d8a4dd0e21f85d76cbf04e1d6057a19288b19054f6a8b62",
+      "local_sha256": "5c516cf23caaf1e09d8a4dd0e21f85d76cbf04e1d6057a19288b19054f6a8b62"
+    },
+    {
+      "upstream": "app/src/test/java/com/mcarplay/app/video/VideoFrameTimestampTest.kt",
+      "local": "vendor/test/com/mcarplay/app/video/VideoFrameTimestampTest.kt",
+      "sha256": "3feed81b94bedb00dc29de515a69a6577ddb58ce3f689332042c4e80ade88d98",
+      "local_sha256": "3feed81b94bedb00dc29de515a69a6577ddb58ce3f689332042c4e80ade88d98"
+    },
+    {
+      "upstream": "app/src/test/java/com/mcarplay/app/video/ScreenOutputGateTest.kt",
+      "local": "vendor/test/com/mcarplay/app/video/ScreenOutputGateTest.kt",
+      "sha256": "82ecaa7c84ea4271830398e8b34609bf40e18308726f08efabe8c8ca3ec34cac",
+      "local_sha256": "82ecaa7c84ea4271830398e8b34609bf40e18308726f08efabe8c8ca3ec34cac"
+    },
+    {
+      "upstream": "app/src/test/java/com/mcarplay/app/video/VideoCanvasStateTest.kt",
+      "local": "vendor/test/com/mcarplay/app/video/VideoCanvasStateTest.kt",
+      "sha256": "3baa5398771bae1b4d01b4f73b16217fb030ff3a8d1a112af7eb29ac850af92e",
+      "local_sha256": "3baa5398771bae1b4d01b4f73b16217fb030ff3a8d1a112af7eb29ac850af92e"
+    },
+    {
+      "upstream": "app/src/test/java/com/mcarplay/app/video/OverflowKeyFrameRecoveryTest.kt",
+      "local": "vendor/test/com/mcarplay/app/video/OverflowKeyFrameRecoveryTest.kt",
+      "sha256": "361cf9d6c2b146a10ba53ea179ddc90a1d3ad6e15040a8acaea0c284f25e3847",
+      "local_sha256": "361cf9d6c2b146a10ba53ea179ddc90a1d3ad6e15040a8acaea0c284f25e3847"
+    },
+    {
+      "upstream": "app/src/test/java/com/mcarplay/app/video/VideoEndNotificationTest.kt",
+      "local": "vendor/pending-test/com/mcarplay/app/video/VideoEndNotificationTest.kt",
+      "sha256": "6abdd9ec91f884cd8d1a6ed37db978c4cdc721be4f82d3a9d46586859370c47f",
+      "local_sha256": "6abdd9ec91f884cd8d1a6ed37db978c4cdc721be4f82d3a9d46586859370c47f"
+    },
+    {
+      "upstream": "app/src/test/java/com/mcarplay/app/video/VideoOutputHealthTest.kt",
+      "local": "vendor/test/com/mcarplay/app/video/VideoOutputHealthTest.kt",
+      "sha256": "d77595df666c756812e742edaa42c87cee0ade58f0e79c426ad0f1e703315cbf",
+      "local_sha256": "d77595df666c756812e742edaa42c87cee0ade58f0e79c426ad0f1e703315cbf"
+    },
+    {
+      "upstream": "app/src/test/java/com/mcarplay/app/input/TouchReportsTest.kt",
+      "local": "vendor/test/com/mcarplay/app/input/TouchReportsTest.kt",
+      "sha256": "440f177601ce98b8b9daafc0036f6c64298c050c33d46f6a0566af95c0b4f0b7",
+      "local_sha256": "440f177601ce98b8b9daafc0036f6c64298c050c33d46f6a0566af95c0b4f0b7"
+    },
+    {
+      "upstream": "app/src/test/java/com/mcarplay/app/input/ConsumerKeysTest.kt",
+      "local": "vendor/test/com/mcarplay/app/input/ConsumerKeysTest.kt",
+      "sha256": "c14ada66b6ba4f9c99a4fb487ac90ced430a2ea8d3537fafa90b39ea124e6382",
+      "local_sha256": "c14ada66b6ba4f9c99a4fb487ac90ced430a2ea8d3537fafa90b39ea124e6382"
+    },
+    {
+      "upstream": "app/src/test/java/com/mcarplay/app/input/HidNavigationTest.kt",
+      "local": "vendor/test/com/mcarplay/app/input/HidNavigationTest.kt",
+      "sha256": "e1fbdbbd65ea0516a9ffcf2451f1027a163a16fc9d0255f2196424770682042c",
+      "local_sha256": "e1fbdbbd65ea0516a9ffcf2451f1027a163a16fc9d0255f2196424770682042c"
+    },
+    {
+      "upstream": "app/src/test/java/com/mcarplay/app/input/MediaKeyEdgeTest.kt",
+      "local": "vendor/test/com/mcarplay/app/input/MediaKeyEdgeTest.kt",
+      "sha256": "61b4fd04ff5fb1a952b9f1f66e4e0716dc04945912e8c6df9dab1b7eb1209090",
+      "local_sha256": "61b4fd04ff5fb1a952b9f1f66e4e0716dc04945912e8c6df9dab1b7eb1209090"
+    },
+    {
+      "upstream": "app/src/test/java/com/mcarplay/app/input/SiriButtonEdgeTest.kt",
+      "local": "vendor/test/com/mcarplay/app/input/SiriButtonEdgeTest.kt",
+      "sha256": "acceadcb4518ff9355acb90dfbff4486a04d2641a5bcfa6e56aa2fc2b2a9f371",
+      "local_sha256": "acceadcb4518ff9355acb90dfbff4486a04d2641a5bcfa6e56aa2fc2b2a9f371"
+    },
+    {
+      "upstream": "app/src/test/java/com/mcarplay/app/audio/ExternalAudioPacerTest.kt",
+      "local": "vendor/pending-test/com/mcarplay/app/audio/ExternalAudioPacerTest.kt",
+      "sha256": "0118c7a797823faeeab8ef0c6f7284811edb9a433cb4cb7831b987ca6df0998a",
+      "local_sha256": "0118c7a797823faeeab8ef0c6f7284811edb9a433cb4cb7831b987ca6df0998a"
+    },
+    {
+      "upstream": "app/src/test/java/com/mcarplay/app/audio/UdpSendGateTest.kt",
+      "local": "vendor/test/com/mcarplay/app/audio/UdpSendGateTest.kt",
+      "sha256": "d69c2da8e9998daf9b3720f0c9abe982f0a01b5ac6ee0af48db923e65b2ad826",
+      "local_sha256": "d69c2da8e9998daf9b3720f0c9abe982f0a01b5ac6ee0af48db923e65b2ad826"
+    },
+    {
+      "upstream": "app/src/test/java/com/mcarplay/app/airplay/TimingServerTest.kt",
+      "local": "vendor/test/com/mcarplay/app/airplay/TimingServerTest.kt",
+      "sha256": "ee70821855e938308b47bb43b1663bb5a07d111023e8ace2fa96a601edbdc74e",
+      "local_sha256": "ee70821855e938308b47bb43b1663bb5a07d111023e8ace2fa96a601edbdc74e"
+    },
+    {
+      "upstream": "app/src/test/java/com/mcarplay/app/airplay/ClockOffsetTrackerTest.kt",
+      "local": "vendor/test/com/mcarplay/app/airplay/ClockOffsetTrackerTest.kt",
+      "sha256": "400026b03f1576a9d55a5db11f586e861b9bd22955bde0f965501a95abf790ea",
+      "local_sha256": "400026b03f1576a9d55a5db11f586e861b9bd22955bde0f965501a95abf790ea"
+    }
+  ]
+}

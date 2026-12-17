@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="labs_link_hint">提前体验投屏、解码与有线桌面功能</string>
+    <string name="labs_link_to">前往实验室</string>
+    <string name="labs_cast_link_hint">USB 网络共享、AV1 和 Moonlight</string>
+    <string name="labs_intro">按需启用实验功能</string>
+    <string name="labs_scope">这些是当前设备的实验设置，不随配置槽位切换。投屏传输和低延迟策略仍自动选择，普通投屏和画质设置不变。</string>
+    <string name="labs_cast">投屏与解码</string>
+    <string name="labs_external">有线桌面与输入</string>
+    <string name="labs_usb">USB 网络共享直连</string>
+    <string name="labs_usb_hint">使用系统 USB 网络共享发现设备，无需 ADB。开启后立即显示直连入口；关闭会停止本机正在运行的 USB 专用共享。</string>
+    <string name="labs_av1">优先 AV1 接收</string>
+    <string name="labs_av1_hint">仅影响本机接收投屏，两端需支持硬件编解码。重新连接后生效。</string>
+    <string name="labs_av1_unavailable">未发现可用的 AV1 硬件解码器，常规解码不受影响。</string>
+    <string name="labs_moonlight">Moonlight 串流</string>
+    <string name="labs_moonlight_hint">在手机主屏启动局域网 DeX 发送服务。配对在插件中心完成，不改变普通无线投屏。关闭会结束 Moonlight 串流。</string>
+    <string name="labs_moonlight_unavailable">服务暂不可用，请确认 Moonlight 插件已安装且引擎已连接。</string>
+    <string name="labs_moonlight_phone">请在手机主屏启用服务和批准配对。</string>
+    <string name="labs_moonlight_busy">本机正在接收投屏，请先结束接收。</string>
+    <string name="labs_moonlight_manage">打开插件中心</string>
+    <string name="labs_gestures">外接屏导航手势</string>
+    <string name="labs_gestures_hint">只影响有线直连扩展屏，立即生效。边缘内滑返回；底部上滑回桌面、停留打开总览，横滑切换窗口。</string>
+    <string name="labs_edge_width">边缘触发宽度 · %1$d dp</string>
+    <string name="labs_edge_hint">宽度越小，留白越少，但更难触发。默认 8 dp。</string>
+    <string name="labs_edge_reset">恢复默认宽度</string>
+    <string name="labs_four_fingers">四指下滑退出全屏</string>
+    <string name="labs_four_fingers_hint">恢复原窗口，不关闭应用。可能与应用内手势冲突。</string>
+    <string name="labs_peripheral">原生外设路由</string>
+    <string name="labs_peripheral_hint">在 DeX 会话中尝试由系统绑定笔和触控。退出桌面解除关联，重启引擎后恢复关闭。</string>
+    <string name="labs_peripheral_offline">连接引擎后可使用。</string>
+    <string name="labs_peripheral_global">请先在 DeX「键盘、鼠标与外设」关闭外接桌面全局绑定。</string>
+    <string name="labs_peripheral_recovery">有外设尚未确认恢复。可重连外设或重启引擎。</string>
+    <string name="labs_peripheral_failed">未能切换绑定，请检查系统和引擎支持。</string>
+    <string name="labs_peripheral_changing">正在切换关联 · 已验证 %1$d 个</string>
+    <string name="labs_peripheral_active">已验证 %1$d 个 · 失败或待重试 %2$d 个</string>
+    <string name="labs_host_target">本机／系统默认</string>
+    <string name="labs_external_target">外接桌面</string>
+    <string name="labs_pen_target">数位笔目标屏</string>
+    <string name="labs_touch_target">触控屏目标屏</string>
+    <string name="labs_peripheral_targets_hint">不改变键盘和手柄路由。共用同一 HID 接口的设备优先使用数位笔目标。</string>
+    <string name="labs_restore">恢复实验偏好默认值</string>
+    <string name="labs_restore_hint">仅恢复已保存的实验选项；Moonlight 和外设绑定可通过各自的开关结束。</string>
+    <string name="labs_restore_confirmation">关闭 USB 网络共享、AV1、外接屏导航手势和四指退出，并恢复手势宽度。若 USB 专用共享正在运行，它会停止。当前槽位、布局、配对及其他设置不变。</string>
+    <string name="labs_restore_confirm">确认恢复实验偏好</string>
+    <string name="labs_av1_saved_unavailable">已保留此前开启的选项，但没有可用的 AV1 硬件解码器。目前使用常规解码，可在此关闭。</string>
+</resources>

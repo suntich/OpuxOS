@@ -1,0 +1,448 @@
+package io.github.lengsukq.opaldesk
+
+import android.Manifest
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.view.KeyEvent
+import android.widget.Toast
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.core.view.WindowCompat
+import androidx.lifecycle.lifecycleScope
+import io.github.lengsukq.opaldesk.adb.ShizukuBootstrap
+import io.github.lengsukq.opaldesk.cast.OpalPeerCastMutex
+import io.github.lengsukq.opaldesk.cast.OpalPeerDiscovery
+import io.github.lengsukq.opaldesk.cast.PeerCastViewerActivity
+import io.github.lengsukq.opaldesk.diagnostics.OpalLogStore
+import io.github.lengsukq.opaldesk.external.ExternalDisplayTransport
+import io.github.lengsukq.opaldesk.external.ExternalTrackpadBridge
+import io.github.lengsukq.opaldesk.external.ExternalTrackpadLauncher
+import io.github.lengsukq.opaldesk.prefs.homeModeForNextLaunch
+import io.github.lengsukq.opaldesk.prefs.AppPrefs
+import io.github.lengsukq.opaldesk.prefs.OpalLocalePolicy
+import io.github.lengsukq.opaldesk.service.QuickEntryPolicy
+import io.github.lengsukq.opaldesk.wallpaper.WallpaperPickerHandler
+import io.github.lengsukq.opaldesk.ui.OpalPalette
+import io.github.lengsukq.opaldesk.ui.OpalSpotlightController
+import io.github.lengsukq.opaldesk.ui.OpalTheme
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import io.github.lengsukq.opaldesk.ui.packText
+import io.github.lengsukq.opaldesk.l10n.packString
+
+/**
+ * OpalDesk v1.0.0 macOS Liquid Glass Control Console.
+ *
+ * Unifies:
+ * 1. On-device Local DeX Workstation ([DesktopActivity])
+ * 2. USB-C / HDMI Full-Bleed External Monitor & Precision Trackpad ([ExternalDesktopActivity])
+ * 3. MacOS OpalCast v1.1 USB + Wi-Fi TLS Remote Streaming
+ * 4. Display Resolution / EDID Refresh Rate / FPS / DPI / Auto-Adapt & Engine Pool Tuning
+ */
+class MainActivity : ComponentActivity() {
+    companion object {
+        const val EXTRA_FROM_DESKTOP = "from_desktop"
+        const val EXTRA_BYPASS_AUTO_ENTER_DEX = "bypass_auto_enter_dex"
+        const val EXTRA_OPEN_ACTIVATION = "open_activation"
+        const val EXTRA_FOCUS_TAB = "focus_tab"
+        const val EXTRA_FOCUS_SECTION_KEY = "focus_section_key"
+
+        fun createLaunchIntent(
+            ctx: Context,
+            fromDesktop: Boolean = false,
+            bypassAutoEnterDex: Boolean = false,
+            openActivation: Boolean = false,
+            focusTab: Int = -1,
+            focusSectionKey: String? = null,
+        ): Intent = Intent(ctx, MainActivity::class.java).apply {
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+            if (fromDesktop) putExtra(EXTRA_FROM_DESKTOP, true)
+            if (bypassAutoEnterDex) putExtra(EXTRA_BYPASS_AUTO_ENTER_DEX, true)
+            if (openActivation) putExtra(EXTRA_OPEN_ACTIVATION, true)
+            if (focusTab in 0..4) putExtra(EXTRA_FOCUS_TAB, focusTab)
+            if (!focusSectionKey.isNullOrBlank()) putExtra(EXTRA_FOCUS_SECTION_KEY, focusSectionKey)
+        }
+    }
+
+    private val mainHandler = Handler(Looper.getMainLooper())
+    private var localNetworkPermGranted by mutableStateOf(true)
+    private var autoEnterDexArmed by mutableStateOf(false)
+    private var openActivationPulse by mutableIntStateOf(0)
+    private var pendingFocusTab by mutableIntStateOf(-1)
+    private var pendingFocusSectionKey by mutableStateOf<String?>(null)
+    private var pendingFocusPulse by mutableIntStateOf(0)
+    private var showSpotlight by mutableStateOf(false)
+    private val spotlightController = OpalSpotlightController()
+    private var consumedSpotlightToggleKeyUp = false
+    private val notifPermLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestPermission(),
+    ) { _ -> }
+    private val localNetPermLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestPermission(),
+    ) { granted ->
+        localNetworkPermGranted = granted || OpalPeerDiscovery.hasLocalNetworkPermission(this)
+        BridgeClient.reconcileAdvertisement()
+        if (lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED)) {
+            OpalPeerDiscovery.startBrowsing(this, BridgeClient.remoteStatusFlow.value.lanIp)
+        }
+    }
+    private val wallpaperPicker = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri == null) return@registerForActivityResult
+        WallpaperPickerHandler.handle(this, uri)
+    }
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(OpalLocalePolicy.wrapContext(newBase))
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        if (UnsupportedPlatformGuard.stopIfUnsupported(this)) return
+        OpalLogStore.init(applicationContext)
+        io.github.lengsukq.opaldesk.prefs.ProfileConfigStore.hydrate(applicationContext)
+        BridgeClient.bindAppContext(applicationContext)
+        OpalLogStore.i("App", "MainActivity started (API ${Build.VERSION.SDK_INT})")
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+
+        // Notification permission is optional; never let an OEM permission controller
+        // prevent the console from being created.
+        if (savedInstanceState == null) {
+            window.decorView.post {
+                if (!isFinishing && !isDestroyed) requestNotificationPermissionIfNeeded()
+            }
+        }
+        localNetworkPermGranted = OpalPeerDiscovery.hasLocalNetworkPermission(this)
+        BridgeService.sUserStopping = false
+        BridgeService.ensureStarted(this)
+        BridgeClient.requestBinder(this)
+        scheduleSilentAutoBootstrapIfConfigured()
+        applyLaunchIntentFlags(intent, isColdCreate = savedInstanceState == null)
+
+        setContent {
+            OpalTheme {
+                val isDark = OpalPalette.isDark
+                val pluginDaemonStatus by BridgeClient.statusFlow.collectAsState()
+                val autoCheckPlugins by AppPrefs.autoCheckUpdateFlow.collectAsState()
+                val pluginDirectory by remember {
+                    io.github.lengsukq.opaldesk.plugins.PluginChannels.observe(applicationContext)
+                }.collectAsState()
+                val pluginSession = pluginDirectory.session
+                LaunchedEffect(pluginDaemonStatus.connected, autoCheckPlugins, pluginSession) {
+                    if (!pluginDaemonStatus.connected || !autoCheckPlugins) return@LaunchedEffect
+                    kotlinx.coroutines.delay(1500)
+                    val updates = io.github.lengsukq.opaldesk.plugins.OfficialPluginUpdateChecker.automaticReminder(applicationContext, pluginSession)
+                    if (updates.isNotEmpty()) {
+                        val zh = resources.configuration.locales[0].language == "zh"
+                        val detail = updates.joinToString(" · ")
+                        Toast.makeText(this@MainActivity,
+                            packText("ui.main_activity.plugin_updates_arg1_open_official.96c247d3", "Plugin updates: {arg1}. Open Official plugins to update.", "插件有新版本：{arg1}，请前往官方插件中心更新", zh, mapOf("arg1" to io.github.lengsukq.opaldesk.l10n.packArgument(detail))),
+                            Toast.LENGTH_LONG).show()
+                    }
+                }
+                LaunchedEffect(isDark) {
+                    val ctrl = WindowCompat.getInsetsController(window, window.decorView)
+                    ctrl.isAppearanceLightStatusBars = !isDark
+                    ctrl.isAppearanceLightNavigationBars = !isDark
+                }
+                io.github.lengsukq.opaldesk.ui.WorkspaceShortcutPrompt(workspaceShortcut, { workspaceShortcut = null }, ::launchHomeWorkspace)
+                OpalConsoleScreen(
+                    needsLocalNetworkPerm = !localNetworkPermGranted,
+                    autoEnterDexArmed = autoEnterDexArmed,
+                    openActivationPulse = openActivationPulse,
+                    pendingFocusTab = pendingFocusTab,
+                    pendingFocusSectionKey = pendingFocusSectionKey,
+                    pendingFocusPulse = pendingFocusPulse,
+                    showSpotlight = showSpotlight,
+                    spotlightController = spotlightController,
+                    onSetShowSpotlight = { showSpotlight = it },
+                    onDisarmAutoEnterDex = { autoEnterDexArmed = false },
+                    isAutoEnterDexArmedNow = { autoEnterDexArmed },
+                    onRequestLocalNetworkPerm = {
+                        if (Build.VERSION.SDK_INT >= 37) {
+                            localNetPermLauncher.launch(OpalPeerDiscovery.PERMISSION_ACCESS_LOCAL_NETWORK)
+                        }
+                    },
+                    onEnterDesktop = { launchDesktopWorkstation() },
+                    onLaunchHomeWorkspace = ::launchHomeWorkspace,
+                    onEnterHomeDesktop = { launchDesktopWorkstation(fromHome = true) },
+                    onEnterLandscapeMirrorDesktop = { launchDesktopWorkstation(forceLandscape = true, fromHome = true) },
+                    onOpenRemoteTrackpad = ::launchRemoteTrackpad,
+                    onProjectExternalOrTrackpad = ::launchExternalOrTrackpad,
+                    onProjectSpecificDisplay = ::launchSpecificExternalDisplay,
+                    onConnectPeerCast = ::launchPeerCastViewer,
+                        onPickCustomWallpaper = { wallpaperPicker.launch(arrayOf("image/*", "video/*")) },
+                    onStopEngine = {
+                        BridgeService.stopAllAndExit(this)
+                    },
+                    onCompleteExitApp = {
+                        BridgeService.completeExitApp(this)
+                    },
+                )
+            }
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        applyLaunchIntentFlags(intent, isColdCreate = false)
+    }
+
+    private var workspaceShortcut by mutableStateOf<String?>(null)
+
+    private fun applyLaunchIntentFlags(launchIntent: Intent?, isColdCreate: Boolean) {
+        if (launchIntent?.action == WorkspaceHomeShortcuts.ACTION) {
+            autoEnterDexArmed = false
+            if (launchIntent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY == 0) {
+                workspaceShortcut = WorkspaceHomeShortcuts.readId(launchIntent)
+                launchIntent.removeExtra(WorkspaceHomeShortcuts.EXTRA_ID)
+            }
+            return
+        }
+        val fromDesktop = launchIntent?.getBooleanExtra(EXTRA_FROM_DESKTOP, false) == true
+        val bypassAutoEnter = launchIntent?.getBooleanExtra(EXTRA_BYPASS_AUTO_ENTER_DEX, false) == true
+        val openActivation = launchIntent?.getBooleanExtra(EXTRA_OPEN_ACTIVATION, false) == true
+        val focusTab = if (launchIntent?.action == android.hardware.usb.UsbManager.ACTION_USB_ACCESSORY_ATTACHED) 4
+            else launchIntent?.getIntExtra(EXTRA_FOCUS_TAB, -1) ?: -1
+        val focusSection = launchIntent?.getStringExtra(EXTRA_FOCUS_SECTION_KEY)?.trim().orEmpty()
+        val hasFocusTarget = focusTab in 0..4 || focusSection.isNotEmpty()
+        if (fromDesktop || bypassAutoEnter || openActivation || hasFocusTarget) {
+            autoEnterDexArmed = false
+        } else if (isColdCreate) {
+            autoEnterDexArmed = AppPrefs.isAutoEnterDexEnabled(this)
+        }
+        if (openActivation) {
+            openActivationPulse++
+        }
+        if (hasFocusTarget) {
+            showSpotlight = false
+            pendingFocusTab = focusTab
+            pendingFocusSectionKey = focusSection.ifEmpty { null }
+            pendingFocusPulse++
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        io.github.lengsukq.opaldesk.diagnostics.FeedbackInbox.refresh()
+        if (!UnsupportedPlatformGuard.isSupported(Build.VERSION.SDK_INT)) return
+        BridgeClient.requestBinder(this)
+        io.github.lengsukq.opaldesk.notifications.OpalNotificationStore.refreshAccessState(this)
+        io.github.lengsukq.opaldesk.notifications.OpalCallControlBridge.syncEnabledState(this)
+        io.github.lengsukq.opaldesk.cast.BleNearbyService.syncEnabledState(this)
+        localNetworkPermGranted = OpalPeerDiscovery.hasLocalNetworkPermission(this)
+        OpalPeerDiscovery.startBrowsing(this, BridgeClient.remoteStatusFlow.value.lanIp)
+        if (AppPrefs.isUsbTetherCastEnabled(this)) {
+            io.github.lengsukq.opaldesk.cast.UsbTetherPeerDetector.start(this)
+        } else {
+            io.github.lengsukq.opaldesk.cast.UsbTetherPeerDetector.stop()
+        }
+        Thread({
+            BridgeClient.refreshStatus()
+            BridgeClient.refreshSceneSnapshot()
+            val r = BridgeClient.refreshRemoteStatus()
+            BridgeClient.refreshTrustedPeers()
+            val pending = BridgeClient.refreshPendingPairing()
+            BridgeService.updatePairingNotification(this, pending)
+            OpalPeerCastMutex.syncDaemonSendingState(r.blocksPeerReceiving, if (r.moonlightEnabled || r.moonlightActive) "Moonlight" else r.peerName)
+        }, "OpalConsoleRefresh").start()
+    }
+
+    override fun onStop() {
+        autoEnterDexArmed = false
+        OpalPeerDiscovery.stopBrowsing()
+        io.github.lengsukq.opaldesk.cast.UsbTetherPeerDetector.stop()
+        super.onStop()
+    }
+
+    override fun dispatchGenericMotionEvent(ev: android.view.MotionEvent): Boolean {
+        io.github.lengsukq.opaldesk.external.MouseCrossingController.observe(window, ev)
+        return super.dispatchGenericMotionEvent(ev)
+    }
+    override fun dispatchTouchEvent(ev: android.view.MotionEvent): Boolean {
+        io.github.lengsukq.opaldesk.external.MouseCrossingController.cancelDwell()
+        return super.dispatchTouchEvent(ev)
+    }
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if (BridgeClient.tryWakeHostScreenFromKeyEvent(event)) return true
+        val isSpotlightChord = event.keyCode == KeyEvent.KEYCODE_K && (event.isCtrlPressed || event.isMetaPressed)
+        if (isSpotlightChord && event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) {
+            autoEnterDexArmed = false
+            showSpotlight = !showSpotlight
+            if (showSpotlight) spotlightController.resetSelection()
+            consumedSpotlightToggleKeyUp = true
+            return true
+        }
+        if (event.action == KeyEvent.ACTION_UP && event.keyCode == KeyEvent.KEYCODE_K && consumedSpotlightToggleKeyUp) {
+            consumedSpotlightToggleKeyUp = false
+            return true
+        }
+        if (showSpotlight && spotlightController.handleKeyEvent(event)) {
+            return true
+        }
+        return super.dispatchKeyEvent(event)
+    }
+
+    private fun launchPeerCastViewer(host: String, port: Int, label: String) {
+        val remote = BridgeClient.remoteStatusFlow.value
+        val selfIpToGuard = if (remote.usbTetherIp.isNotBlank() && host.trim() == remote.usbTetherIp) {
+            remote.usbTetherIp
+        } else {
+            remote.lanIp
+        }
+        val check = OpalPeerCastMutex.validateStartReceiving(
+            daemonSending = remote.blocksPeerReceiving,
+            sendingPeerName = remote.peerName,
+            targetHost = host,
+            selfLanIp = selfIpToGuard,
+        )
+        if (!check.allowed) {
+            Toast.makeText(this, check.reason, Toast.LENGTH_LONG).show()
+            return
+        }
+        startActivity(
+            Intent(this, PeerCastViewerActivity::class.java).apply {
+                putExtra(PeerCastViewerActivity.EXTRA_HOST, host)
+                putExtra(PeerCastViewerActivity.EXTRA_PORT, port)
+                putExtra(PeerCastViewerActivity.EXTRA_LABEL, label)
+            },
+        )
+    }
+
+    private fun launchHomeWorkspace(choice: io.github.lengsukq.opaldesk.prefs.HomeWorkspaceChoice) {
+        autoEnterDexArmed = false
+        launchDesktopWorkstation(fromHome = true, choice = choice)
+    }
+
+    private fun launchDesktopWorkstation(forceLandscape: Boolean = false, fromHome: Boolean = false,
+        choice: io.github.lengsukq.opaldesk.prefs.HomeWorkspaceChoice? = null) {
+        val status = BridgeClient.statusFlow.value
+        if (status.restartRequired || (fromHome && !status.engineReady)) {
+            openActivationPulse++
+            return
+        }
+        if (!DesktopSessionCoordinator.canEnterLocal()) {
+            Toast.makeText(
+                this,
+                packString(R.string.toast_cast_locks_local_desktop),
+                Toast.LENGTH_SHORT,
+            ).show()
+            return
+        }
+        try {
+            val launch = Intent(this, DesktopActivity::class.java).apply {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                putExtra(DesktopActivity.EXTRA_FORCE_LANDSCAPE, forceLandscape)
+                val mode = choice?.mode ?: if (fromHome) homeModeForNextLaunch() else null
+                mode?.let { putExtra(DesktopActivity.EXTRA_WORKSPACE_MODE, it.name) }
+            }
+            if (!DesktopSessionCoordinator.startLocalActivity(this, launch, choice)) {
+                Toast.makeText(this, R.string.toast_desktop_session_busy, Toast.LENGTH_SHORT).show()
+            }
+        } catch (e: SecurityException) {
+            OpalLogStore.w("DesktopLaunch", "System denied local desktop launch", e)
+            Toast.makeText(this, R.string.toast_desktop_launch_denied, Toast.LENGTH_SHORT).show()
+        } catch (e: android.content.ActivityNotFoundException) {
+            OpalLogStore.w("DesktopLaunch", "Local desktop activity unavailable", e)
+            Toast.makeText(this, R.string.toast_desktop_launch_denied, Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun launchRemoteTrackpad() {
+        if (!ExternalTrackpadLauncher.openPhoneTrackpad(this)) {
+            Toast.makeText(this, packString(R.string.toast_not_in_external_or_cast), Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun launchExternalOrTrackpad(displayId: Int) {
+        if (ExternalTrackpadBridge.sessionFlow.value.isPhysicalActive) {
+            ExternalTrackpadLauncher.openPhoneTrackpad(this)
+            return
+        }
+        val transport = BridgeService.detectedExternalDisplaysFlow.value.firstOrNull { it.displayId == displayId }?.transport
+            ?: BridgeService.externalDisplayFlow.value?.takeIf { it.displayId == displayId }?.transport
+            ?: ExternalDisplayTransport.WIRED
+        launchSpecificExternalDisplay(displayId, transport, forcePresentation = false)
+    }
+
+    private fun launchSpecificExternalDisplay(
+        displayId: Int,
+        transport: ExternalDisplayTransport,
+        forcePresentation: Boolean,
+    ) {
+        val activeSession = ExternalTrackpadBridge.sessionFlow.value
+        if (activeSession.isPhysicalActive && activeSession.displayId == displayId) {
+            ExternalTrackpadLauncher.openPhoneTrackpad(this)
+            return
+        }
+        if (!BridgeClient.statusFlow.value.engineReady) {
+            openActivationPulse++
+            return
+        }
+        val matched = BridgeService.detectedExternalDisplaysFlow.value.firstOrNull { it.displayId == displayId }
+            ?: BridgeService.externalDisplayFlow.value?.takeIf { it.displayId == displayId }
+        val presCapable = matched?.isPresentationCapable ?: true
+        BridgeService.projectToDisplay(
+            ctx = this,
+            displayId = displayId,
+            transport = transport,
+            forcePresentation = forcePresentation,
+            isPresentationCapable = presCapable,
+        )
+    }
+
+    private fun requestNotificationPermissionIfNeeded() {
+        if (Build.VERSION.SDK_INT >= 33) {
+            if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                try {
+                    notifPermLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                } catch (e: RuntimeException) {
+                    OpalLogStore.w("App", "Notification permission dialog unavailable: ${e.javaClass.simpleName}")
+                }
+            }
+        }
+    }
+
+    private fun scheduleSilentAutoBootstrapIfConfigured() {
+        mainHandler.postDelayed({
+            if (isFinishing || isDestroyed || !AdbBootstrap.shouldAttemptAutomaticActivation()) return@postDelayed
+            lifecycleScope.launch {
+                val (useShizuku, useRoot) = withContext(Dispatchers.IO) {
+                    val shizuku = AppPrefs.isAutoShizukuEnabled(this@MainActivity) && ShizukuBootstrap.isReadyAndGranted()
+                    val root = !shizuku && AppPrefs.isAutoRootEnabled(this@MainActivity) && AdbBootstrap.hasSuBinaryHint()
+                    // A running engine can deliver its Binder well after the console's first frame.
+                    if ((shizuku || root) && AdbBootstrap.shouldAttemptAutomaticActivation()) {
+                        BridgeClient.connectAndRefreshStatusSync(applicationContext, QuickEntryPolicy.EXISTING_DAEMON_WAIT_BUDGET_MS)
+                    }
+                    shizuku to root
+                }
+                if (isFinishing || isDestroyed || !AdbBootstrap.shouldAttemptAutomaticActivation()) return@launch
+                if (useShizuku && AppPrefs.isAutoShizukuEnabled(this@MainActivity)) {
+                    AdbBootstrap.shizukuBootstrapAsync(this@MainActivity, markAutoShizuku = true, listener = null, automatic = true)
+                } else if (useRoot && AppPrefs.isAutoRootEnabled(this@MainActivity)) {
+                    AdbBootstrap.rootBootstrapAsync(
+                        ctx = this@MainActivity,
+                        markAutoRoot = true,
+                        rootEnhance = AppPrefs.isRootEnhanceEnabled(this@MainActivity),
+                        listener = null,
+                        automatic = true,
+                    )
+                }
+            }
+        }, 700L)
+    }
+}

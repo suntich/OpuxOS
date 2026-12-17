@@ -1,0 +1,17 @@
+<resources>
+    <string name="cast_desktop_ended">主机已结束桌面，投屏已断开</string>
+    <string name="cast_tools_title">显示投屏工具栏</string>
+    <string name="cast_tools_hint">隐藏工具栏后仍保留全屏退出按钮。需要其他控制时，回到系统桌面，再从最近任务返回投屏，点击临时把手。</string>
+    <string name="cast_tools_media_active">麦克风或摄像头正在共享</string>
+    <string name="cast_exit_local_fullscreen">退出本机全屏</string>
+    <string name="cast_handle_size">悬浮球大小</string>
+    <string name="cast_handle_fill">闲置时背景透明度</string>
+    <string name="cast_handle_rim">闲置时白环透明度</string>
+    <string name="cast_handle_hint">收起后静置 3 秒使用下方透明度，触碰时立即恢复。</string>
+    <string name="cast_tools_hide">隐藏</string>
+    <string name="cast_tools_show">显示</string>
+    <string name="cast_handle_reset">恢复默认外观</string>
+    <string name="cast_handle_live">操作中</string>
+    <string name="cast_handle_idle">闲置时</string>
+    <string name="cast_handle_title">收起后的悬浮球</string>
+</resources>

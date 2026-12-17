@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="labs_link_hint">Preview casting, decoding, and wired desktop features</string>
+    <string name="labs_link_to">Open Labs</string>
+    <string name="labs_cast_link_hint">USB tethering, AV1, and Moonlight</string>
+    <string name="labs_intro">Try experimental features</string>
+    <string name="labs_scope">Experiments apply to this device, not a profile. Transport and latency still adapt automatically. Standard casting and quality settings are unchanged.</string>
+    <string name="labs_cast">Casting &amp; decoding</string>
+    <string name="labs_external">Wired desktop &amp; input</string>
+    <string name="labs_usb">USB tethering</string>
+    <string name="labs_usb_hint">Discover peers over Android USB tethering without ADB. Appears immediately in Interconnect; turning off stops USB-only sharing on this device.</string>
+    <string name="labs_av1">Prefer AV1 when receiving</string>
+    <string name="labs_av1_hint">Receiving only. Both devices need compatible hardware. Takes effect when you reconnect.</string>
+    <string name="labs_av1_unavailable">No compatible AV1 hardware decoder. Standard decoding is unaffected.</string>
+    <string name="labs_moonlight">Moonlight streaming</string>
+    <string name="labs_moonlight_hint">Start a LAN DeX stream from the phone screen, then pair in Plugins. Standard wireless casting is unaffected. Turning off ends Moonlight streaming.</string>
+    <string name="labs_moonlight_unavailable">Service unavailable. Make sure Moonlight is installed and the engine is connected.</string>
+    <string name="labs_moonlight_phone">Enable the service and approve pairing on the phone screen.</string>
+    <string name="labs_moonlight_busy">End the current receiving session before starting Moonlight.</string>
+    <string name="labs_moonlight_manage">Open Plugins</string>
+    <string name="labs_gestures">External navigation gestures</string>
+    <string name="labs_gestures_hint">Applies immediately on directly connected extended displays only. Swipe in to go back, up for the desktop, hold for the overview, or swipe sideways to switch windows.</string>
+    <string name="labs_edge_width">Edge gesture width · %1$d dp</string>
+    <string name="labs_edge_hint">Narrower edges save space but are harder to trigger. Default: 8 dp.</string>
+    <string name="labs_edge_reset">Reset edge width</string>
+    <string name="labs_four_fingers">Swipe down with four fingers to exit fullscreen</string>
+    <string name="labs_four_fingers_hint">Restores the window without closing the app. May conflict with in-app gestures.</string>
+    <string name="labs_peripheral">Native peripheral routing</string>
+    <string name="labs_peripheral_hint">Try Android pen and touch associations in a DeX session. Bindings release on exit; an engine restart turns this off.</string>
+    <string name="labs_peripheral_offline">Connect the engine to use this.</string>
+    <string name="labs_peripheral_global">First turn off global peripheral binding in DeX input settings.</string>
+    <string name="labs_peripheral_recovery">Restoration is unverified. Reconnect the device or restart the engine.</string>
+    <string name="labs_peripheral_failed">Could not change binding. Check system and engine support.</string>
+    <string name="labs_peripheral_changing">Changing associations · %1$d verified</string>
+    <string name="labs_peripheral_active">%1$d verified · %2$d failed or retrying</string>
+    <string name="labs_host_target">Host / system</string>
+    <string name="labs_external_target">External desktop</string>
+    <string name="labs_pen_target">Pen target</string>
+    <string name="labs_touch_target">Touchscreen target</string>
+    <string name="labs_peripheral_targets_hint">Keyboard and gamepad routing are unchanged. A shared HID interface uses the pen target.</string>
+    <string name="labs_restore">Reset experiment preferences</string>
+    <string name="labs_restore_hint">Resets saved experiment preferences only. Use the individual switches to stop Moonlight or peripheral routing.</string>
+    <string name="labs_restore_confirmation">Turn off USB tethering, AV1, navigation gestures, and four-finger exit, and reset the edge width. This stops any USB-only sharing in progress. Profiles, layouts, pairing, and other settings are unchanged.</string>
+    <string name="labs_restore_confirm">Reset experiment preferences</string>
+    <string name="labs_av1_saved_unavailable">AV1 was enabled earlier, but no compatible decoder is available. Standard decoding is used; you can turn this off.</string>
+</resources>

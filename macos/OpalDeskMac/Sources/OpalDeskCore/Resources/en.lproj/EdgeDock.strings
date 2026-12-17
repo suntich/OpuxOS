@@ -1,0 +1,28 @@
+"cast.edge.toolbar_show" = "Show or drag casting controls";
+"cast.edge.toolbar_collapse" = "Collapse casting controls";
+"cast.edge.preview_enter" = "Park at the screen edge";
+"cast.edge.preview_drag" = "Drag the window to a screen edge to park it as a live preview";
+"cast.edge.preview_restore" = "Restore window. Click or drag inward.";
+"cast.edge.preview_recording" = "Recording is still in progress.";
+
+"cast.edge.toolbar_visibility" = "Show Floating Cast Toolbar";
+"cast.edge.toolbar_visibility_help" = "Controls now live in the Cast menu. Turn this on for the floating toolbar, or press ⌘⌥⇧U.";
+"cast.edge.desktop_ended" = "Remote desktop ended";
+"cast.edge.exit_local_fullscreen" = "Exit Window Fullscreen";
+
+/* Compact cast toolbar */
+"cast.edge.toolbar_more" = "More cast controls";
+"cast.edge.toolbar_device" = "Device";
+"cast.edge.toolbar_display" = "Display";
+"cast.edge.toolbar_capture" = "Audio & Capture";
+"cast.edge.toolbar_screenshot" = "Capture Screenshot";
+"cast.edge.toolbar_connected" = "Connected";
+"cast.edge.toolbar_connecting" = "Connecting";
+"cast.edge.show_fullscreen_exits" = "Show fullscreen exit controls";
+"cast.edge.menu_title" = "Cast";
+"cast.edge.menu_navigation" = "Navigation";
+"cast.edge.menu_device" = "Device & Apps";
+"cast.edge.menu_window" = "Window";
+"cast.edge.menu_focus_cast" = "Choose the cast window you want to control.";
+"cast.edge.menu_open_quick" = "Open Quick Workspace…";
+"cast.edge.menu_close_standalone" = "Close Standalone Window";

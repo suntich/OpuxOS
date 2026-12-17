@@ -1,0 +1,9 @@
+{
+  "id": "ipv6",
+  "hostApi": 1,
+  "stageTask": "stageIpv6PluginPayload",
+  "abi": "any",
+  "native": null,
+  "maxDownloadBytes": 262144,
+  "verifyTasks": []
+}

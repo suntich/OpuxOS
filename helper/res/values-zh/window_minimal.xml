@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="window_minimal_settings">窗口设置</string>
+    <string name="window_minimal_grip_a11y">%1$s。窗口把手。%2$s</string>
+    <string name="window_minimal_gestures_v2">拖动移动，双击放大或还原，按住不动 1.2 秒打开窗口设置。</string>
+    <string name="window_minimal_standard">此槽位使用标准窗口栏</string>
+</resources>

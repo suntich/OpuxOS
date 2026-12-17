@@ -1,0 +1,11 @@
+<resources>
+    <string name="shortcut_workspace_desktop">DeX Desktop</string>
+    <string name="shortcut_workspace_desktop_long">Enter DeX Desktop</string>
+    <string name="tile_workspace_desktop">OpalDesk DeX Desktop</string>
+    <string name="shortcut_workspace_stage">Workbench</string>
+    <string name="shortcut_workspace_stage_long">Enter Workbench Mode</string>
+    <string name="tile_workspace_stage">OpalDesk Workbench</string>
+    <string name="shortcut_workspace_multitask">Multitask</string>
+    <string name="shortcut_workspace_multitask_long">Enter Multitasking Mode</string>
+    <string name="tile_workspace_multitask">OpalDesk Multitask</string>
+</resources>

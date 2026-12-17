@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="window_chrome_style">Window bar style</string>
+    <string name="window_chrome_standard">Classic Mac</string>
+    <string name="window_chrome_minimal">Minimal</string>
+    <string name="window_chrome_slot_scope">Applies to DeX and Stage Manager in this slot only. Classic controls are kept when you switch back.</string>
+    <string name="window_chrome_setup_title">Make this desktop yours</string>
+    <string name="window_chrome_skip">Use defaults</string>
+    <string name="window_chrome_apply">Apply</string>
+    <string name="window_chrome_save_failed">Could not save this slot. Try again.</string>
+    <string name="window_chrome_icon_theme">Top bar &amp; Dock icons</string>
+    <string name="window_chrome_shared_icons">Shared</string>
+    <string name="window_chrome_classic_icons">Classic</string>
+    <string name="window_chrome_round_icons">Round</string>
+    <string name="window_chrome_duo_icons">Duo</string>
+    <string name="window_chrome_wallpaper">Wallpaper</string>
+    <string name="window_chrome_shared_wallpaper">Shared</string>
+    <string name="window_chrome_glacier">Glacier</string>
+    <string name="window_chrome_solid">Solid</string>
+    <string name="window_chrome_slot_icons_hint">Choose an icon set for this slot, or use the shared settings below.</string>
+    <string name="window_chrome_slot_wallpaper_hint">A slot wallpaper does not change your shared wallpaper.</string>
+    <string name="window_chrome_shared_wallpaper_title">Shared wallpaper</string>
+    <string name="window_chrome_online_selected">Online wallpaper selected</string>
+    <string name="window_chrome_browse_online">Browse online wallpapers</string>
+    <string name="window_chrome_preview">Live preview</string>
+    <string name="window_chrome_setup_subtitle">Pick a look for this slot. Change it anytime in DeX Settings.</string>
+    <string name="window_chrome_preview_window">Workspace sample</string>
+</resources>

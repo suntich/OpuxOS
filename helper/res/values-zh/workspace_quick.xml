@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="workspace_quick_entry">快捷操作</string>
+    <string name="workspace_quick_title">桌面快捷操作</string>
+    <string name="workspace_quick_refresh">刷新工作区</string>
+    <string name="workspace_quick_search">搜索此处的应用</string>
+    <string name="workspace_quick_apps">快捷打开</string>
+    <string name="workspace_quick_results">匹配的应用</string>
+    <string name="workspace_quick_empty">这里没有可用的应用。</string>
+    <string name="workspace_quick_windows">正在运行</string>
+    <string name="workspace_quick_groups">台前任务组</string>
+    <string name="workspace_quick_layouts">已保存的布局</string>
+    <string name="workspace_quick_active">当前</string>
+    <string name="workspace_quick_minimize">最小化窗口</string>
+    <string name="workspace_quick_loading">正在读取当前桌面…</string>
+    <string name="workspace_quick_pending">正在等待桌面确认…</string>
+    <string name="workspace_quick_busy">桌面暂时忙碌，稍后刷新。</string>
+    <string name="workspace_quick_stale">工作区已变化，请看一下列表再试。</string>
+    <string name="workspace_quick_unavailable">当前桌面不支持这项操作。</string>
+    <string name="workspace_quick_partial">有些变化未确认，请先查看桌面，再决定要不要重试。</string>
+    <string name="workspace_quick_failed">桌面未完成操作，请刷新后再试。</string>
+    <string name="workspace_quick_success">已在连接的桌面上完成。</string>
+    <string name="workspace_quick_restore_title">恢复「%1$s」？</string>
+    <string name="workspace_quick_restore_notice">将在连接的桌面上打开应用，并调整匹配的窗口。不会关闭其他窗口。</string>
+    <string name="workspace_quick_restore">恢复布局</string>
+    <string name="workspace_quick_mode_dex">DeX 桌面</string>
+    <string name="workspace_quick_mode_stage">台前调度</string>
+    <string name="workspace_quick_mode_multitask">多任务</string>
+</resources>

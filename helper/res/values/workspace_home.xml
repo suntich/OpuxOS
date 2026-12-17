@@ -1,0 +1,8 @@
+<resources>
+    <string name="wm_continue_last">Continue last · %1$s</string>
+    <string name="wm_frequent">Saved combinations</string>
+    <string name="wm_pin_shortcut">Pin shortcut</string>
+    <string name="wm_shortcut_missing">This combination is not available in the current slot.</string>
+    <string name="wm_shortcut_unavailable">This launcher cannot pin the shortcut.</string>
+    <string name="wm_home_restore_hint">Opens this layout in an idle local desktop. Existing sessions are not replaced.</string>
+</resources>
